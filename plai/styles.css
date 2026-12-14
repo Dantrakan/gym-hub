@@ -987,45 +987,53 @@ button, input, select {
 .backup-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .import-label { display: inline-flex; align-items: center; justify-content: center; cursor: pointer; }
 
-/* BUTTONS */
+/* BUTTONS (UNIFIED SYSTEM) */
+.btn-primary,
+.btn-secondary,
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 42px;
+  padding: 0 16px;
+  border-radius: 11px;
+  font-family: 'Inter', 'Noto Sans Thai', sans-serif;
+  font-size: 0.86rem;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+}
+
+.btn-primary:active,
+.btn-secondary:active,
+.btn-ghost:active { transform: scale(0.98); }
+
 .btn-primary {
   background: var(--accent);
   color: #FFFFFF;
-  border: none;
-  border-radius: 10px;
-  height: 42px;
-  padding: 0 18px;
-  font-size: 0.9rem;
-  font-weight: 600;
-  cursor: pointer;
+  border: 1px solid var(--accent);
 }
+.btn-primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
 [data-theme="dark"] .btn-primary { color: #151313; }
 
 .btn-secondary {
   background: var(--accent-soft);
   color: var(--accent);
   border: 1px solid var(--accent-border);
-  border-radius: 9px;
-  height: 38px;
-  padding: 0 13px;
-  font-size: 0.82rem;
-  font-weight: 700;
-  cursor: pointer;
 }
+.btn-secondary:hover { border-color: var(--accent); }
 
 .btn-ghost {
   background: var(--surface-subtle);
   color: var(--text);
   border: 1px solid var(--border-strong);
-  border-radius: 9px;
-  height: 38px;
-  padding: 0 12px;
-  font-size: 0.82rem;
-  font-weight: 600;
-  cursor: pointer;
 }
+.btn-ghost:hover { background: var(--surface-hover); }
 
-.btn-sm { height: 32px; padding: 0 10px; font-size: 0.78rem; }
+.btn-sm { height: 34px; padding: 0 12px; border-radius: 9px; font-size: 0.8rem; }
 
 /* FLOATING REST TIMER */
 .timer-bar {
@@ -1368,16 +1376,18 @@ button, input, select {
 .home-nav-btn {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 5px;
-  height: 36px;
-  padding: 0 11px;
+  height: 38px;
+  padding: 0 12px;
   border-radius: 10px;
   border: 1px solid var(--border);
-  background: var(--surface-subtle);
+  background: var(--surface);
   color: var(--text);
   font-family: 'Inter', 'Noto Sans Thai', sans-serif;
-  font-size: 0.8rem;
+  font-size: 0.82rem;
   font-weight: 600;
+  line-height: 1;
   text-decoration: none;
   transition: background 0.15s ease, border-color 0.15s ease;
 }
@@ -1471,20 +1481,21 @@ button, input, select {
   border: 1px solid var(--border);
   background: var(--surface);
   border-radius: 13px;
-  padding: 10px 13px;
+  padding: 10px 12px;
   cursor: pointer;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
+  justify-content: center;
   gap: 4px;
   text-align: left;
-  min-width: 126px;
-  max-width: 180px;
+  width: 152px;
+  height: 58px;
   box-shadow: var(--shadow-xs);
 }
 .fav-chip:active { transform: scale(0.98); background: var(--surface-subtle); }
 .fav-chip:hover { border-color: var(--accent-border); }
-.fav-chip-name { font-size: 0.84rem; font-weight: 700; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 154px; }
+.fav-chip-name { font-size: 0.82rem; font-weight: 700; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; width: 100%; }
 .fav-chip-meta { font-family: 'Inter', sans-serif; font-size: 0.74rem; font-weight: 700; color: var(--accent); }
 
 .ledger-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 16px; box-shadow: var(--shadow-xs); }

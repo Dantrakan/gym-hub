@@ -32,9 +32,9 @@
     cardioDone: {},        // { [dayId]: boolean }
     proteinToday: 0,
     proteinDate: localDateKey(),
-    foodLog: [],           // [{ id, foodId, name, kcal, p, c, f, time }]
-    foodLogDate: localDateKey(),
+    foodLogsByDate: {},    // { 'YYYY-MM-DD': [{ id, foodId, name, meal, qty, kcal, p, c, f, time }] }
     customFoods: [],       // [{ id, name, kcal, p, c, f, custom: true }]
+    presetOverrides: {},   // { [presetId]: { name, kcal, p, c, f } }
     favFoodIds: null,      // null => default preset favorites
     measureUnit: 'นิ้ว',
     weightLogs: [],        // [{ id, date, isoDate, weight }]
@@ -54,12 +54,22 @@
         merged.proteinToday = 0;
         merged.proteinDate = today;
       }
-      if (merged.foodLogDate !== today) {
-        merged.foodLog = [];
-        merged.foodLogDate = today;
+      if (!merged.foodLogsByDate || typeof merged.foodLogsByDate !== 'object') {
+        merged.foodLogsByDate = {};
       }
-      if (!Array.isArray(merged.foodLog)) merged.foodLog = [];
+      if (Array.isArray(merged.foodLog) && merged.foodLog.length) {
+        const dKey = merged.foodLogDate || today;
+        if (!Array.isArray(merged.foodLogsByDate[dKey]) || !merged.foodLogsByDate[dKey].length) {
+          merged.foodLogsByDate[dKey] = merged.foodLog.map((item) => ({
+            meal: 'lunch',
+            qty: 1,
+            ...item
+          }));
+        }
+        delete merged.foodLog;
+      }
       if (!Array.isArray(merged.customFoods)) merged.customFoods = [];
+      if (!merged.presetOverrides || typeof merged.presetOverrides !== 'object') merged.presetOverrides = {};
       return merged;
     } catch {
       return { ...defaultState };
@@ -69,8 +79,10 @@
   let state = loadState();
   const openSubs = new Set();
   const expandedCompleted = new Set();
-  let showAllFoods = false;
-  let showCustomFoodForm = false;
+  let calSelectedDate = localDateKey();
+  let calSubTab = 'log';      // 'log' | 'menu' | 'week'
+  let calMenuSearch = '';
+  let calMenuOnlyFav = false;
 
   function saveState() {
     try {
@@ -116,17 +128,20 @@
   const tabPanels = document.querySelectorAll('.tab-panel');
 
   function switchTab(tabId) {
-    state.activeTab = tabId;
+    const validTab = document.getElementById(`tab-${tabId}`) ? tabId : 'overview';
+    state.activeTab = validTab;
     saveState();
     allTabBtns.forEach((b) => {
-      const active = b.dataset.tab === tabId;
+      const active = b.dataset.tab === validTab;
       b.classList.toggle('active', active);
       b.setAttribute('aria-selected', String(active));
     });
     tabPanels.forEach((p) => {
-      p.classList.toggle('active', p.id === `tab-${tabId}`);
+      p.classList.toggle('active', p.id === `tab-${validTab}`);
     });
-    if (tabId === 'tracker') renderTracker();
+    if (validTab === 'tracker') renderTracker();
+    if (validTab === 'calories') renderCalories();
+    if (validTab === 'nutrition') renderNutrition();
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
@@ -287,21 +302,13 @@
       tickTimer();
       if (timerRunning) requestWakeLock();
       const today = localDateKey();
-      let rolled = false;
       if (state.proteinDate !== today) {
         state.proteinToday = 0;
         state.proteinDate = today;
-        rolled = true;
-      }
-      if (state.foodLogDate !== today) {
-        state.foodLog = [];
-        state.foodLogDate = today;
-        rolled = true;
-      }
-      if (rolled) {
         saveState();
-        renderNutrition();
       }
+      renderCalories();
+      renderNutrition();
     }
   });
 
@@ -834,209 +841,34 @@
   }
 
   // ==================== 3. NUTRITION TAB ====================
-  function nowTimeShort() {
-    const d = new Date();
-    return `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
-  }
-
-  function getFoodCatalog() {
-    return [...(state.customFoods || []), ...(HUB_DATA.foodPresets || [])];
-  }
-
-  function getFavFoodSet() {
-    if (Array.isArray(state.favFoodIds)) return new Set(state.favFoodIds);
-    return new Set((HUB_DATA.foodPresets || []).filter((f) => f.fav).map((f) => f.id));
-  }
-
-  function toggleFoodFav(foodId) {
-    const favs = getFavFoodSet();
-    if (favs.has(foodId)) favs.delete(foodId);
-    else favs.add(foodId);
-    state.favFoodIds = Array.from(favs);
-    saveState();
-    renderNutrition();
-  }
-
-  function addFoodToLog(food) {
-    if (!Array.isArray(state.foodLog)) state.foodLog = [];
-    state.foodLog.unshift({
-      id: `fl_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
-      foodId: food.id || null,
-      name: food.name,
-      kcal: Math.round(Number(food.kcal) || 0),
-      p: Math.round((Number(food.p) || 0) * 10) / 10,
-      c: Math.round((Number(food.c) || 0) * 10) / 10,
-      f: Math.round((Number(food.f) || 0) * 10) / 10,
-      time: nowTimeShort()
-    });
-    state.foodLogDate = localDateKey();
-    saveState();
-    renderNutrition();
-    showToast(`+${Math.round(Number(food.kcal) || 0)} kcal • โปรตีน ${Math.round((Number(food.p) || 0) * 10) / 10}g`);
-  }
-
-  function renderMacroMini(label, eaten, target) {
-    const e = Math.round(eaten * 10) / 10;
-    const diff = Math.round((target - e) * 10) / 10;
-    const pct = target > 0 ? Math.min(100, Math.round((e / target) * 100)) : 0;
-    const isOver = e > target;
-    const isDone = diff === 0;
-    const diffText = isOver ? `เกิน +${Math.abs(diff)}g` : isDone ? 'ครบเป้า ✓' : `ขาด ${diff}g`;
-    const diffCls = isOver ? 'is-over' : isDone ? 'is-done' : '';
-    return `
-      <div class="macro-mini">
-        <div class="macro-mini-top">
-          <span class="macro-mini-label">${label}</span>
-          <span class="macro-mini-val">${e}/${target}g</span>
-        </div>
-        <div class="macro-mini-track">
-          <div class="macro-mini-fill ${isOver ? 'is-over' : ''}" style="width:${pct}%"></div>
-        </div>
-        <div class="macro-mini-diff ${diffCls}">${diffText}</div>
-      </div>
-    `;
-  }
-
-  function renderFoodRow(food, isFav) {
-    return `
-      <div class="food-row">
-        <button type="button" class="food-add-btn" data-log-food="${escapeHtml(food.id)}">
-          <span class="food-info">
-            <span class="food-name">+ ${escapeHtml(food.name)}</span>
-            <span class="food-macros">P ${food.p}g • C ${food.c}g • F ${food.f}g</span>
-          </span>
-          <span class="food-kcal-badge">${food.kcal} kcal</span>
-        </button>
-        <button type="button" class="food-fav-btn ${isFav ? 'is-fav' : ''}" data-fav-food="${escapeHtml(food.id)}" aria-label="รายการโปรด">${isFav ? '♥' : '♡'}</button>
-        ${food.custom ? `<button type="button" class="food-del-btn" data-del-custom="${escapeHtml(food.id)}" aria-label="ลบเมนู">×</button>` : ''}
-      </div>
-    `;
-  }
-
   function renderNutrition() {
     const n = HUB_DATA.nutrition;
     const opt = n.options[state.nutritionOption] || n.options.A;
+    const todayTotals = getDayTotals(localDateKey());
     const targetKcal = opt.kcalNum || 2100;
-    const targetP = opt.proteinNum || 150;
-    const targetC = opt.carbsNum || 240;
-    const targetF = opt.fatNum || 60;
-
-    const log = Array.isArray(state.foodLog) ? state.foodLog : [];
-    const totals = log.reduce((acc, item) => {
-      acc.kcal += Number(item.kcal) || 0;
-      acc.p += Number(item.p) || 0;
-      acc.c += Number(item.c) || 0;
-      acc.f += Number(item.f) || 0;
-      return acc;
-    }, { kcal: 0, p: 0, c: 0, f: 0 });
-
-    const eatenKcal = Math.round(totals.kcal);
-    const kcalDiff = targetKcal - eatenKcal;
-    const kcalPct = Math.min(100, Math.round((eatenKcal / targetKcal) * 100));
-    const isOverKcal = eatenKcal > targetKcal;
-    const isNearKcal = !isOverKcal && eatenKcal >= targetKcal * 0.95;
-    const statusCls = isOverKcal ? 'is-over' : isNearKcal ? 'is-warn' : '';
-    const statusText = isOverKcal
-      ? `เกินเป้า +${Math.abs(kcalDiff).toLocaleString()} kcal`
-      : kcalDiff === 0
-        ? 'ครบเป้าพอดี ✓'
-        : `เหลืออีก ${kcalDiff.toLocaleString()} kcal`;
-
-    const catalog = getFoodCatalog();
-    const favSet = getFavFoodSet();
-    const favFoods = catalog.filter((f) => favSet.has(f.id));
+    const kcalDiff = targetKcal - todayTotals.kcal;
+    const kcalPct = Math.min(100, Math.round((todayTotals.kcal / targetKcal) * 100));
     const el = document.getElementById('nutritionContent');
 
     el.innerHTML = `
       <div class="page-head">
         <div class="eyebrow">NUTRITION & MACRO PLAN</div>
-        <h1>แผนโภชนาการ & นับแคลวันนี้</h1>
+        <h1>แผนโภชนาการ & อาหารเสริม</h1>
       </div>
 
-      <!-- Daily Calorie & Macro Counter -->
+      <!-- Today Quick Calorie Link Card -->
       <div class="card">
         <div class="card-header-row">
           <div>
-            <h3>นับแคล & มาโครวันนี้</h3>
-            <p class="muted">อิงแผน Option ${state.nutritionOption} • รีเซ็ตอัตโนมัติเที่ยงคืน</p>
+            <h3>ยอดแคลอรีวันนี้</h3>
+            <p class="muted">${todayTotals.kcal.toLocaleString()} / ${targetKcal.toLocaleString()} kcal • ${kcalDiff < 0 ? `เกิน +${Math.abs(kcalDiff).toLocaleString()} kcal` : `เหลือ ${kcalDiff.toLocaleString()} kcal`}</p>
           </div>
-          <button id="resetFoodLogBtn" class="btn-ghost btn-sm">รีเซ็ตวันนี้</button>
+          <button type="button" id="goCaloriesBtn" class="btn-primary btn-sm">เปิดหน้านับแคล →</button>
         </div>
-
-        <div class="cal-hero">
-          <div class="cal-hero-top">
-            <div class="cal-numbers">
-              <span class="cal-eaten ${isOverKcal ? 'is-over' : ''}">${eatenKcal.toLocaleString()}</span>
-              <span class="cal-target">/ ${targetKcal.toLocaleString()} kcal</span>
-            </div>
-            <span class="cal-status ${statusCls}">${statusText}</span>
-          </div>
-          <div class="progress-row">
-            <div class="progress-track"><div class="progress-fill ${statusCls}" style="width:${kcalPct}%"></div></div>
-            <span class="progress-text">${Math.round((eatenKcal / targetKcal) * 100)}%</span>
-          </div>
-          <div class="macro-bars-grid">
-            ${renderMacroMini('โปรตีน', totals.p, targetP)}
-            ${renderMacroMini('คาร์บ', totals.c, targetC)}
-            ${renderMacroMini('ไขมัน', totals.f, targetF)}
-          </div>
+        <div class="progress-row">
+          <div class="progress-track"><div class="progress-fill ${kcalDiff < 0 ? 'is-over' : ''}" style="width:${kcalPct}%"></div></div>
+          <span class="progress-text">${Math.round((todayTotals.kcal / targetKcal) * 100)}%</span>
         </div>
-
-        <div class="food-section-head">
-          <span class="food-section-title">รายการโปรด ♥ (แตะเพื่อเพิ่มทันที)</span>
-          <span class="muted" style="font-size:0.75rem;">${favFoods.length} เมนู</span>
-        </div>
-        ${favFoods.length
-          ? `<div class="food-list">${favFoods.map((f) => renderFoodRow(f, true)).join('')}</div>`
-          : `<p class="muted" style="font-size:0.82rem;">ยังไม่มีรายการโปรด — กด ♡ ที่เมนูทั้งหมดหรือเพิ่มเมนูเอง</p>`
-        }
-
-        <div class="food-actions-row">
-          <button type="button" id="toggleAllFoodsBtn" class="btn-secondary btn-sm">${showAllFoods ? 'ซ่อนเมนูทั้งหมด' : `เมนูทั้งหมด (${catalog.length})`}</button>
-          <button type="button" id="toggleCustomFoodBtn" class="btn-primary btn-sm">${showCustomFoodForm ? 'ปิดฟอร์มเพิ่มเมนู' : '+ เพิ่มเมนูเอง'}</button>
-        </div>
-
-        <div class="food-drawer ${showCustomFoodForm ? '' : 'hidden'}">
-          <form id="customFoodForm" class="custom-food-form">
-            <input type="text" id="cfName" placeholder="ชื่อเมนู (เช่น ข้าวมันไก่ไม่หนัง)" maxlength="60" required />
-            <div class="custom-macro-inputs">
-              <input type="number" inputmode="decimal" id="cfKcal" min="0" max="5000" step="1" placeholder="แคลอรี (เว้น=คำนวณเอง)" />
-              <input type="number" inputmode="decimal" id="cfP" min="0" max="300" step="0.5" placeholder="โปรตีน (g)" />
-              <input type="number" inputmode="decimal" id="cfC" min="0" max="600" step="0.5" placeholder="คาร์บ (g)" />
-              <input type="number" inputmode="decimal" id="cfF" min="0" max="200" step="0.5" placeholder="ไขมัน (g)" />
-            </div>
-            <div class="custom-food-footer">
-              <label class="fav-check-label">
-                <input type="checkbox" id="cfFav" checked />
-                <span>เก็บในรายการโปรด ♥</span>
-              </label>
-              <button type="submit" class="btn-primary btn-sm">บันทึก & เพิ่มวันนี้</button>
-            </div>
-          </form>
-        </div>
-
-        <div class="food-drawer ${showAllFoods ? '' : 'hidden'}">
-          <div class="food-section-head" style="margin-top:0;">
-            <span class="food-section-title">เมนูทั้งหมด (กด ♡ เพื่อปักหมุดรายการโปรด)</span>
-          </div>
-          <div class="food-list">${catalog.map((f) => renderFoodRow(f, favSet.has(f.id))).join('')}</div>
-        </div>
-
-        <div class="food-section-head">
-          <span class="food-section-title">รายการที่กินวันนี้ (${log.length})</span>
-        </div>
-        ${log.length
-          ? `<div class="food-log-list">${log.map((item) => `
-              <div class="food-log-item">
-                <div class="food-log-main">
-                  <div class="food-log-name">${escapeHtml(item.name)}</div>
-                  <div class="food-log-meta">${item.time || ''} • ${item.kcal} kcal • P ${item.p}g / C ${item.c}g / F ${item.f}g</div>
-                </div>
-                <button type="button" class="food-log-remove" data-remove-log="${escapeHtml(item.id)}" aria-label="ลบรายการ">×</button>
-              </div>
-            `).join('')}</div>`
-          : `<p class="muted" style="font-size:0.82rem;">ยังไม่ได้บันทึกรายการอาหารวันนี้</p>`
-        }
       </div>
 
       <!-- Option A / Option B Switcher -->
@@ -1111,100 +943,807 @@
       </div>
     `;
 
+    const goBtn = document.getElementById('goCaloriesBtn');
+    if (goBtn) goBtn.addEventListener('click', () => switchTab('calories'));
+
     el.querySelectorAll('[data-set-opt]').forEach((btn) => {
       btn.addEventListener('click', () => {
         state.nutritionOption = btn.dataset.setOpt;
         saveState();
         renderNutrition();
+        renderCalories();
         renderWorkout();
         showToast(`เปลี่ยนเป็นแผน Option ${state.nutritionOption}`);
       });
     });
+  }
 
-    el.querySelectorAll('[data-log-food]').forEach((btn) => {
+  // ==================== 4. CALORIE & MACRO TRACKER TAB ====================
+  const MEAL_TYPES = [
+    { id: 'breakfast', label: 'มื้อเช้า' },
+    { id: 'lunch', label: 'มื้อเที่ยง' },
+    { id: 'dinner', label: 'มื้อเย็น' },
+    { id: 'snack', label: 'ว่าง / หลังเวท' }
+  ];
+
+  function nowTimeShort() {
+    const d = new Date();
+    return `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
+  }
+
+  function defaultMealByHour() {
+    const h = new Date().getHours();
+    if (h < 11) return 'breakfast';
+    if (h < 15) return 'lunch';
+    if (h < 18) return 'snack';
+    return 'dinner';
+  }
+
+  function shiftDateKey(dateKey, deltaDays) {
+    const [y, m, d] = dateKey.split('-').map(Number);
+    const dt = new Date(y, m - 1, d + deltaDays);
+    return `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, '0')}-${String(dt.getDate()).padStart(2, '0')}`;
+  }
+
+  function formatDateLabelTH(dateKey) {
+    const today = localDateKey();
+    const yesterday = shiftDateKey(today, -1);
+    const [y, m, d] = dateKey.split('-').map(Number);
+    const dt = new Date(y, m - 1, d);
+    const short = dt.toLocaleDateString('th-TH', { day: 'numeric', month: 'short' });
+    if (dateKey === today) return `วันนี้ • ${short}`;
+    if (dateKey === yesterday) return `เมื่อวาน • ${short}`;
+    return dt.toLocaleDateString('th-TH', { weekday: 'short', day: 'numeric', month: 'short' });
+  }
+
+  function getCalTargets() {
+    const opt = HUB_DATA.nutrition.options[state.nutritionOption] || HUB_DATA.nutrition.options.A;
+    return {
+      kcal: opt.kcalNum || 2100,
+      p: opt.proteinNum || 150,
+      c: opt.carbsNum || 240,
+      f: opt.fatNum || 60
+    };
+  }
+
+  function getDayLog(dateKey) {
+    if (!state.foodLogsByDate || typeof state.foodLogsByDate !== 'object') state.foodLogsByDate = {};
+    const list = state.foodLogsByDate[dateKey];
+    return Array.isArray(list) ? list : [];
+  }
+
+  function getDayTotals(dateKey) {
+    const list = getDayLog(dateKey);
+    const sums = list.reduce((acc, item) => {
+      acc.kcal += Number(item.kcal) || 0;
+      acc.p += Number(item.p) || 0;
+      acc.c += Number(item.c) || 0;
+      acc.f += Number(item.f) || 0;
+      return acc;
+    }, { kcal: 0, p: 0, c: 0, f: 0 });
+    return {
+      kcal: Math.round(sums.kcal),
+      p: Math.round(sums.p * 10) / 10,
+      c: Math.round(sums.c * 10) / 10,
+      f: Math.round(sums.f * 10) / 10
+    };
+  }
+
+  function getFoodCatalog() {
+    const overrides = state.presetOverrides || {};
+    const presets = (HUB_DATA.foodPresets || []).map((f) => {
+      const ov = overrides[f.id];
+      return ov ? { ...f, ...ov, editedPreset: true } : { ...f };
+    });
+    return [...(state.customFoods || []), ...presets];
+  }
+
+  function getFavFoodSet() {
+    if (Array.isArray(state.favFoodIds)) return new Set(state.favFoodIds);
+    return new Set((HUB_DATA.foodPresets || []).filter((f) => f.fav).map((f) => f.id));
+  }
+
+  function toggleFoodFav(foodId) {
+    const favs = getFavFoodSet();
+    if (favs.has(foodId)) favs.delete(foodId);
+    else favs.add(foodId);
+    state.favFoodIds = Array.from(favs);
+    saveState();
+    renderCalories();
+  }
+
+  function addEntryToDate(dateKey, entry) {
+    if (!state.foodLogsByDate || typeof state.foodLogsByDate !== 'object') state.foodLogsByDate = {};
+    if (!Array.isArray(state.foodLogsByDate[dateKey])) state.foodLogsByDate[dateKey] = [];
+    state.foodLogsByDate[dateKey].unshift({
+      id: `fl_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+      foodId: entry.foodId || null,
+      name: entry.name,
+      meal: entry.meal || defaultMealByHour(),
+      qty: Number(entry.qty) || 1,
+      kcal: Math.round(Number(entry.kcal) || 0),
+      p: Math.round((Number(entry.p) || 0) * 10) / 10,
+      c: Math.round((Number(entry.c) || 0) * 10) / 10,
+      f: Math.round((Number(entry.f) || 0) * 10) / 10,
+      time: entry.time || nowTimeShort()
+    });
+    saveState();
+    renderCalories();
+    renderNutrition();
+    showToast(`+${Math.round(Number(entry.kcal) || 0)} kcal • โปรตีน ${Math.round((Number(entry.p) || 0) * 10) / 10}g`);
+  }
+
+  function renderDonutSvg(totals, targetKcal) {
+    const r = 72;
+    const C = 2 * Math.PI * r;
+    const eaten = totals.kcal;
+    const diff = targetKcal - eaten;
+    const isOver = eaten > targetKcal;
+    const totalFrac = targetKcal > 0 ? Math.min(1, eaten / targetKcal) : 0;
+    const filledLen = totalFrac * C;
+
+    const pKcal = totals.p * 4;
+    const cKcal = totals.c * 4;
+    const fKcal = totals.f * 9;
+    const macroSum = pKcal + cKcal + fKcal;
+
+    let segsHtml = '';
+    if (eaten > 0) {
+      if (isOver) {
+        segsHtml = `<circle class="cal-donut-seg" cx="88" cy="88" r="${r}" stroke="var(--danger)" stroke-dasharray="${C} ${C}" stroke-dashoffset="0" />`;
+      } else if (macroSum > 0) {
+        const pLen = (pKcal / macroSum) * filledLen;
+        const cLen = (cKcal / macroSum) * filledLen;
+        const fLen = (fKcal / macroSum) * filledLen;
+        segsHtml = `
+          <circle class="cal-donut-seg" cx="88" cy="88" r="${r}" stroke="var(--macro-p)" stroke-dasharray="${pLen} ${C}" stroke-dashoffset="0" />
+          <circle class="cal-donut-seg" cx="88" cy="88" r="${r}" stroke="var(--macro-c)" stroke-dasharray="${cLen} ${C}" stroke-dashoffset="${-pLen}" />
+          <circle class="cal-donut-seg" cx="88" cy="88" r="${r}" stroke="var(--macro-f)" stroke-dasharray="${fLen} ${C}" stroke-dashoffset="${-(pLen + cLen)}" />
+        `;
+      } else {
+        segsHtml = `<circle class="cal-donut-seg" cx="88" cy="88" r="${r}" stroke="var(--accent)" stroke-dasharray="${filledLen} ${C}" stroke-dashoffset="0" />`;
+      }
+    }
+
+    const pShare = macroSum > 0 ? Math.round((pKcal / macroSum) * 100) : 0;
+    const cShare = macroSum > 0 ? Math.round((cKcal / macroSum) * 100) : 0;
+    const fShare = macroSum > 0 ? Math.max(0, 100 - pShare - cShare) : 0;
+
+    return `
+      <div class="cal-donut-block">
+        <div class="cal-donut-wrap">
+          <svg class="cal-donut-svg" viewBox="0 0 176 176" aria-hidden="true">
+            <circle class="cal-donut-bg" cx="88" cy="88" r="${r}" />
+            ${segsHtml}
+          </svg>
+          <div class="cal-donut-center">
+            <div class="cal-donut-big ${isOver ? 'is-over' : ''}">${isOver ? `+${Math.abs(diff).toLocaleString()}` : diff.toLocaleString()}</div>
+            <div class="cal-donut-sub">${isOver ? 'เกินเป้า (kcal)' : 'เหลืออีก (kcal)'}</div>
+            <div class="cal-donut-sub2">${eaten.toLocaleString()} / ${targetKcal.toLocaleString()}</div>
+          </div>
+        </div>
+        <div class="macro-legend">
+          <span class="macro-legend-item"><span class="macro-dot" style="background:var(--macro-p)"></span>โปรตีน ${pShare}%</span>
+          <span class="macro-legend-item"><span class="macro-dot" style="background:var(--macro-c)"></span>คาร์บ ${cShare}%</span>
+          <span class="macro-legend-item"><span class="macro-dot" style="background:var(--macro-f)"></span>ไขมัน ${fShare}%</span>
+        </div>
+      </div>
+    `;
+  }
+
+  function renderEnergyBar(label, cls, dotColor, eaten, target) {
+    const e = Math.round(eaten * 10) / 10;
+    const diff = Math.round((target - e) * 10) / 10;
+    const pct = target > 0 ? Math.min(100, Math.round((e / target) * 100)) : 0;
+    const rawPct = target > 0 ? Math.round((e / target) * 100) : 0;
+    const isOver = e > target;
+    const isDone = diff === 0;
+    const statusText = isOver ? `เกิน +${Math.abs(diff)} g` : isDone ? 'ครบเป้า ✓' : `ขาด ${diff} g`;
+    const statusCls = isOver ? 'is-over' : isDone ? 'is-done' : '';
+    return `
+      <div class="energy-item">
+        <div class="energy-head">
+          <span class="energy-name"><span class="macro-dot" style="background:${dotColor}"></span>${label}</span>
+          <span class="energy-nums">${e} / ${target} g</span>
+        </div>
+        <div class="energy-track">
+          <div class="energy-fill ${isOver ? 'is-over' : cls}" style="width:${pct}%"></div>
+        </div>
+        <div class="energy-foot">
+          <span>${rawPct}%</span>
+          <span class="${statusCls}">${statusText}</span>
+        </div>
+      </div>
+    `;
+  }
+
+  // Modal CRUD (Add/Edit Log Entry OR Add/Edit Menu Item)
+  const calModalEl = document.getElementById('calModal');
+  const calModalBodyEl = document.getElementById('calModalBody');
+
+  function closeCalModal() {
+    if (calModalEl) calModalEl.classList.add('hidden');
+  }
+
+  if (calModalEl) {
+    calModalEl.addEventListener('click', (e) => {
+      if (e.target === calModalEl) closeCalModal();
+    });
+  }
+
+  function openEntryModal({ mode = 'add', entry = null, meal = null } = {}) {
+    const isEdit = mode === 'edit' && entry;
+    let selectedMeal = isEdit ? (entry.meal || 'lunch') : (meal || defaultMealByHour());
+    let baseVals = isEdit
+      ? { kcal: entry.kcal, p: entry.p, c: entry.c, f: entry.f, qty: entry.qty || 1 }
+      : { kcal: 0, p: 0, c: 0, f: 0, qty: 1 };
+    let currentQty = baseVals.qty;
+
+    calModalBodyEl.innerHTML = `
+      <div class="cal-modal-head">
+        <span class="cal-modal-title">${isEdit ? 'แก้ไขรายการอาหาร' : 'บันทึกรายการอาหาร'}</span>
+        <button type="button" class="timer-close" id="closeCalModalBtn" aria-label="ปิด">✕</button>
+      </div>
+      <form id="calEntryForm" class="custom-food-form" style="background:transparent;border:none;padding:0;">
+        <div>
+          <label class="modal-field-label">มื้ออาหาร</label>
+          <div class="meal-pills">
+            ${MEAL_TYPES.map((m) => `<button type="button" class="choice-pill ${selectedMeal === m.id ? 'active' : ''}" data-pick-meal="${m.id}">${m.label}</button>`).join('')}
+          </div>
+        </div>
+        <div>
+          <label class="modal-field-label" for="ceName">ชื่อรายการ</label>
+          <input type="text" id="ceName" value="${isEdit ? escapeHtml(entry.name) : ''}" placeholder="เช่น ข้าวกะเพราอกไก่ไข่ดาว" maxlength="60" required />
+        </div>
+        ${isEdit ? `
+        <div>
+          <label class="modal-field-label">ปรับปริมาณ (คูณจากค่าปัจจุบัน)</label>
+          <div class="portion-pills">
+            ${[0.5, 1, 1.5, 2].map((q) => `<button type="button" class="choice-pill ${currentQty === q ? 'active' : ''}" data-pick-qty="${q}">×${q}</button>`).join('')}
+          </div>
+        </div>` : ''}
+        <div class="custom-macro-inputs">
+          <div>
+            <label class="modal-field-label" for="ceKcal">แคลอรี (kcal)</label>
+            <input type="number" inputmode="decimal" id="ceKcal" min="0" max="5000" step="1" value="${isEdit ? entry.kcal : ''}" placeholder="เว้น=คำนวณเอง" />
+          </div>
+          <div>
+            <label class="modal-field-label" for="ceP">โปรตีน (g)</label>
+            <input type="number" inputmode="decimal" id="ceP" min="0" max="300" step="0.5" value="${isEdit ? entry.p : ''}" placeholder="0" />
+          </div>
+          <div>
+            <label class="modal-field-label" for="ceC">คาร์บ (g)</label>
+            <input type="number" inputmode="decimal" id="ceC" min="0" max="600" step="0.5" value="${isEdit ? entry.c : ''}" placeholder="0" />
+          </div>
+          <div>
+            <label class="modal-field-label" for="ceF">ไขมัน (g)</label>
+            <input type="number" inputmode="decimal" id="ceF" min="0" max="200" step="0.5" value="${isEdit ? entry.f : ''}" placeholder="0" />
+          </div>
+        </div>
+        ${!isEdit ? `
+        <div class="custom-food-footer" style="margin-top:4px;">
+          <label class="fav-check-label"><input type="checkbox" id="ceSaveMenu" checked /><span>เก็บเข้าคลังเมนูด้วย</span></label>
+          <label class="fav-check-label"><input type="checkbox" id="ceFav" checked /><span>รายการโปรด ♥</span></label>
+        </div>` : ''}
+        <div class="cal-cta-row" style="margin-top:8px;">
+          <button type="button" class="btn-ghost" id="cancelCalModalBtn">ยกเลิก</button>
+          <button type="submit" class="btn-primary">${isEdit ? 'บันทึกการแก้ไข' : 'เพิ่มรายการ'}</button>
+        </div>
+      </form>
+    `;
+
+    calModalEl.classList.remove('hidden');
+    document.getElementById('closeCalModalBtn').addEventListener('click', closeCalModal);
+    document.getElementById('cancelCalModalBtn').addEventListener('click', closeCalModal);
+
+    calModalBodyEl.querySelectorAll('[data-pick-meal]').forEach((btn) => {
       btn.addEventListener('click', () => {
-        const food = catalog.find((f) => f.id === btn.dataset.logFood);
-        if (food) addFoodToLog(food);
+        selectedMeal = btn.dataset.pickMeal;
+        calModalBodyEl.querySelectorAll('[data-pick-meal]').forEach((b) => b.classList.toggle('active', b === btn));
       });
     });
+
+    calModalBodyEl.querySelectorAll('[data-pick-qty]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const newQ = Number(btn.dataset.pickQty);
+        const ratio = newQ / (currentQty || 1);
+        currentQty = newQ;
+        const kEl = document.getElementById('ceKcal');
+        const pEl = document.getElementById('ceP');
+        const cEl = document.getElementById('ceC');
+        const fEl = document.getElementById('ceF');
+        kEl.value = Math.round((parseFloat(kEl.value) || 0) * ratio);
+        pEl.value = Math.round((parseFloat(pEl.value) || 0) * ratio * 10) / 10;
+        cEl.value = Math.round((parseFloat(cEl.value) || 0) * ratio * 10) / 10;
+        fEl.value = Math.round((parseFloat(fEl.value) || 0) * ratio * 10) / 10;
+        calModalBodyEl.querySelectorAll('[data-pick-qty]').forEach((b) => b.classList.toggle('active', b === btn));
+      });
+    });
+
+    document.getElementById('calEntryForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('ceName').value.trim();
+      if (!name) return;
+      const p = parseFloat(document.getElementById('ceP').value) || 0;
+      const c = parseFloat(document.getElementById('ceC').value) || 0;
+      const f = parseFloat(document.getElementById('ceF').value) || 0;
+      const kRaw = document.getElementById('ceKcal').value.trim();
+      const kcal = kRaw !== '' ? (parseFloat(kRaw) || 0) : Math.round(p * 4 + c * 4 + f * 9);
+
+      if (isEdit) {
+        const list = getDayLog(calSelectedDate);
+        const idx = list.findIndex((item) => item.id === entry.id);
+        if (idx !== -1) {
+          list[idx] = {
+            ...list[idx],
+            name,
+            meal: selectedMeal,
+            qty: currentQty,
+            kcal: Math.round(kcal),
+            p: Math.round(p * 10) / 10,
+            c: Math.round(c * 10) / 10,
+            f: Math.round(f * 10) / 10
+          };
+          saveState();
+          renderCalories();
+          renderNutrition();
+          showToast('แก้ไขรายการแล้ว');
+        }
+      } else {
+        let newFoodId = null;
+        if (document.getElementById('ceSaveMenu').checked) {
+          const newMenu = {
+            id: `cf_${Date.now()}`,
+            name,
+            kcal: Math.round(kcal),
+            p: Math.round(p * 10) / 10,
+            c: Math.round(c * 10) / 10,
+            f: Math.round(f * 10) / 10,
+            custom: true
+          };
+          newFoodId = newMenu.id;
+          if (!Array.isArray(state.customFoods)) state.customFoods = [];
+          state.customFoods.unshift(newMenu);
+          if (document.getElementById('ceFav').checked) {
+            const favs = getFavFoodSet();
+            favs.add(newMenu.id);
+            state.favFoodIds = Array.from(favs);
+          }
+        }
+        addEntryToDate(calSelectedDate, { foodId: newFoodId, name, meal: selectedMeal, qty: 1, kcal, p, c, f });
+      }
+      closeCalModal();
+    });
+  }
+
+  function openMenuModal({ mode = 'add', food = null } = {}) {
+    const isEdit = mode === 'edit' && food;
+    const favSet = getFavFoodSet();
+    const isFavNow = isEdit ? favSet.has(food.id) : true;
+
+    calModalBodyEl.innerHTML = `
+      <div class="cal-modal-head">
+        <span class="cal-modal-title">${isEdit ? 'แก้ไขเมนูในคลัง' : 'เพิ่มเมนูใหม่เข้าคลัง'}</span>
+        <button type="button" class="timer-close" id="closeCalModalBtn" aria-label="ปิด">✕</button>
+      </div>
+      <form id="calMenuForm" class="custom-food-form" style="background:transparent;border:none;padding:0;">
+        <div>
+          <label class="modal-field-label" for="cmName">ชื่อเมนู</label>
+          <input type="text" id="cmName" value="${isEdit ? escapeHtml(food.name) : ''}" placeholder="เช่น อกไก่ย่าง 150g + ข้าว 1 ทัพพี" maxlength="60" required />
+        </div>
+        <div class="custom-macro-inputs">
+          <div>
+            <label class="modal-field-label" for="cmKcal">แคลอรี (kcal)</label>
+            <input type="number" inputmode="decimal" id="cmKcal" min="0" max="5000" step="1" value="${isEdit ? food.kcal : ''}" placeholder="เว้น=คำนวณเอง" />
+          </div>
+          <div>
+            <label class="modal-field-label" for="cmP">โปรตีน (g)</label>
+            <input type="number" inputmode="decimal" id="cmP" min="0" max="300" step="0.5" value="${isEdit ? food.p : ''}" placeholder="0" />
+          </div>
+          <div>
+            <label class="modal-field-label" for="cmC">คาร์บ (g)</label>
+            <input type="number" inputmode="decimal" id="cmC" min="0" max="600" step="0.5" value="${isEdit ? food.c : ''}" placeholder="0" />
+          </div>
+          <div>
+            <label class="modal-field-label" for="cmF">ไขมัน (g)</label>
+            <input type="number" inputmode="decimal" id="cmF" min="0" max="200" step="0.5" value="${isEdit ? food.f : ''}" placeholder="0" />
+          </div>
+        </div>
+        <div class="custom-food-footer" style="margin-top:4px;">
+          <label class="fav-check-label"><input type="checkbox" id="cmFav" ${isFavNow ? 'checked' : ''} /><span>เก็บในรายการโปรด ♥</span></label>
+        </div>
+        <div class="cal-cta-row" style="margin-top:8px;">
+          <button type="button" class="btn-ghost" id="cancelCalModalBtn">ยกเลิก</button>
+          <button type="submit" class="btn-primary">${isEdit ? 'บันทึกเมนู' : 'เพิ่มเข้าคลัง'}</button>
+        </div>
+      </form>
+    `;
+
+    calModalEl.classList.remove('hidden');
+    document.getElementById('closeCalModalBtn').addEventListener('click', closeCalModal);
+    document.getElementById('cancelCalModalBtn').addEventListener('click', closeCalModal);
+
+    document.getElementById('calMenuForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('cmName').value.trim();
+      if (!name) return;
+      const p = parseFloat(document.getElementById('cmP').value) || 0;
+      const c = parseFloat(document.getElementById('cmC').value) || 0;
+      const f = parseFloat(document.getElementById('cmF').value) || 0;
+      const kRaw = document.getElementById('cmKcal').value.trim();
+      const kcal = kRaw !== '' ? (parseFloat(kRaw) || 0) : Math.round(p * 4 + c * 4 + f * 9);
+      const wantFav = document.getElementById('cmFav').checked;
+
+      let targetId;
+      if (isEdit) {
+        targetId = food.id;
+        if (food.custom) {
+          const idx = (state.customFoods || []).findIndex((x) => x.id === food.id);
+          if (idx !== -1) {
+            state.customFoods[idx] = { ...state.customFoods[idx], name, kcal: Math.round(kcal), p: Math.round(p * 10) / 10, c: Math.round(c * 10) / 10, f: Math.round(f * 10) / 10 };
+          }
+        } else {
+          if (!state.presetOverrides || typeof state.presetOverrides !== 'object') state.presetOverrides = {};
+          state.presetOverrides[food.id] = { name, kcal: Math.round(kcal), p: Math.round(p * 10) / 10, c: Math.round(c * 10) / 10, f: Math.round(f * 10) / 10 };
+        }
+        showToast('แก้ไขเมนูแล้ว');
+      } else {
+        targetId = `cf_${Date.now()}`;
+        if (!Array.isArray(state.customFoods)) state.customFoods = [];
+        state.customFoods.unshift({ id: targetId, name, kcal: Math.round(kcal), p: Math.round(p * 10) / 10, c: Math.round(c * 10) / 10, f: Math.round(f * 10) / 10, custom: true });
+        showToast('เพิ่มเมนูใหม่แล้ว');
+      }
+
+      const favs = getFavFoodSet();
+      if (wantFav) favs.add(targetId);
+      else favs.delete(targetId);
+      state.favFoodIds = Array.from(favs);
+
+      saveState();
+      renderCalories();
+      closeCalModal();
+    });
+  }
+
+  function renderCalories() {
+    const el = document.getElementById('caloriesContent');
+    if (!el) return;
+    const today = localDateKey();
+    if (calSelectedDate > today) calSelectedDate = today;
+
+    const targets = getCalTargets();
+    const dayLog = getDayLog(calSelectedDate);
+    const totals = getDayTotals(calSelectedDate);
+    const catalog = getFoodCatalog();
+    const favSet = getFavFoodSet();
+    const favFoods = catalog.filter((f) => favSet.has(f.id));
+
+    let bodyHtml = '';
+    if (calSubTab === 'log') {
+      const favStripHtml = favFoods.length
+        ? `
+          <div class="food-section-head" style="margin-top:0;">
+            <span class="food-section-title">กดเพิ่มด่วนจากรายการโปรด ♥</span>
+            <button type="button" class="btn-ghost btn-sm" id="jumpMenuBtn">จัดการเมนู</button>
+          </div>
+          <div class="fav-strip">
+            ${favFoods.map((f) => `
+              <button type="button" class="fav-chip" data-quick-log="${escapeHtml(f.id)}">
+                <span class="fav-chip-name">+ ${escapeHtml(f.name)}</span>
+                <span class="fav-chip-meta">${f.kcal} kcal • P${f.p}g</span>
+              </button>
+            `).join('')}
+          </div>
+        `
+        : '';
+
+      const groupsHtml = MEAL_TYPES.map((m) => {
+        const items = dayLog.filter((item) => (item.meal || 'lunch') === m.id);
+        const mealKcal = items.reduce((s, x) => s + (Number(x.kcal) || 0), 0);
+        return `
+          <div class="meal-group">
+            <div class="meal-group-head">
+              <span class="meal-group-title">${m.label} <span class="muted" style="font-size:0.75rem;font-weight:500;">(${items.length})</span></span>
+              <div class="meal-group-right">
+                <span class="meal-group-kcal">${mealKcal.toLocaleString()} kcal</span>
+                <button type="button" class="btn-ghost btn-sm" data-add-meal="${m.id}">+ เพิ่ม</button>
+              </div>
+            </div>
+            ${items.length
+              ? `<div class="ledger-list">${items.map((item) => `
+                  <div class="ledger-row">
+                    <div class="ledger-main" data-edit-entry="${escapeHtml(item.id)}">
+                      <div class="ledger-name">${escapeHtml(item.name)}${item.qty && item.qty !== 1 ? ` <span class="pill" style="font-size:0.68rem;padding:1px 6px;">×${item.qty}</span>` : ''}</div>
+                      <div class="ledger-meta">${item.time || ''} • P ${item.p}g • C ${item.c}g • F ${item.f}g</div>
+                    </div>
+                    <div class="ledger-right">
+                      <span class="ledger-kcal">${item.kcal}</span>
+                      <button type="button" class="icon-mini-btn" data-edit-entry="${escapeHtml(item.id)}" aria-label="แก้ไข">✎</button>
+                      <button type="button" class="icon-mini-btn is-del" data-del-entry="${escapeHtml(item.id)}" aria-label="ลบ">×</button>
+                    </div>
+                  </div>
+                `).join('')}</div>`
+              : `<p class="muted" style="font-size:0.8rem;">ยังไม่มีรายการ</p>`
+            }
+          </div>
+        `;
+      }).join('');
+
+      bodyHtml = `
+        ${favStripHtml}
+        ${groupsHtml}
+        ${dayLog.length ? `<div style="text-align:right;margin-top:6px;"><button type="button" id="clearDayLogBtn" class="btn-ghost btn-sm">ล้างรายการวันนี้ทั้งหมด</button></div>` : ''}
+      `;
+    } else if (calSubTab === 'menu') {
+      const q = calMenuSearch.trim().toLowerCase();
+      const filtered = catalog.filter((f) => {
+        if (calMenuOnlyFav && !favSet.has(f.id)) return false;
+        if (q && !f.name.toLowerCase().includes(q)) return false;
+        return true;
+      });
+      bodyHtml = `
+        <div class="card">
+          <div class="card-header-row" style="margin-bottom:10px;">
+            <div>
+              <h3>คลังเมนู & รายการโปรด</h3>
+              <p class="muted">แตะชื่อเพื่อเพิ่มลงวันปัจจุบัน • กด ✎ แก้ไข • กด ♥ ปักหมุด</p>
+            </div>
+            <button type="button" id="addNewMenuBtn" class="btn-primary btn-sm">+ เมนูใหม่</button>
+          </div>
+          <div class="menu-toolbar">
+            <input type="search" id="menuSearchInput" class="menu-search" value="${escapeHtml(calMenuSearch)}" placeholder="ค้นหาเมนู..." />
+            <button type="button" id="toggleFavFilterBtn" class="btn-sm ${calMenuOnlyFav ? 'btn-primary' : 'btn-secondary'}">${calMenuOnlyFav ? '♥ เฉพาะโปรด' : 'ทั้งหมด'}</button>
+          </div>
+          ${filtered.length
+            ? `<div class="food-list">${filtered.map((f) => {
+                const isFav = favSet.has(f.id);
+                return `
+                  <div class="food-row">
+                    <button type="button" class="food-add-btn" data-quick-log="${escapeHtml(f.id)}">
+                      <span class="food-info">
+                        <span class="food-name">+ ${escapeHtml(f.name)}</span>
+                        <span class="food-macros">P ${f.p}g • C ${f.c}g • F ${f.f}g</span>
+                      </span>
+                      <span class="food-kcal-badge">${f.kcal} kcal</span>
+                    </button>
+                    <button type="button" class="food-fav-btn ${isFav ? 'is-fav' : ''}" data-fav-food="${escapeHtml(f.id)}" aria-label="รายการโปรด">${isFav ? '♥' : '♡'}</button>
+                    <button type="button" class="food-edit-btn" data-edit-menu="${escapeHtml(f.id)}" aria-label="แก้ไขเมนู">✎</button>
+                    ${f.custom ? `<button type="button" class="food-del-btn" data-del-menu="${escapeHtml(f.id)}" aria-label="ลบเมนู">×</button>` : ''}
+                  </div>
+                `;
+              }).join('')}</div>`
+            : `<p class="muted" style="font-size:0.84rem;text-align:center;padding:16px 0;">ไม่พบเมนูที่ค้นหา</p>`
+          }
+        </div>
+      `;
+    } else {
+      const days = [];
+      for (let i = 6; i >= 0; i--) {
+        const dk = shiftDateKey(today, -i);
+        const t = getDayTotals(dk);
+        const [y, m, d] = dk.split('-').map(Number);
+        const dt = new Date(y, m - 1, d);
+        days.push({
+          key: dk,
+          shortDay: i === 0 ? 'วันนี้' : dt.toLocaleDateString('th-TH', { weekday: 'short' }),
+          ...t
+        });
+      }
+      const loggedDays = days.filter((d) => d.kcal > 0);
+      const avgKcal = loggedDays.length ? Math.round(loggedDays.reduce((s, d) => s + d.kcal, 0) / loggedDays.length) : 0;
+      const avgP = loggedDays.length ? Math.round((loggedDays.reduce((s, d) => s + d.p, 0) / loggedDays.length) * 10) / 10 : 0;
+      const onTrackCount = loggedDays.filter((d) => d.kcal <= targets.kcal + 100).length;
+      const maxVal = Math.max(targets.kcal * 1.15, ...days.map((d) => d.kcal), 1);
+
+      bodyHtml = `
+        <div class="card">
+          <h3>สรุปย้อนหลัง 7 วัน</h3>
+          <p class="muted">เป้า ${targets.kcal.toLocaleString()} kcal/วัน • แตะแท่งเพื่อดูรายการของวันนั้น</p>
+          <div class="week-chart-wrap">
+            <div class="week-bars">
+              ${days.map((d) => {
+                const hPct = d.kcal > 0 ? Math.max(6, Math.round((d.kcal / maxVal) * 100)) : 0;
+                const isOver = d.kcal > targets.kcal;
+                return `
+                  <button type="button" class="week-col ${d.key === calSelectedDate ? 'is-selected' : ''}" data-pick-day="${d.key}">
+                    <span class="week-val">${d.kcal > 0 ? d.kcal : '—'}</span>
+                    <div class="week-bar-track">
+                      <div class="week-bar-fill ${isOver ? 'is-over' : ''}" style="height:${hPct}%"></div>
+                    </div>
+                    <span class="week-day">${d.shortDay}</span>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+          </div>
+          <div class="kpi-grid">
+            <div class="kpi-card"><div class="kpi-label">เฉลี่ย / วัน</div><div class="kpi-value">${avgKcal.toLocaleString()}</div><div class="kpi-range">kcal (เฉพาะวันที่บันทึก)</div></div>
+            <div class="kpi-card"><div class="kpi-label">โปรตีนเฉลี่ย</div><div class="kpi-value">${avgP}g</div><div class="kpi-range">เป้า ${targets.p}g / วัน</div></div>
+            <div class="kpi-card"><div class="kpi-label">อยู่ในเป้า</div><div class="kpi-value">${onTrackCount}/${loggedDays.length}</div><div class="kpi-range">วันในสัปดาห์นี้</div></div>
+            <div class="kpi-card"><div class="kpi-label">แผนปัจจุบัน</div><div class="kpi-value">Opt ${state.nutritionOption}</div><div class="kpi-range">${targets.kcal.toLocaleString()} kcal</div></div>
+          </div>
+        </div>
+      `;
+    }
+
+    el.innerHTML = `
+      <div class="page-head">
+        <div class="eyebrow">CALORIE & MACRO LEDGER</div>
+        <h1>นับแคลอรี & มาโคร</h1>
+      </div>
+
+      <!-- Date Switcher -->
+      <div class="cal-date-bar">
+        <button type="button" class="cal-date-nav" id="prevCalDay" aria-label="วันก่อนหน้า">◀</button>
+        <button type="button" class="cal-date-label" id="jumpTodayBtn">${formatDateLabelTH(calSelectedDate)}</button>
+        <button type="button" class="cal-date-nav" id="nextCalDay" aria-label="วันถัดไป" ${calSelectedDate >= today ? 'disabled' : ''}>▶</button>
+      </div>
+
+      <!-- Hero Donut + Macro Energy Bars -->
+      <div class="card">
+        <div class="cal-dashboard">
+          ${renderDonutSvg(totals, targets.kcal)}
+          <div class="energy-bars">
+            ${renderEnergyBar('โปรตีน (Protein)', 'is-p', 'var(--macro-p)', totals.p, targets.p)}
+            ${renderEnergyBar('คาร์บ (Carbs)', 'is-c', 'var(--macro-c)', totals.c, targets.c)}
+            ${renderEnergyBar('ไขมัน (Fat)', 'is-f', 'var(--macro-f)', totals.f, targets.f)}
+          </div>
+        </div>
+        <div class="cal-cta-row">
+          <button type="button" id="openAddEntryBtn" class="btn-primary">+ บันทึกรายการ</button>
+          <button type="button" id="openAddMenuBtn" class="btn-secondary">+ เพิ่มเมนูใหม่</button>
+        </div>
+      </div>
+
+      <!-- Sub-View Switcher -->
+      <div class="cal-subtabs" role="tablist">
+        <button type="button" class="cal-subtab ${calSubTab === 'log' ? 'active' : ''}" data-cal-sub="log">รายการ (${dayLog.length})</button>
+        <button type="button" class="cal-subtab ${calSubTab === 'menu' ? 'active' : ''}" data-cal-sub="menu">คลังเมนู (♥${favFoods.length})</button>
+        <button type="button" class="cal-subtab ${calSubTab === 'week' ? 'active' : ''}" data-cal-sub="week">สรุป 7 วัน</button>
+      </div>
+
+      ${bodyHtml}
+    `;
+
+    // Bind Date Nav
+    document.getElementById('prevCalDay').addEventListener('click', () => {
+      calSelectedDate = shiftDateKey(calSelectedDate, -1);
+      renderCalories();
+    });
+    document.getElementById('nextCalDay').addEventListener('click', () => {
+      if (calSelectedDate < today) {
+        calSelectedDate = shiftDateKey(calSelectedDate, 1);
+        renderCalories();
+      }
+    });
+    document.getElementById('jumpTodayBtn').addEventListener('click', () => {
+      calSelectedDate = today;
+      renderCalories();
+    });
+
+    // Bind Hero CTAs & Subtabs
+    document.getElementById('openAddEntryBtn').addEventListener('click', () => openEntryModal({ mode: 'add' }));
+    document.getElementById('openAddMenuBtn').addEventListener('click', () => openMenuModal({ mode: 'add' }));
+
+    el.querySelectorAll('[data-cal-sub]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        calSubTab = btn.dataset.calSub;
+        renderCalories();
+      });
+    });
+
+    const jumpMenuBtn = document.getElementById('jumpMenuBtn');
+    if (jumpMenuBtn) {
+      jumpMenuBtn.addEventListener('click', () => { calSubTab = 'menu'; renderCalories(); });
+    }
+
+    // Bind Quick Log (Fav strip & Menu Library)
+    el.querySelectorAll('[data-quick-log]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const food = catalog.find((f) => f.id === btn.dataset.quickLog);
+        if (food) {
+          addEntryToDate(calSelectedDate, {
+            foodId: food.id,
+            name: food.name,
+            meal: calSelectedDate === today ? defaultMealByHour() : 'lunch',
+            qty: 1,
+            kcal: food.kcal,
+            p: food.p,
+            c: food.c,
+            f: food.f
+          });
+        }
+      });
+    });
+
+    // Bind Meal + Add
+    el.querySelectorAll('[data-add-meal]').forEach((btn) => {
+      btn.addEventListener('click', () => openEntryModal({ mode: 'add', meal: btn.dataset.addMeal }));
+    });
+
+    // Bind Edit / Delete Entry
+    el.querySelectorAll('[data-edit-entry]').forEach((node) => {
+      node.addEventListener('click', () => {
+        const entry = dayLog.find((item) => item.id === node.dataset.editEntry);
+        if (entry) openEntryModal({ mode: 'edit', entry });
+      });
+    });
+
+    el.querySelectorAll('[data-del-entry]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const id = btn.dataset.delEntry;
+        state.foodLogsByDate[calSelectedDate] = dayLog.filter((item) => item.id !== id);
+        saveState();
+        renderCalories();
+        renderNutrition();
+      });
+    });
+
+    const clearDayBtn = document.getElementById('clearDayLogBtn');
+    if (clearDayBtn) {
+      clearDayBtn.addEventListener('click', () => {
+        if (!confirm('ล้างรายการอาหารทั้งหมดของวันนี้?')) return;
+        state.foodLogsByDate[calSelectedDate] = [];
+        saveState();
+        renderCalories();
+        renderNutrition();
+      });
+    }
+
+    // Bind Menu Library controls
+    const searchInput = document.getElementById('menuSearchInput');
+    if (searchInput) {
+      searchInput.addEventListener('input', (e) => {
+        calMenuSearch = e.target.value;
+        renderCalories();
+        const nextInput = document.getElementById('menuSearchInput');
+        if (nextInput) {
+          nextInput.focus();
+          nextInput.setSelectionRange(nextInput.value.length, nextInput.value.length);
+        }
+      });
+    }
+
+    const favFilterBtn = document.getElementById('toggleFavFilterBtn');
+    if (favFilterBtn) {
+      favFilterBtn.addEventListener('click', () => { calMenuOnlyFav = !calMenuOnlyFav; renderCalories(); });
+    }
+
+    const addNewMenuBtn = document.getElementById('addNewMenuBtn');
+    if (addNewMenuBtn) {
+      addNewMenuBtn.addEventListener('click', () => openMenuModal({ mode: 'add' }));
+    }
 
     el.querySelectorAll('[data-fav-food]').forEach((btn) => {
       btn.addEventListener('click', () => toggleFoodFav(btn.dataset.favFood));
     });
 
-    el.querySelectorAll('[data-del-custom]').forEach((btn) => {
+    el.querySelectorAll('[data-edit-menu]').forEach((btn) => {
       btn.addEventListener('click', () => {
-        const id = btn.dataset.delCustom;
-        if (!confirm('ลบเมนูนี้ออกจากรายการที่บันทึกไว้?')) return;
+        const food = catalog.find((f) => f.id === btn.dataset.editMenu);
+        if (food) openMenuModal({ mode: 'edit', food });
+      });
+    });
+
+    el.querySelectorAll('[data-del-menu]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const id = btn.dataset.delMenu;
+        if (!confirm('ลบเมนูนี้ออกจากคลังเมนู?')) return;
         state.customFoods = (state.customFoods || []).filter((f) => f.id !== id);
-        if (Array.isArray(state.favFoodIds)) {
-          state.favFoodIds = state.favFoodIds.filter((fid) => fid !== id);
-        }
+        if (Array.isArray(state.favFoodIds)) state.favFoodIds = state.favFoodIds.filter((fid) => fid !== id);
         saveState();
-        renderNutrition();
+        renderCalories();
       });
     });
 
-    el.querySelectorAll('[data-remove-log]').forEach((btn) => {
+    // Bind 7-Day Bar click
+    el.querySelectorAll('[data-pick-day]').forEach((btn) => {
       btn.addEventListener('click', () => {
-        const id = btn.dataset.removeLog;
-        state.foodLog = (state.foodLog || []).filter((item) => item.id !== id);
-        saveState();
-        renderNutrition();
+        calSelectedDate = btn.dataset.pickDay;
+        calSubTab = 'log';
+        renderCalories();
       });
     });
-
-    document.getElementById('resetFoodLogBtn').addEventListener('click', () => {
-      if (log.length > 0 && !confirm('ล้างรายการอาหารทั้งหมดของวันนี้?')) return;
-      state.foodLog = [];
-      state.foodLogDate = localDateKey();
-      saveState();
-      renderNutrition();
-    });
-
-    document.getElementById('toggleAllFoodsBtn').addEventListener('click', () => {
-      showAllFoods = !showAllFoods;
-      renderNutrition();
-    });
-
-    document.getElementById('toggleCustomFoodBtn').addEventListener('click', () => {
-      showCustomFoodForm = !showCustomFoodForm;
-      renderNutrition();
-    });
-
-    const cfForm = document.getElementById('customFoodForm');
-    if (cfForm) {
-      cfForm.addEventListener('submit', (e) => {
-        e.preventDefault();
-        const name = document.getElementById('cfName').value.trim();
-        if (!name) return;
-        const p = parseFloat(document.getElementById('cfP').value) || 0;
-        const c = parseFloat(document.getElementById('cfC').value) || 0;
-        const f = parseFloat(document.getElementById('cfF').value) || 0;
-        const kcalRaw = document.getElementById('cfKcal').value.trim();
-        const kcal = kcalRaw !== '' ? (parseFloat(kcalRaw) || 0) : Math.round(p * 4 + c * 4 + f * 9);
-        const isFav = document.getElementById('cfFav').checked;
-
-        const newFood = {
-          id: `cf_${Date.now()}`,
-          name,
-          kcal: Math.round(kcal),
-          p: Math.round(p * 10) / 10,
-          c: Math.round(c * 10) / 10,
-          f: Math.round(f * 10) / 10,
-          custom: true
-        };
-        if (!Array.isArray(state.customFoods)) state.customFoods = [];
-        state.customFoods.unshift(newFood);
-        if (isFav) {
-          const favs = getFavFoodSet();
-          favs.add(newFood.id);
-          state.favFoodIds = Array.from(favs);
-        }
-        showCustomFoodForm = false;
-        addFoodToLog(newFood);
-      });
-    }
   }
 
   // ==================== 5. TRACKER TAB ====================
@@ -1502,6 +2041,7 @@
     renderOverview();
     renderWorkout();
     renderNutrition();
+    renderCalories();
     renderTracker();
   }
 

@@ -325,7 +325,7 @@ const HUB_DATA = {
           rir: 'RIR 1–2',
           img: 'images/tricep-overhead.jpg',
           subs: [
-            { name: 'Seated DB Overhead', img: 'images/tricep-overhead.jpg' },
+            { name: 'Seated DB Overhead', img: 'images/db-overhead-tricep.jpg' },
             { name: 'EZ-Bar Skullcrusher', img: 'images/tricep-dip.jpg' }
           ]
         },
@@ -370,7 +370,7 @@ const HUB_DATA = {
           rir: 'RIR 1–2',
           img: 'images/hammer-curl.jpg',
           subs: [
-            { name: 'DB Hammer Curl', img: 'images/hammer-curl.jpg' },
+            { name: 'DB Hammer Curl', img: 'images/db-hammer-curl.jpg' },
             { name: 'Reverse Cable Curl', img: 'images/hammer-curl.jpg' }
           ]
         },
@@ -539,7 +539,7 @@ const HUB_DATA = {
           restSec: 90,
           restLabel: '90 วิ',
           rir: 'RIR 2',
-          img: 'images/bicep-curl.jpg',
+          img: 'images/bayesian-curl.jpg',
           subs: [
             { name: 'Incline DB Curl (45°)', img: 'images/hammer-curl.jpg' },
             { name: 'Biceps Curl Machine', img: 'images/bicep-curl.jpg' }
@@ -638,7 +638,7 @@ const HUB_DATA = {
           rir: 'RIR 1–2',
           img: 'images/knee-raise.jpg',
           subs: [
-            { name: 'Hanging Leg Raise', img: 'images/knee-raise.jpg' },
+            { name: 'Hanging Leg Raise', img: 'images/hanging-leg-raise.jpg' },
             { name: 'Reverse Crunch', img: 'images/ab-crunch.jpg' }
           ]
         }

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'plai-recomp-hub-v3';
+const CACHE_NAME = 'plai-recomp-hub-v4';
 const CORE_ASSETS = [
   './',
   './index.html',

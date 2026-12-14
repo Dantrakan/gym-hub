@@ -119,7 +119,7 @@ const PLAI_DATA = {
           img: 'images/cable-row.jpg',
           subs: [
             { name: 'Chest-Supported Row', img: 'images/seated-row.jpg' },
-            { name: 'One-Arm DB Row', img: 'images/seated-row.jpg' }
+            { name: 'One-Arm DB Row', img: 'images/one-arm-db-row.jpg' }
           ]
         },
         {
@@ -163,7 +163,7 @@ const PLAI_DATA = {
           rir: 'RIR 1–2',
           img: 'images/tricep-pushdown.jpg',
           subs: [
-            { name: 'Overhead DB Extension', img: 'images/tricep-overhead.jpg' },
+            { name: 'Overhead DB Extension', img: 'images/db-overhead-tricep.jpg' },
             { name: 'Dip Machine', img: 'images/tricep-dip.jpg' }
           ]
         }
@@ -211,7 +211,7 @@ const PLAI_DATA = {
           rir: 'RIR 1–2',
           img: 'images/split-squat.jpg',
           subs: [
-            { name: 'Walking Lunges', img: 'images/split-squat.jpg' },
+            { name: 'Walking Lunges', img: 'images/walking-lunges.jpg' },
             { name: 'Smith Split Squat', img: 'images/smith-squat.jpg' }
           ]
         },
@@ -289,7 +289,7 @@ const PLAI_DATA = {
           img: 'images/hip-abduction.jpg',
           subs: [
             { name: 'Cable Hip Abduction', img: 'images/hip-abduction.jpg' },
-            { name: 'Mini-Band Walk', img: 'images/hip-abduction.jpg' }
+            { name: 'Mini-Band Walk', img: 'images/mini-band-walk.jpg' }
           ]
         },
         {
@@ -304,7 +304,7 @@ const PLAI_DATA = {
           img: 'images/glute-kickback.jpg',
           subs: [
             { name: 'Glute Kickback Machine', img: 'images/glute-kickback.jpg' },
-            { name: 'Donkey Kick', img: 'images/glute-kickback.jpg' }
+            { name: 'Donkey Kick', img: 'images/donkey-kick.jpg' }
           ]
         },
         {
@@ -381,7 +381,7 @@ const PLAI_DATA = {
           img: 'images/seated-row.jpg',
           subs: [
             { name: 'Wide Seated Cable Row', img: 'images/cable-row.jpg' },
-            { name: 'One-Arm DB Row', img: 'images/seated-row.jpg' }
+            { name: 'One-Arm DB Row', img: 'images/one-arm-db-row.jpg' }
           ]
         },
         {
@@ -423,7 +423,7 @@ const PLAI_DATA = {
           restSec: 75,
           restLabel: '60–90 วิ',
           rir: 'RIR 1–2',
-          img: 'images/hammer-curl.jpg',
+          img: 'images/db-hammer-curl.jpg',
           subs: [
             { name: 'Cable Biceps Curl', img: 'images/bicep-curl.jpg' },
             { name: 'Preacher Curl Machine', img: 'images/bicep-curl.jpg' }

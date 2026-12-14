@@ -1462,19 +1462,23 @@
           ${dayLog.length
             ? `<div class="ledger-list">${dayLog.map((item) => `
                 <div class="ledger-row">
-                  <div class="ledger-main" data-edit-entry="${escapeHtml(item.id)}">
-                    <div class="ledger-name">${escapeHtml(item.name)}${item.qty && item.qty !== 1 ? ` <span class="pill" style="font-size:0.7rem;padding:1px 7px;">×${item.qty}</span>` : ''}</div>
-                    <div class="ledger-meta">
-                      ${item.time ? `<span>${item.time}</span>` : ''}
-                      <span><span class="macro-dot" style="background:var(--macro-p)"></span> P ${item.p}g</span>
-                      <span><span class="macro-dot" style="background:var(--macro-c)"></span> C ${item.c}g</span>
-                      <span><span class="macro-dot" style="background:var(--macro-f)"></span> F ${item.f}g</span>
+                  <div class="ledger-top" data-edit-entry="${escapeHtml(item.id)}">
+                    <div class="ledger-title-wrap">
+                      <div class="ledger-name">${escapeHtml(item.name)}${item.qty && item.qty !== 1 ? ` <span class="pill" style="font-size:0.7rem;padding:1px 7px;">×${item.qty}</span>` : ''}</div>
+                      ${item.time ? `<span class="ledger-time">บันทึกเมื่อ ${item.time} น.</span>` : ''}
                     </div>
+                    <span class="ledger-kcal">${item.kcal} kcal</span>
                   </div>
-                  <div class="ledger-right">
-                    <span class="ledger-kcal">${item.kcal} <small>kcal</small></span>
-                    <button type="button" class="icon-mini-btn" data-edit-entry="${escapeHtml(item.id)}" aria-label="แก้ไข">✎</button>
-                    <button type="button" class="icon-mini-btn is-del" data-del-entry="${escapeHtml(item.id)}" aria-label="ลบ">×</button>
+                  <div class="ledger-bottom">
+                    <div class="ledger-macros">
+                      <span class="macro-chip"><span class="macro-dot" style="background:var(--macro-p)"></span>P ${item.p}g</span>
+                      <span class="macro-chip"><span class="macro-dot" style="background:var(--macro-c)"></span>C ${item.c}g</span>
+                      <span class="macro-chip"><span class="macro-dot" style="background:var(--macro-f)"></span>F ${item.f}g</span>
+                    </div>
+                    <div class="ledger-actions">
+                      <button type="button" class="icon-mini-btn" data-edit-entry="${escapeHtml(item.id)}" aria-label="แก้ไข">✎</button>
+                      <button type="button" class="icon-mini-btn is-del" data-del-entry="${escapeHtml(item.id)}" aria-label="ลบ">×</button>
+                    </div>
                   </div>
                 </div>
               `).join('')}</div>`

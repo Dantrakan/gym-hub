@@ -555,6 +555,10 @@ const PLAI_DATA = {
     bmr: '1,149 kcal',
     tdee: '~1,650 kcal',
     targetKcal: '1,350–1,400',
+    kcalNum: 1375,
+    proteinNum: 100,
+    carbsNum: 140,
+    fatNum: 45,
     deficitNote: 'ติดลบอ่อนๆ ~250–300 kcal/วัน (~1,750–2,100 kcal/สัปดาห์) → เป้าลดไขมัน ~0.3–0.4 kg/สัปดาห์ • ห้ามกินต่ำกว่า BMR (1,149 kcal) / อย่าอดต่ำกว่า 1,200 kcal',
     macros: [
       { label: 'โปรตีน (Protein)', val: '95–100 g', sub: '~400 kcal (28%) • ~2.7 g/kg FFM ดึงผิวตึงและคุมหิว' },
@@ -574,6 +578,19 @@ const PLAI_DATA = {
       { title: 'การพักผ่อน 7–8 ชม./คืน', detail: 'ช่วยควบคุมฮอร์โมนความหิวและการฟื้นตัวของกล้ามเนื้อ' }
     ]
   },
+
+  foodPresets: [
+    { id: 'pf-soy1', name: 'ซอยโปรตีน 1 สกู๊ป', kcal: 110, p: 25, c: 2, f: 1, fav: true },
+    { id: 'pf-rice1', name: 'ข้าวสวย 1 ทัพพี', kcal: 130, p: 2.5, c: 28, f: 0.3, fav: true },
+    { id: 'pf-lean100', name: 'อกไก่ / ปลา / สันใน 100g', kcal: 165, p: 24, c: 0, f: 4, fav: true },
+    { id: 'pf-egg1', name: 'ไข่ต้ม 1 ฟอง', kcal: 75, p: 6, c: 0.6, f: 5, fav: true },
+    { id: 'pf-suki', name: 'สุกี้น้ำไก่ / ทะเล', kcal: 330, p: 26, c: 38, f: 7, fav: true },
+    { id: 'pf-bread1', name: 'ขนมปังโฮลวีต 1 แผ่น', kcal: 80, p: 3, c: 14, f: 1.2, fav: false },
+    { id: 'pf-banana', name: 'กล้วยหอม 1 ลูก', kcal: 105, p: 1.3, c: 27, f: 0.4, fav: false },
+    { id: 'pf-yogurt', name: 'โยเกิร์ตไขมันต่ำ 1 ถ้วย', kcal: 100, p: 7, c: 12, f: 2, fav: false },
+    { id: 'pf-milk', name: 'นมโปรตีนสูง 0% น้ำตาล', kcal: 140, p: 25, c: 6, f: 1, fav: false },
+    { id: 'pf-salad', name: 'สลัดอกไก่ / ทูน่าน้ำสลัดใส', kcal: 280, p: 26, c: 18, f: 9, fav: false }
+  ],
 
   keyLifts: [
     'Leg Press Machine (วางเท้ากลาง–สูง กว้างนิดหน่อย)',

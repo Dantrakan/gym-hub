@@ -671,6 +671,10 @@ const HUB_DATA = {
         badge: 'แนะนำ • กินสบาย & เผาผลาญไขมันช่องท้องดีสุด',
         title: 'Option A — 2,100 kcal',
         calories: '2,100',
+        kcalNum: 2100,
+        proteinNum: 150,
+        carbsNum: 240,
+        fatNum: 60,
         protein: '150g',
         proteinPct: '29% (600 kcal)',
         fat: '60g',
@@ -684,6 +688,10 @@ const HUB_DATA = {
         badge: 'เดิน 5,000 ก้าว & คาดิโอ 65–80 นาทีเท่าเดิม',
         title: 'Option B — 1,950–2,000 kcal',
         calories: '1,950–2,000',
+        kcalNum: 1975,
+        proteinNum: 148,
+        carbsNum: 210,
+        fatNum: 58,
         protein: '145–150g',
         proteinPct: '~30%',
         fat: '55–60g',
@@ -738,6 +746,21 @@ const HUB_DATA = {
       { name: 'Lifting Straps (สายรัดข้อมือ)', detail: 'แนะนำสำหรับท่าดึงหลังวันเสาร์ (Neutral-Grip Pulldown, Wide Seated Row) และ Smith Machine RDL วันอาทิตย์' }
     ]
   },
+
+  foodPresets: [
+    { id: 'f-soy15', name: 'ซอยโปรตีน 1.5 สกู๊ป', kcal: 150, p: 30, c: 3, f: 2, fav: true },
+    { id: 'f-soy1', name: 'ซอยโปรตีน 1 สกู๊ป', kcal: 110, p: 25, c: 2, f: 1, fav: false },
+    { id: 'f-rice1', name: 'ข้าวสวย 1 ทัพพี', kcal: 130, p: 2.5, c: 28, f: 0.3, fav: true },
+    { id: 'f-rice2', name: 'ข้าวสวย 2 ทัพพี', kcal: 260, p: 5, c: 56, f: 0.6, fav: false },
+    { id: 'f-chicken150', name: 'อกไก่ / สันในหมู 150g', kcal: 240, p: 36, c: 0, f: 6, fav: true },
+    { id: 'f-kaprao', name: 'ข้าวกะเพราอกไก่ไม่มัน + ไข่ดาว', kcal: 560, p: 40, c: 62, f: 15, fav: true },
+    { id: 'f-egg1', name: 'ไข่ต้ม 1 ฟอง', kcal: 75, p: 6, c: 0.6, f: 5, fav: true },
+    { id: 'f-bread2', name: 'ขนมปังโฮลวีต 2 แผ่น', kcal: 160, p: 6, c: 28, f: 2.5, fav: false },
+    { id: 'f-banana', name: 'กล้วยหอม 1 ลูก', kcal: 105, p: 1.3, c: 27, f: 0.4, fav: false },
+    { id: 'f-fish150', name: 'ปลากะพง / แซลมอน 150g', kcal: 260, p: 33, c: 0, f: 13, fav: false },
+    { id: 'f-latte', name: 'กาแฟใส่นม / ลาเต้เย็น', kcal: 190, p: 6, c: 24, f: 7, fav: false },
+    { id: 'f-donut', name: 'โดนัทน้ำตาล 1 ชิ้น', kcal: 230, p: 3.5, c: 30, f: 11, fav: false }
+  ],
 
   keyLifts: [
     'Incline Smith Machine Press (เบาะ 30°)',

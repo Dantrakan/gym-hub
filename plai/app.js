@@ -1203,9 +1203,8 @@
     });
   }
 
-  function openEntryModal({ mode = 'add', entry = null, meal = null } = {}) {
+  function openEntryModal({ mode = 'add', entry = null } = {}) {
     const isEdit = mode === 'edit' && entry;
-    let selectedMeal = isEdit ? (entry.meal || 'lunch') : (meal || defaultMealByHour());
     let currentQty = isEdit ? (entry.qty || 1) : 1;
 
     calModalBodyEl.innerHTML = `
@@ -1213,13 +1212,7 @@
         <span class="cal-modal-title">${isEdit ? 'แก้ไขรายการอาหาร' : 'บันทึกรายการอาหาร'}</span>
         <button type="button" class="timer-close" id="closeCalModalBtn" aria-label="ปิด">✕</button>
       </div>
-      <form id="calEntryForm" class="custom-food-form" style="background:transparent;border:none;padding:0;">
-        <div>
-          <label class="modal-field-label">มื้ออาหาร</label>
-          <div class="meal-pills">
-            ${MEAL_TYPES.map((m) => `<button type="button" class="choice-pill ${selectedMeal === m.id ? 'active' : ''}" data-pick-meal="${m.id}">${m.label}</button>`).join('')}
-          </div>
-        </div>
+      <form id="calEntryForm" class="custom-food-form" style="background:transparent;border:none;padding:0;gap:12px;">
         <div>
           <label class="modal-field-label" for="ceName">ชื่อรายการ</label>
           <input type="text" id="ceName" value="${isEdit ? escapeHtml(entry.name) : ''}" placeholder="เช่น ยำวุ้นเส้นอกไก่" maxlength="60" required />
@@ -1250,11 +1243,11 @@
           </div>
         </div>
         ${!isEdit ? `
-        <div class="custom-food-footer" style="margin-top:4px;">
+        <div class="custom-food-footer" style="margin-top:2px;">
           <label class="fav-check-label"><input type="checkbox" id="ceSaveMenu" checked /><span>เก็บเข้าคลังเมนูด้วย</span></label>
           <label class="fav-check-label"><input type="checkbox" id="ceFav" checked /><span>รายการโปรด ♥</span></label>
         </div>` : ''}
-        <div class="cal-cta-row" style="margin-top:8px;">
+        <div class="cal-cta-row" style="margin-top:6px;">
           <button type="button" class="btn-ghost" id="cancelCalModalBtn">ยกเลิก</button>
           <button type="submit" class="btn-primary">${isEdit ? 'บันทึกการแก้ไข' : 'เพิ่มรายการ'}</button>
         </div>
@@ -1264,13 +1257,6 @@
     calModalEl.classList.remove('hidden');
     document.getElementById('closeCalModalBtn').addEventListener('click', closeCalModal);
     document.getElementById('cancelCalModalBtn').addEventListener('click', closeCalModal);
-
-    calModalBodyEl.querySelectorAll('[data-pick-meal]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        selectedMeal = btn.dataset.pickMeal;
-        calModalBodyEl.querySelectorAll('[data-pick-meal]').forEach((b) => b.classList.toggle('active', b === btn));
-      });
-    });
 
     calModalBodyEl.querySelectorAll('[data-pick-qty]').forEach((btn) => {
       btn.addEventListener('click', () => {
@@ -1306,7 +1292,6 @@
           list[idx] = {
             ...list[idx],
             name,
-            meal: selectedMeal,
             qty: currentQty,
             kcal: Math.round(kcal),
             p: Math.round(p * 10) / 10,
@@ -1339,7 +1324,7 @@
             state.favFoodIds = Array.from(favs);
           }
         }
-        addEntryToDate(calSelectedDate, { foodId: newFoodId, name, meal: selectedMeal, qty: 1, kcal, p, c, f });
+        addEntryToDate(calSelectedDate, { foodId: newFoodId, name, qty: 1, kcal, p, c, f });
       }
       closeCalModal();
     });
@@ -1451,58 +1436,54 @@
     if (calSubTab === 'log') {
       const favStripHtml = favFoods.length
         ? `
-          <div class="food-section-head" style="margin-top:0;">
-            <span class="food-section-title">กดเพิ่มด่วนจากรายการโปรด ♥</span>
-            <button type="button" class="btn-ghost btn-sm" id="jumpMenuBtn">จัดการเมนู</button>
-          </div>
-          <div class="fav-strip">
-            ${favFoods.map((f) => `
-              <button type="button" class="fav-chip" data-quick-log="${escapeHtml(f.id)}">
-                <span class="fav-chip-name">+ ${escapeHtml(f.name)}</span>
-                <span class="fav-chip-meta">${f.kcal} kcal • P${f.p}g</span>
-              </button>
-            `).join('')}
+          <div class="fav-section-card">
+            <div class="food-section-head" style="margin-top:0;">
+              <span class="food-section-title">เพิ่มด่วนจากรายการโปรด ♥</span>
+              <button type="button" class="btn-ghost btn-sm" id="jumpMenuBtn">จัดการเมนู</button>
+            </div>
+            <div class="fav-strip">
+              ${favFoods.map((f) => `
+                <button type="button" class="fav-chip" data-quick-log="${escapeHtml(f.id)}">
+                  <span class="fav-chip-name">+ ${escapeHtml(f.name)}</span>
+                  <span class="fav-chip-meta">${f.kcal} kcal • P${f.p}g</span>
+                </button>
+              `).join('')}
+            </div>
           </div>
         `
         : '';
 
-      const groupsHtml = MEAL_TYPES.map((m) => {
-        const items = dayLog.filter((item) => (item.meal || 'lunch') === m.id);
-        const mealKcal = items.reduce((s, x) => s + (Number(x.kcal) || 0), 0);
-        return `
-          <div class="meal-group">
-            <div class="meal-group-head">
-              <span class="meal-group-title">${m.label} <span class="muted" style="font-size:0.75rem;font-weight:500;">(${items.length})</span></span>
-              <div class="meal-group-right">
-                <span class="meal-group-kcal">${mealKcal.toLocaleString()} kcal</span>
-                <button type="button" class="btn-ghost btn-sm" data-add-meal="${m.id}">+ เพิ่ม</button>
-              </div>
-            </div>
-            ${items.length
-              ? `<div class="ledger-list">${items.map((item) => `
-                  <div class="ledger-row">
-                    <div class="ledger-main" data-edit-entry="${escapeHtml(item.id)}">
-                      <div class="ledger-name">${escapeHtml(item.name)}${item.qty && item.qty !== 1 ? ` <span class="pill" style="font-size:0.68rem;padding:1px 6px;">×${item.qty}</span>` : ''}</div>
-                      <div class="ledger-meta">${item.time || ''} • P ${item.p}g • C ${item.c}g • F ${item.f}g</div>
-                    </div>
-                    <div class="ledger-right">
-                      <span class="ledger-kcal">${item.kcal}</span>
-                      <button type="button" class="icon-mini-btn" data-edit-entry="${escapeHtml(item.id)}" aria-label="แก้ไข">✎</button>
-                      <button type="button" class="icon-mini-btn is-del" data-del-entry="${escapeHtml(item.id)}" aria-label="ลบ">×</button>
+      const listHtml = `
+        <div class="ledger-card">
+          <div class="ledger-head">
+            <h3>รายการที่กิน (${dayLog.length})</h3>
+            ${dayLog.length ? `<button type="button" id="clearDayLogBtn" class="btn-ghost btn-sm">ล้างทั้งหมด</button>` : ''}
+          </div>
+          ${dayLog.length
+            ? `<div class="ledger-list">${dayLog.map((item) => `
+                <div class="ledger-row">
+                  <div class="ledger-main" data-edit-entry="${escapeHtml(item.id)}">
+                    <div class="ledger-name">${escapeHtml(item.name)}${item.qty && item.qty !== 1 ? ` <span class="pill" style="font-size:0.7rem;padding:1px 7px;">×${item.qty}</span>` : ''}</div>
+                    <div class="ledger-meta">
+                      ${item.time ? `<span>${item.time}</span>` : ''}
+                      <span><span class="macro-dot" style="background:var(--macro-p)"></span> P ${item.p}g</span>
+                      <span><span class="macro-dot" style="background:var(--macro-c)"></span> C ${item.c}g</span>
+                      <span><span class="macro-dot" style="background:var(--macro-f)"></span> F ${item.f}g</span>
                     </div>
                   </div>
-                `).join('')}</div>`
-              : `<p class="muted" style="font-size:0.8rem;">ยังไม่มีรายการ</p>`
-            }
-          </div>
-        `;
-      }).join('');
-
-      bodyHtml = `
-        ${favStripHtml}
-        ${groupsHtml}
-        ${dayLog.length ? `<div style="text-align:right;margin-top:6px;"><button type="button" id="clearDayLogBtn" class="btn-ghost btn-sm">ล้างรายการวันนี้ทั้งหมด</button></div>` : ''}
+                  <div class="ledger-right">
+                    <span class="ledger-kcal">${item.kcal} <small>kcal</small></span>
+                    <button type="button" class="icon-mini-btn" data-edit-entry="${escapeHtml(item.id)}" aria-label="แก้ไข">✎</button>
+                    <button type="button" class="icon-mini-btn is-del" data-del-entry="${escapeHtml(item.id)}" aria-label="ลบ">×</button>
+                  </div>
+                </div>
+              `).join('')}</div>`
+            : `<div class="ledger-empty">ยังไม่มีรายการอาหารในวันนี้ — แตะเมนูโปรดด้านบน หรือกด "+ บันทึกรายการ"</div>`
+          }
+        </div>
       `;
+
+      bodyHtml = `${favStripHtml}${listHtml}`;
     } else if (calSubTab === 'menu') {
       const q = calMenuSearch.trim().toLowerCase();
       const filtered = catalog.filter((f) => {
@@ -1609,7 +1590,7 @@
       </div>
 
       <!-- Hero Donut + Macro Energy Bars -->
-      <div class="card">
+      <div class="card cal-hero-card">
         <div class="cal-dashboard">
           ${renderDonutSvg(totals, targets.kcal)}
           <div class="energy-bars">

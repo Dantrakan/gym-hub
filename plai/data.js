@@ -1,0 +1,585 @@
+// PLAI'S BODY RECOMP HUB — Complete Baseline, 5-Day Plan, Cardio Burn, Nutrition & Protocols
+
+const PLAI_DATA = {
+  profile: {
+    name: 'ปลาย (Plai)',
+    gender: 'หญิง',
+    age: 27,
+    heightCm: 167,
+    lifestyle: [
+      'เดินในชีวิตประจำวันค่อนข้างน้อย เฉลี่ย ~3,000 ก้าว/วัน',
+      'เข้ายิม 5 วัน/สัปดาห์ (วันตรงกับแฟน: อังคาร, พุธ, พฤหัสบดี, เสาร์, อาทิตย์ / พักจันทร์, ศุกร์)',
+      'เป้าหมายการนอน 7–8 ชม./คืน • ดื่มน้ำ 2.0–2.5 ลิตร/วัน'
+    ]
+  },
+
+  inbody: {
+    date: '13 ธันวาคม 2026 • 15:12 น.',
+    id: '12883',
+    score: 62,
+    curveType: 'Skinny-Fat ชัดเจน (ตัวไม่ใหญ่ แต่กล้ามเนื้อน้อยและไขมันสูง)',
+    weight: { val: 57.8, range: '51.0–69.0 kg' },
+    smm: { val: 19.0, range: 'ต่ำกว่าเกณฑ์มาก (~83%)' },
+    bfm: { val: 21.8, range: 'สูงกว่าเกณฑ์ (ปกติ 12.0–19.2 kg)' },
+    pbf: { val: 37.6, range: 'สูงมาก (ปกติหญิง 18–28%)' },
+    bmi: { val: 20.7, range: 'ปกติ (Obesity 96%)' },
+    ffm: { val: 36.0, range: 'ต่ำกว่าเกณฑ์มาก (ปกติ 41.6–50.8 kg)' },
+    bmr: { val: 1149, range: 'ต่ำมาก (ปกติ 1,235–1,427 kcal)' },
+    visceralFat: { val: 11, range: 'เกินเกณฑ์ปลอดภัย (< 10)' },
+    whr: { val: 0.91, range: 'สูงกว่าเกณฑ์หญิง (0.75–0.85)' },
+    specialCare: [
+      { label: 'น้ำในร่างกาย', val: '26.4 L', sub: 'ต่ำกว่าเกณฑ์ (30.5–37.3 L) → ต้องดื่มน้ำเพิ่ม' },
+      { label: 'โปรตีนในร่างกาย', val: '7.0 kg', sub: 'ต่ำกว่าเกณฑ์ (8.2–10.0 kg)' },
+      { label: 'แร่ธาตุ / กระดูก', val: '2.63 kg', sub: 'ต่ำกว่าเกณฑ์ (2.83–3.45 kg) → เวท + แคลเซียม/วิตามินดี' },
+      { label: 'ดัชนีกล้ามเนื้อ (SMI)', val: '5.3 kg/m²', sub: 'ต้องค่อยๆ เพิ่มมวลกล้ามเนื้อ' }
+    ],
+    ignoreNote: 'บนใบ InBody ระบุน้ำหนักเป้าหมาย 59.9 kg (+กล้ามเนื้อ 10.1 kg) และพลังงานแนะนำ 2,381 kcal — ให้มองข้ามตัวเลข 2,381 kcal นี้ไป เพราะเครื่องคำนวณเผื่อการเพิ่มกล้ามเนื้อระดับนักกีฬา หากปลายกินถึง 2,381 kcal ด้วย BMR จริง 1,149 kcal จะทำให้ไขมันพุ่งขึ้นอย่างรวดเร็ว',
+    segmentalLean: [
+      { part: 'แขนซ้าย', kg: '1.59 kg', pct: 75.4, note: 'ต่ำกว่าเกณฑ์' },
+      { part: 'แขนขวา', kg: '1.49 kg', pct: 70.4, note: 'ต่ำกว่าซ้ายเล็กน้อย → มีท่าแขนเดี่ยวแก้สมดุล' },
+      { part: 'ลำตัว', kg: '16.1 kg', pct: 83.8, note: 'ต่ำกว่าเกณฑ์' },
+      { part: 'ขาซ้าย', kg: '5.86 kg', pct: 87.7, note: 'กล้ามเนื้อใต้ผิวบาง' },
+      { part: 'ขาขวา', kg: '5.89 kg', pct: 88.1, note: 'กล้ามเนื้อใต้ผิวบาง' }
+    ],
+    segmentalFat: [
+      { part: 'ลำตัว (Trunk Fat)', kg: '10.6 kg', pct: 188.5, highlight: true, note: 'สะสมสูงมาก → สาเหตุพุงและเอวหนาแม้ตัวไม่ใหญ่' },
+      { part: 'ขาซ้าย', kg: '3.4 kg', pct: 134.1, note: 'ไขมันดันผิวบนกล้ามเนื้อบาง → ผิวเปลือกส้ม' },
+      { part: 'ขาขวา', kg: '3.4 kg', pct: 133.8, note: 'ไขมันดันผิวบนกล้ามเนื้อบาง → ผิวเปลือกส้ม' },
+      { part: 'แขนซ้าย', kg: '1.6 kg', pct: 157.1 },
+      { part: 'แขนขวา', kg: '1.6 kg', pct: 162.7 }
+    ],
+    celluliteExplain: 'สาเหตุผิวเปลือกส้ม (Cellulite): กล้ามเนื้อขาใต้ผิวบางและไม่ตึง (5.86–5.89 kg) ขณะที่มีไขมันสะสมข้างละ 3.4 kg ชั้นไขมันจึงดันผิวเป็นคลื่น แก้ได้ด้วยการเวทเพิ่มความตึงของกล้ามเนื้อขาควบคู่การลดไขมัน (ไม่ต้องกลัวขาใหญ่ เมื่อไขมันหายและกล้ามเนื้อแน่น รอบขาจะเล็กลงและเรียบตึงขึ้น)'
+  },
+
+  roadmap: {
+    whyNot48: [
+      '48 kg น้อยเกินไปสำหรับส่วนสูง 167 ซม. (BMI 17.2 = ผอมต่ำกว่าเกณฑ์) หากรีดลงไปถึง 48 kg มักเสียกล้ามเนื้อและมวลกระดูกที่ต่ำอยู่แล้ว ทำให้เหลือไขมัน ~28% พุงล่างและผิวเปลือกส้มยังไม่หาย แถมระบบเผาผลาญพังและโยโย่ง่าย',
+      'กล้ามเนื้อแน่นกว่าไขมัน ~15–18%: น้ำหนัก 51.5–53 kg ที่มีไขมัน ~23–24% จะดูตัวเล็ก เอวคอด ขาเรียว และผิวเรียบตึงกว่าคนหนัก 48 kg ที่มีไขมัน 28–30% อย่างชัดเจน'
+    ],
+    phases: [
+      {
+        phase: 'เฟส 1 • เดือนที่ 1–6 (เป้าหมายหลักแรก)',
+        weight: '53–54 kg',
+        fat: 'ลดไขมัน ~6–7 kg',
+        muscle: 'เพิ่มกล้ามเนื้อ ~2–2.5 kg',
+        pbf: 'PBF จาก 37.6% → ต่ำกว่า 30%',
+        result: 'พุงยุบ ขาเรียว ผิวเริ่มตึงขึ้นชัดเจน'
+      },
+      {
+        phase: 'เฟส 2 • เดือนที่ 7–12 (จุดสวยที่สุดตามเป้าหมาย)',
+        weight: '51.5–53 kg (BMI 18.5–19.0)',
+        fat: 'ลดไขมันสะสมรวม ~9–10 kg',
+        muscle: 'เพิ่มกล้ามเนื้อรวม ~3–4 kg',
+        pbf: 'PBF ~23–24%',
+        result: 'เอวคอด ขาเรียบเนียนไร้ผิวเปลือกส้ม ก้นกลมกระชับ สุขภาพดี'
+      }
+    ]
+  },
+
+  days: [
+    {
+      id: 'day1',
+      shortLabel: 'วันที่ 1',
+      shortSub: 'Upper A',
+      fullDay: 'วันที่ 1',
+      dayTag: 'DAY 1',
+      title: 'UPPER A + CARDIO',
+      isRest: false,
+      setsSummary: '12 Working Sets',
+      duration: 'เวท ~50 นาที • Cardio 35–40 นาที',
+      focus: 'หลัง • อก • ไหล่ • กระชับท้องแขน',
+      warmup: 'Dynamic Mobility 5 นาที + วอร์มท่าแรก 1–2 เซตเบา',
+      cardio: 'Zone 2 หลังเวท: เดินชันต่ำ 4–6% (ความเร็ว 4.2–4.8) หรือ Elliptical 35–40 นาที (~190–220 kcal) ระดับ Talk Test',
+      tip: 'โฟกัสดึงสะบักลงในท่าหลังเพื่อบุคลิกหลังตรง • คุมจังหวะผ่อนลง 2–3 วินาที',
+      exercises: [
+        {
+          id: 'p1-1',
+          name: 'Lat Pulldown (จับกลาง/กว้าง)',
+          muscle: 'หลังปีก & บุคลิกภาพ',
+          sets: 3,
+          reps: '10–12',
+          restSec: 120,
+          restLabel: '2 นาที',
+          rir: 'RIR 1–2',
+          img: 'images/lat-pulldown.jpg',
+          subs: [
+            { name: 'Assisted Pull-up', img: 'images/assisted-pullup.jpg' },
+            { name: 'Single-Arm Pulldown', img: 'images/lat-pulldown.jpg' }
+          ]
+        },
+        {
+          id: 'p1-2',
+          name: 'Seated Cable Row (จับแคบ)',
+          muscle: 'หลังส่วนกลาง & แก้ห่อไหล่',
+          sets: 3,
+          reps: '10–12',
+          restSec: 120,
+          restLabel: '2 นาที',
+          rir: 'RIR 1–2',
+          img: 'images/cable-row.jpg',
+          subs: [
+            { name: 'Chest-Supported Row', img: 'images/seated-row.jpg' },
+            { name: 'One-Arm DB Row', img: 'images/cable-row.jpg' }
+          ]
+        },
+        {
+          id: 'p1-3',
+          name: 'Incline Dumbbell Press (เบาะ 30°)',
+          muscle: 'อกส่วนบน & กระชับอก',
+          sets: 2,
+          reps: '10–12',
+          restSec: 120,
+          restLabel: '2 นาที',
+          rir: 'RIR 1–2',
+          img: 'images/incline-db-press.jpg',
+          subs: [
+            { name: 'Chest Press Machine', img: 'images/chest-press.jpg' },
+            { name: 'Incline Push-up', img: 'images/incline-press.jpg' }
+          ]
+        },
+        {
+          id: 'p1-4',
+          name: 'Dumbbell Lateral Raise',
+          muscle: 'ไหล่ด้านข้าง (แต่งทรงไหล่)',
+          sets: 2,
+          reps: '12–15',
+          restSec: 75,
+          restLabel: '60–90 วิ',
+          rir: 'RIR 1–2',
+          img: 'images/db-lateral-raise.jpg',
+          subs: [
+            { name: 'Cable Lateral Raise', img: 'images/lateral-raise.jpg' },
+            { name: 'Lateral Raise Machine', img: 'images/lateral-raise.jpg' }
+          ]
+        },
+        {
+          id: 'p1-5',
+          name: 'Rope Cable Triceps Pushdown',
+          muscle: 'กระชับท้องแขน (ลดท้องแขนย้วย)',
+          sets: 2,
+          reps: '12–15',
+          restSec: 75,
+          restLabel: '60–90 วิ',
+          rir: 'RIR 1–2',
+          img: 'images/tricep-pushdown.jpg',
+          subs: [
+            { name: 'Overhead DB Extension', img: 'images/tricep-overhead.jpg' },
+            { name: 'Dip Machine', img: 'images/tricep-pushdown.jpg' }
+          ]
+        }
+      ]
+    },
+    {
+      id: 'day2',
+      shortLabel: 'วันที่ 2',
+      shortSub: 'Lower A',
+      fullDay: 'วันที่ 2',
+      dayTag: 'DAY 2',
+      title: 'LOWER A',
+      isRest: false,
+      setsSummary: '13 Working Sets',
+      duration: 'เวท ~50 นาที • งด Cardio',
+      focus: 'ต้นขาด้านหน้า • ด้านใน • ยกกระชับก้น (ลดผิวเปลือกส้ม)',
+      warmup: 'Dynamic Mobility 5 นาที + วอร์ม Leg Press 2 เซตเบา',
+      cardio: 'งดคาดิโอหลังวันเล่นขา (หรือเดินช้า 10 นาทีเก็บก้าว) เพื่อให้ขาและก้นฟื้นตัว 100%',
+      noCardio: true,
+      tip: 'ดันส้นเท้าใน Leg Press และ Split Squat • โฟกัสความกระชับต้นขาด้านใน',
+      exercises: [
+        {
+          id: 'p2-1',
+          name: 'Leg Press Machine (วางเท้ากลาง–สูง กว้างนิดหน่อย)',
+          muscle: 'หน้าขา & ก้น',
+          sets: 3,
+          reps: '10–12',
+          restSec: 150,
+          restLabel: '2.5 นาที',
+          rir: 'RIR 1–2',
+          img: 'images/leg-press.jpg',
+          subs: [
+            { name: 'Goblet Squat', img: 'images/smith-squat.jpg' },
+            { name: 'Smith Machine Squat', img: 'images/smith-squat.jpg' }
+          ]
+        },
+        {
+          id: 'p2-2',
+          name: 'Bulgarian Split Squat (ตัวเปล่า/DB)',
+          muscle: 'ก้น & ขา (แก้ผิวเปลือกส้ม)',
+          sets: 3,
+          reps: '10–12/ข้าง',
+          restSec: 105,
+          restLabel: '90 วิ–2 นาที',
+          rir: 'RIR 1–2',
+          img: 'images/split-squat.jpg',
+          subs: [
+            { name: 'Walking Lunges', img: 'images/split-squat.jpg' },
+            { name: 'Smith Split Squat', img: 'images/split-squat.jpg' }
+          ]
+        },
+        {
+          id: 'p2-3',
+          name: 'Seated Leg Curl Machine',
+          muscle: 'ต้นขาด้านหลัง (Hamstrings)',
+          sets: 3,
+          reps: '10–12',
+          restSec: 90,
+          restLabel: '90 วิ',
+          rir: 'RIR 1–2',
+          img: 'images/leg-curl.jpg',
+          subs: [
+            { name: 'Lying Leg Curl', img: 'images/lying-leg-curl.jpg' },
+            { name: 'Ball Leg Curl', img: 'images/leg-curl.jpg' }
+          ]
+        },
+        {
+          id: 'p2-4',
+          name: 'Hip Adduction Machine (หนีบขาใน)',
+          muscle: 'ต้นขาด้านในกระชับ',
+          sets: 2,
+          reps: '15–20',
+          restSec: 60,
+          restLabel: '60 วิ',
+          rir: 'RIR 1–2',
+          img: 'images/hip-adduction.jpg',
+          subs: [
+            { name: 'Sumo Goblet Squat', img: 'images/smith-squat.jpg' },
+            { name: 'Cable Adduction', img: 'images/hip-adduction.jpg' }
+          ]
+        },
+        {
+          id: 'p2-5',
+          name: 'Leg Extension Machine',
+          muscle: 'หน้าขา (กระชับความตึงผิว)',
+          sets: 2,
+          reps: '12–15',
+          restSec: 75,
+          restLabel: '60–90 วิ',
+          rir: 'RIR 1–2',
+          img: 'images/leg-extension.jpg',
+          subs: [
+            { name: 'Step-Up ขึ้นกล่อง', img: 'images/step-up.jpg' },
+            { name: 'Wall Sit 45 วิ', img: 'images/leg-extension.jpg' }
+          ]
+        }
+      ]
+    },
+    {
+      id: 'day3',
+      shortLabel: 'วันที่ 3',
+      shortSub: 'Glutes',
+      fullDay: 'วันที่ 3',
+      dayTag: 'DAY 3',
+      title: 'GLUTES & CORE + MAIN CARDIO',
+      isRest: false,
+      setsSummary: '11 Working Sets เบาข้อต่อ',
+      duration: 'เวท ~40 นาที • Cardio 45–50 นาที',
+      focus: 'ปั้นก้นเฉพาะจุด (แรงกระแทกต่ำ) • หน้าท้องชั้นลึก • คาดิโอหลัก',
+      warmup: 'Dynamic Mobility 5 นาที + วอร์มข้อต่อและแกนกลาง',
+      cardio: 'Main Cardio Zone 2: เดินชันบนลู่วิ่ง (ชัน 6–10%, เร็ว 4.2–4.8) หรือ StairMaster / Elliptical 45–50 นาที (~250–280 kcal) ระดับ Talk Test • พรุ่งนี้พักเต็มวัน',
+      tip: 'วันนี้แรงกระแทกข้อต่อต่ำ • เน้นคาดิโอต่อเนื่องเพื่อดึงไขมันช่องท้องระดับ 11 ออกมาใช้',
+      exercises: [
+        {
+          id: 'p3-1',
+          name: 'Hip Abduction Machine (โน้มตัวหน้าเล็กน้อย)',
+          muscle: 'ข้างสะโพก & ก้นส่วนบน',
+          sets: 3,
+          reps: '15–20',
+          restSec: 60,
+          restLabel: '60 วิ',
+          rir: 'RIR 1–2',
+          img: 'images/hip-abduction.jpg',
+          subs: [
+            { name: 'Cable Hip Abduction', img: 'images/hip-abduction.jpg' },
+            { name: 'Mini-Band Walk', img: 'images/hip-abduction.jpg' }
+          ]
+        },
+        {
+          id: 'p3-2',
+          name: 'Cable Glute Kickback',
+          muscle: 'ยกกระชับก้น (Gluteus Maximus)',
+          sets: 3,
+          reps: '12–15/ข้าง',
+          restSec: 60,
+          restLabel: '60 วิ',
+          rir: 'RIR 1–2',
+          img: 'images/glute-kickback.jpg',
+          subs: [
+            { name: 'Glute Kickback Machine', img: 'images/glute-kickback.jpg' },
+            { name: 'Donkey Kick', img: 'images/glute-kickback.jpg' }
+          ]
+        },
+        {
+          id: 'p3-3',
+          name: 'Dead Bug (หรือ Plank 45–60 วิ)',
+          muscle: 'หน้าท้องชั้นลึก (ช่วยให้พุงแบนราบ)',
+          sets: 3,
+          reps: '10–12/ข้าง',
+          restSec: 60,
+          restLabel: '60 วิ',
+          rir: 'RIR 1–2',
+          img: 'images/dead-bug.jpg',
+          subs: [
+            { name: 'Pallof Press', img: 'images/dead-bug.jpg' },
+            { name: 'Bird-Dog', img: 'images/dead-bug.jpg' }
+          ]
+        },
+        {
+          id: 'p3-4',
+          name: 'Reverse Crunch บนเบาะ',
+          muscle: 'หน้าท้องส่วนล่าง (ลดพุงล่าง)',
+          sets: 2,
+          reps: '12–15',
+          restSec: 60,
+          restLabel: '60 วิ',
+          rir: 'RIR 1–2',
+          img: 'images/knee-raise.jpg',
+          subs: [
+            { name: 'Captain’s Chair Knee Raise', img: 'images/knee-raise.jpg' },
+            { name: 'Cable Crunch', img: 'images/ab-crunch.jpg' }
+          ]
+        }
+      ]
+    },
+    {
+      id: 'day4',
+      shortLabel: 'วันที่ 4',
+      shortSub: 'Upper B',
+      fullDay: 'วันที่ 4',
+      dayTag: 'DAY 4',
+      title: 'UPPER B + CARDIO',
+      isRest: false,
+      setsSummary: '12 Working Sets',
+      duration: 'เวท ~50 นาที • Cardio 35–40 นาที',
+      focus: 'หลังส่วนบน • อก • ไหล่หลัง • แก้สมดุลแขนซ้าย–ขวา',
+      warmup: 'Dynamic Mobility 5 นาที + วอร์มท่าแรก 1–2 เซตเบา',
+      cardio: 'Zone 2 หลังเวท: Elliptical หรือ Stationary Bike 35–40 นาที (~190–220 kcal) ระดับ Talk Test (เก็บแรงขาไว้เล่น Lower B พรุ่งนี้)',
+      tip: 'โฟกัสการดึงศอกให้ลึกในท่าหลัง • คุมจังหวะแขนขวาและซ้ายให้เท่ากัน (เริ่มจากแขนขวาที่อ่อนกว่าก่อน)',
+      exercises: [
+        {
+          id: 'p4-1',
+          name: 'Single-Arm Cable Lat Pulldown',
+          muscle: 'แก้สมดุลซ้าย–ขวา & หลังปีก',
+          sets: 3,
+          reps: '10–12/ข้าง',
+          restSec: 90,
+          restLabel: '90 วิ',
+          rir: 'RIR 1–2',
+          img: 'images/lat-pulldown.jpg',
+          subs: [
+            { name: 'Neutral-Grip Lat Pulldown', img: 'images/lat-pulldown.jpg' },
+            { name: 'Machine Pulldown', img: 'images/lat-pulldown.jpg' }
+          ]
+        },
+        {
+          id: 'p4-2',
+          name: 'Chest-Supported Row Machine (จับกว้าง)',
+          muscle: 'หลังส่วนบน & แก้หลังค่อม',
+          sets: 3,
+          reps: '10–12',
+          restSec: 120,
+          restLabel: '2 นาที',
+          rir: 'RIR 1–2',
+          img: 'images/seated-row.jpg',
+          subs: [
+            { name: 'Wide Seated Cable Row', img: 'images/cable-row.jpg' },
+            { name: 'One-Arm DB Row', img: 'images/cable-row.jpg' }
+          ]
+        },
+        {
+          id: 'p4-3',
+          name: 'Pec Deck Fly',
+          muscle: 'กระชับทรวงอก & ข้างรักแร้',
+          sets: 2,
+          reps: '12–15',
+          restSec: 90,
+          restLabel: '90 วิ',
+          rir: 'RIR 1–2',
+          img: 'images/pec-deck.jpg',
+          subs: [
+            { name: 'Cable Chest Fly', img: 'images/cable-fly.jpg' },
+            { name: 'Incline Chest Machine', img: 'images/incline-press.jpg' }
+          ]
+        },
+        {
+          id: 'p4-4',
+          name: 'Rope Face Pull',
+          muscle: 'เปิดไหล่ & แก้ไหล่ห่อ',
+          sets: 2,
+          reps: '12–15',
+          restSec: 75,
+          restLabel: '60–90 วิ',
+          rir: 'RIR 1–2',
+          img: 'images/face-pull.jpg',
+          subs: [
+            { name: 'Reverse Pec Deck', img: 'images/rear-delt.jpg' },
+            { name: 'Band Pull-Apart', img: 'images/rear-delt.jpg' }
+          ]
+        },
+        {
+          id: 'p4-5',
+          name: 'Alternating Dumbbell Hammer Curl',
+          muscle: 'ต้นแขนด้านหน้า (กระชับแขน/สมดุลซ้าย–ขวา)',
+          sets: 2,
+          reps: '12–15',
+          restSec: 75,
+          restLabel: '60–90 วิ',
+          rir: 'RIR 1–2',
+          img: 'images/hammer-curl.jpg',
+          subs: [
+            { name: 'Cable Biceps Curl', img: 'images/bicep-curl.jpg' },
+            { name: 'Preacher Curl Machine', img: 'images/bicep-curl.jpg' }
+          ]
+        }
+      ]
+    },
+    {
+      id: 'day5',
+      shortLabel: 'วันที่ 5',
+      shortSub: 'Lower B',
+      fullDay: 'วันที่ 5',
+      dayTag: 'DAY 5',
+      title: 'LOWER B',
+      isRest: false,
+      setsSummary: '13 Working Sets',
+      duration: 'เวท ~50 นาที • งด Cardio',
+      focus: 'ปั้นก้นหนัก • ต้นขาด้านหลัง • หน้าท้อง',
+      warmup: 'Dynamic Mobility 5 นาที + วอร์ม Hip Thrust เบา ๆ',
+      cardio: 'งดคาดิโอ เพื่อให้ก้นและขาฟื้นตัวเต็มที่ก่อนพักวันจันทร์',
+      noCardio: true,
+      tip: 'เกร็งก้นค้าง 1 วินาทีที่จุดสูงสุดของ Hip Thrust • พับสะโพกไปหลัง (Hip Hinge) ในท่า RDL',
+      exercises: [
+        {
+          id: 'p5-1',
+          name: 'Hip Thrust Machine',
+          muscle: 'ท่าปั้นก้นหลัก (Glutes)',
+          sets: 3,
+          reps: '10–12',
+          restSec: 150,
+          restLabel: '2.5 นาที',
+          rir: 'RIR 1–2',
+          img: 'images/hip-thrust.jpg',
+          subs: [
+            { name: 'Smith Hip Thrust', img: 'images/hip-thrust.jpg' },
+            { name: 'Barbell Glute Bridge', img: 'images/hip-thrust.jpg' }
+          ]
+        },
+        {
+          id: 'p5-2',
+          name: 'Dumbbell / Smith Machine RDL',
+          muscle: 'ต้นขาด้านหลัง & ยกก้น',
+          sets: 3,
+          reps: '10–12',
+          restSec: 150,
+          restLabel: '2.5 นาที',
+          rir: 'RIR 1–2',
+          img: 'images/smith-squat.jpg',
+          subs: [
+            { name: 'Cable Pull-Through', img: 'images/glute-kickback.jpg' },
+            { name: 'Kettlebell RDL', img: 'images/smith-squat.jpg' }
+          ]
+        },
+        {
+          id: 'p5-3',
+          name: '45° Back Extension (งอหลังบนนิดหน่อย เน้นก้น)',
+          muscle: 'แฮมสตริง & ก้นส่วนล่าง',
+          sets: 3,
+          reps: '12–15',
+          restSec: 90,
+          restLabel: '90 วิ',
+          rir: 'RIR 1–2',
+          img: 'images/back-extension.jpg',
+          subs: [
+            { name: 'Lying Leg Curl', img: 'images/lying-leg-curl.jpg' },
+            { name: 'Glute Bridge Hold', img: 'images/hip-thrust.jpg' }
+          ]
+        },
+        {
+          id: 'p5-4',
+          name: 'Step-Up ขึ้นกล่อง (โน้มตัวหน้า)',
+          muscle: 'ก้นด้านล่าง & ขาเรียว',
+          sets: 2,
+          reps: '10–12/ข้าง',
+          restSec: 90,
+          restLabel: '90 วิ',
+          rir: 'RIR 1–2',
+          img: 'images/step-up.jpg',
+          subs: [
+            { name: 'Reverse Lunge', img: 'images/split-squat.jpg' },
+            { name: 'Hack Squat Machine', img: 'images/hack-squat.jpg' }
+          ]
+        },
+        {
+          id: 'p5-5',
+          name: 'Abdominal Crunch Machine',
+          muscle: 'หน้าท้องส่วนบน (ม้วนหลัง)',
+          sets: 2,
+          reps: '12–15',
+          restSec: 75,
+          restLabel: '60–90 วิ',
+          rir: 'RIR 1–2',
+          img: 'images/ab-crunch.jpg',
+          subs: [
+            { name: 'Plank 45–60 วิ', img: 'images/ab-crunch.jpg' },
+            { name: 'Dead Bug', img: 'images/dead-bug.jpg' }
+          ]
+        }
+      ]
+    }
+  ],
+
+  weeklyVolume: [
+    { group: 'ก้น (Glutes)', detail: '9 เซตตรง (Hip Thrust 3, Abduction 3, Kickback 3) + แรงกระตุ้นหลักจาก RDL, Back Ext, Split Squat, Step-Up, Leg Press' },
+    { group: 'ต้นขา (Quads / Ham / Add)', detail: 'Quads 8–10 เซต • Hamstrings 9 เซต • Adductors 2 เซตตรง' },
+    { group: 'หลัง / อก / ไหล่ / แขน', detail: 'หลัง 12 เซต • อก 4 เซต • ไหล่ 4 เซต • แขน 4 เซตตรง' },
+    { group: 'หน้าท้อง (Core)', detail: '7 เซต (เน้นกล้ามเนื้อชั้นลึกให้พุงแบน)' }
+  ],
+
+  cardioSummary: {
+    totalMinutes: '115–130 นาที / สัปดาห์',
+    totalExerciseBurn: '~1,400–1,650 kcal / สัปดาห์',
+    cardioBurnTotal: '~650–750 kcal / สัปดาห์',
+    weightBurnTotal: '~750–900 kcal / สัปดาห์ (~150–180 kcal/ครั้ง รวม EPOC)',
+    dailyWalkBurn: '~100–120 kcal / วัน (~700–840 kcal/สัปดาห์ จาก ~3,000 ก้าว)',
+    schedule: [
+      { id: 'c-day1', day: 'วันที่ 1 (หลัง Upper A)', duration: '35–40 นาที', burn: '~190–220 kcal', mode: 'เดินชันต่ำ 4–6% (เร็ว 4.2–4.8) หรือ Elliptical' },
+      { id: 'c-day3', day: 'วันที่ 3 (Main Cardio)', duration: '45–50 นาที', burn: '~250–280 kcal', mode: 'เดินชัน 6–10% (เร็ว 4.2–4.8) หรือ StairMaster / Elliptical' },
+      { id: 'c-day4', day: 'วันที่ 4 (หลัง Upper B)', duration: '35–40 นาที', burn: '~190–220 kcal', mode: 'Elliptical หรือ Stationary Bike (เก็บแรงขาไว้ Lower B)' }
+    ],
+    restWalks: [
+      { id: 'w-mon', day: 'วันจันทร์ (วันพัก)', goal: 'เดินเล่นหลังมื้อเย็น 20–25 นาที (~2,500 ก้าว)' },
+      { id: 'w-fri', day: 'วันศุกร์ (วันพัก)', goal: 'เดินเล่นหลังมื้อเย็น 20–25 นาที (~2,500 ก้าว)' }
+    ],
+    benefit: 'คาดิโอ Low-Impact ระดับ Zone 2 (Talk Test) ช่วยดึงไขมันช่องท้องระดับ 11 ออกมาใช้เป็นพลังงานหลัก และกระตุ้นระบบไหลเวียนเลือด/น้ำเหลืองที่ต้นขาเพื่อช่วยลดผิวเปลือกส้มโดยไม่ทำลายกล้ามเนื้อ'
+  },
+
+  nutrition: {
+    bmr: '1,149 kcal',
+    tdee: '~1,650 kcal',
+    targetKcal: '1,350–1,400',
+    deficitNote: 'ติดลบอ่อนๆ ~250–300 kcal/วัน (~1,750–2,100 kcal/สัปดาห์) → เป้าลดไขมัน ~0.3–0.4 kg/สัปดาห์ • ห้ามกินต่ำกว่า BMR (1,149 kcal) / อย่าอดต่ำกว่า 1,200 kcal',
+    macros: [
+      { label: 'โปรตีน (Protein)', val: '95–100 g', sub: '~400 kcal (28%) • ~2.7 g/kg FFM ดึงผิวตึงและคุมหิว' },
+      { label: 'ไขมันดี (Fat)', val: '45 g', sub: '~400 kcal (29%) • ห้ามต่ำกว่า 40g เพื่อฮอร์โมนและรอบเดือน' },
+      { label: 'คาร์บ (Carbs)', val: '135–145 g', sub: '~560 kcal (43%) • เน้นมื้อเช้าและรอบเวลาซ้อม' }
+    ],
+    meals: [
+      { title: 'มื้อเช้า', protein: '~25g', desc: 'ซอยโปรตีน (Soy Isolate) 1 สกู๊ป (~25g โปรตีน) + ขนมปังโฮลวีต 1 แผ่น หรือกล้วยหอม 1 ลูก' },
+      { title: 'มื้อเที่ยง', protein: '~30g', desc: 'ข้าวสวย 1 ทัพพี + อกไก่ / ปลา / สันในหมู 100–120g (~25g) + ไข่ต้ม 1 ฟอง + ผัก' },
+      { title: 'มื้อบ่าย / หลังเวท', protein: '~25g', desc: 'ซอยโปรตีน 1 สกู๊ป (~25g) หรือสลับเป็นไข่ต้มเซเว่น 2 ฟอง / นมโปรตีนสูงสูตร 0% น้ำตาล' },
+      { title: 'มื้อเย็น', protein: '~25g', desc: 'ข้าวสวย 1 ทัพพี + เนื้อสัตว์ลีน / ปลา 100–120g (~25g) + ผักนึ่งหรือผัดน้ำมันน้อย' }
+    ],
+    coupleTip: 'ทริกทานอาหารคู่กับแฟน (แดน): สั่งหรือทำเมนูเดียวกันได้เลย แค่ตักข้าว ~1 ทัพพีและเนื้อสัตว์ลีน ~100–120g',
+    healthCare: [
+      { title: 'น้ำดื่ม 2.0–2.5 ลิตร/วัน', detail: 'น้ำในร่างกายเดิมต่ำกว่าเกณฑ์ (26.4 L) การดื่มน้ำพอช่วยลดอาการบวมน้ำใต้ผิวและเพิ่มความยืดหยุ่นของผิว' },
+      { title: 'แคลเซียม & วิตามินดี', detail: 'แร่ธาตุ/กระดูกเดิมต่ำ (2.63 kg) แนะนำเสริมโยเกิร์ตไขมันต่ำ นมถั่วเหลืองเสริมแคลเซียม หรือปลาเล็กปลาน้อย คู่กับการเวทเพื่อกระตุ้นมวลกระดูก' },
+      { title: 'การพักผ่อน 7–8 ชม./คืน', detail: 'ช่วยควบคุมฮอร์โมนความหิวและการฟื้นตัวของกล้ามเนื้อ' }
+    ]
+  },
+
+  keyLifts: [
+    'Leg Press Machine (วางเท้ากลาง–สูง กว้างนิดหน่อย)',
+    'Hip Thrust Machine',
+    'Dumbbell / Smith Machine RDL',
+    'Lat Pulldown (จับกลาง/กว้าง)',
+    'Hip Abduction Machine (โน้มตัวหน้าเล็กน้อย)'
+  ]
+};

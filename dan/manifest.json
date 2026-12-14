@@ -1,0 +1,16 @@
+{
+  "name": "DAN'S BODY RECOMP HUB",
+  "short_name": "Dan Recomp",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#F7F6F2",
+  "theme_color": "#2D5A4C",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

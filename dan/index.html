@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="th" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#F7F6F2" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Dan Recomp" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="icon.svg" />
+  <link rel="apple-touch-icon" href="icon.svg" />
+  <title>DAN'S BODY RECOMP HUB</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Header (Responsive: Desktop Top Nav + Mobile Slim Bar) -->
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">D</div>
+        <div>
+          <div class="brand-title">DAN'S BODY RECOMP HUB</div>
+          <div class="brand-sub">180 ซม. • 77.4 กก. • InBody 68/100</div>
+        </div>
+      </div>
+
+      <nav class="desktop-nav" role="tablist" aria-label="เมนูหลัก">
+        <button class="nav-link active" data-tab="overview" role="tab" aria-selected="true">Overview & InBody</button>
+        <button class="nav-link" data-tab="workout" role="tab" aria-selected="false">Workout</button>
+        <button class="nav-link" data-tab="nutrition" role="tab" aria-selected="false">Nutrition</button>
+        <button class="nav-link" data-tab="guide" role="tab" aria-selected="false">Guide</button>
+        <button class="nav-link" data-tab="tracker" role="tab" aria-selected="false">Tracker</button>
+      </nav>
+
+      <div style="display:flex;align-items:center;gap:6px;flex-shrink:0;">
+        <a href="../index.html" class="btn-ghost btn-sm" style="display:inline-flex;align-items:center;text-decoration:none;">← สลับคน</a>
+        <button id="themeToggle" class="theme-icon-btn" aria-label="สลับโหมดสี">
+          <span id="themeIcon" aria-hidden="true"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <!-- ==================== 1. OVERVIEW & INBODY ==================== -->
+    <section id="tab-overview" class="tab-panel active">
+      <div id="overviewContent"></div>
+    </section>
+
+    <!-- ==================== 2. WORKOUT ==================== -->
+    <section id="tab-workout" class="tab-panel">
+      <!-- Phase Reminder Switcher -->
+      <div class="phase-banner" id="phaseBanner"></div>
+
+      <!-- Quick Rest Timer Presets -->
+      <div class="quick-timer-bar">
+        <span class="qt-label">จับเวลาพักด่วน</span>
+        <div class="qt-pills">
+          <button class="qt-btn" data-quick-timer="60">60 วิ</button>
+          <button class="qt-btn" data-quick-timer="90">90 วิ</button>
+          <button class="qt-btn" data-quick-timer="120">2 นาที</button>
+          <button class="qt-btn" data-quick-timer="150">2.5 นาที</button>
+          <button class="qt-btn" data-quick-timer="180">3 นาที</button>
+        </div>
+      </div>
+
+      <!-- 7-Day Selector -->
+      <div class="day-selector" id="daySelector" role="tablist" aria-label="เลือกวันในสัปดาห์"></div>
+
+      <!-- Day Summary Header -->
+      <div id="dayHeaderCard"></div>
+
+      <!-- Exercises / Rest Day Content -->
+      <div id="workoutBody"></div>
+
+      <!-- Weekly Direct Volume Summary -->
+      <div class="card volume-card">
+        <div class="card-header-row">
+          <div>
+            <h3>Weekly Direct Volume</h3>
+            <p class="muted">ปริมาณเซตตรงรายสัปดาห์ (5 วัน • 90 Working Sets)</p>
+          </div>
+        </div>
+        <div id="weeklyVolumeGrid" class="volume-grid"></div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. NUTRITION ==================== -->
+    <section id="tab-nutrition" class="tab-panel">
+      <div id="nutritionContent"></div>
+    </section>
+
+    <!-- ==================== 4. GUIDE ==================== -->
+    <section id="tab-guide" class="tab-panel">
+      <div class="page-head">
+        <div class="eyebrow">TRAINING PROTOCOLS</div>
+        <h1>คู่มือการฝึกและปรับแผน</h1>
+      </div>
+
+      <div class="guide-grid">
+        <article class="card">
+          <div class="guide-num">01 • WARM-UP PROTOCOL</div>
+          <h3>ขั้นตอนวอร์มอัป</h3>
+          <ul class="clean-list">
+            <li><strong>Dynamic Mobility (5 นาที):</strong> หมุนข้อต่อ แขน ไหล่ สะโพก และยืดแบบเคลื่อนไหว</li>
+            <li><strong>Acclimation Sets (เฉพาะท่าแรกของแต่ละมัดกล้ามเนื้อ):</strong>
+              <div class="sub-steps">
+                <span>เซต 1: <strong>50%</strong> ของน้ำหนักจริง × 8 ครั้ง (เบามาก ปรับฟีลข้อต่อ)</span>
+                <span>เซต 2: <strong>75%</strong> ของน้ำหนักจริง × 4 ครั้ง (จับจังหวะและแนวแรง)</span>
+                <span>เซต 3: <strong>90%</strong> ของน้ำหนักจริง × 1–2 ครั้ง (กระตุ้นระบบประสาท ไม่ให้เหนื่อย)</span>
+              </div>
+            </li>
+            <li>พัก <strong>2 นาที</strong> ก่อนเริ่ม Working Set เซตจริงที่ 1</li>
+          </ul>
+        </article>
+
+        <article class="card">
+          <div class="guide-num">02 • DOUBLE PROGRESSION</div>
+          <h3>กฎการเพิ่มน้ำหนัก</h3>
+          <ul class="clean-list">
+            <li><strong>เฟสเก็บฟอร์ม (สัปดาห์ที่ 1–2):</strong> เล่นครบทุกเซต น้ำหนักเบา <strong>RIR 3–4</strong></li>
+            <li><strong>เฟสพัฒนาจริง (สัปดาห์ที่ 3+):</strong> คงน้ำหนักเดิมแล้วเพิ่มจำนวนครั้งจนทำได้ถึงเพดานบนของช่วงที่กำหนด <strong>ครบทุกเซต</strong> (เช่น 8 → 10 → 12 ครั้ง) สัปดาห์ถัดไปจึงเพิ่มน้ำหนักเหล็ก:
+              <div class="sub-steps">
+                <span>ท่าขา / หลัง: เพิ่ม <strong>+2.5 ถึง +5 kg</strong></span>
+                <span>ท่าอก / ไหล่ / แขน: เพิ่ม <strong>+1 ถึง +2.5 kg</strong></span>
+              </div>
+            </li>
+            <li><strong>จังหวะยก (Tempo):</strong> ผ่อนลง (Eccentric) 2–3 วินาที • ดัน/ดึงมั่นคง 1 วินาที • คุม RIR 1–2</li>
+          </ul>
+        </article>
+
+        <article class="card">
+          <div class="guide-num">03 • HYBRID 2–3 SETS</div>
+          <h3>ตัวเลือกปรับเป็น Hybrid 2–3 เซต</h3>
+          <p class="muted" style="margin-bottom:10px;">เดือนที่ 1–3 คงค่าเริ่มต้นที่ 3 เซตตามตาราง หากสัปดาห์ที่ 4+ หรือเดือนที่ 4+ เริ่มยกหนักและคุม RIR 0–1 ได้แม่น หรือรู้สึกวันพฤหัสฯ (20 เซต) / เสาร์ (21 เซต) ล้าสะสม ให้คงท่าหลักไว้ 3 เซต แล้วลดท่ารองเหลือ 2 เซตเข้มข้น:</p>
+          <ul class="clean-list">
+            <li><strong>วันอังคาร:</strong> ลด Flat Chest Press (3→2), Reverse Pec Deck (3→2)</li>
+            <li><strong>วันพฤหัสบดี:</strong> ลด Pushdown (3→2), Rope Hammer Curl (3→2), Lateral Raise (4→3)</li>
+            <li><strong>วันเสาร์:</strong> ลด Cable Fly (3→2), Cross-Body Triceps (3→2), Bayesian Curl (3→2)</li>
+          </ul>
+        </article>
+
+        <article class="card">
+          <div class="guide-num">04 • REACTIVE DELOAD</div>
+          <h3>การล้างความล้าสะสม (Deload)</h3>
+          <ul class="clean-list">
+            <li><strong>สัญญาณเตือน:</strong> แรงยกตก 2 ครั้งติดกัน, ข้อศอก/ไหล่/เข่าตึงเรื้อรัง, นอนไม่หลับหรือล้าสะสม</li>
+            <li><strong>วิธีทำ (1 สัปดาห์):</strong> ลดจำนวน Working Sets ลง <strong>50%</strong> และลดน้ำหนักเหล็ก <strong>15–20%</strong> (คุม RIR 3–4) เพื่อให้เส้นเอ็นและข้อต่อฟื้นตัวเต็มที่</li>
+          </ul>
+        </article>
+
+        <article class="card guide-full">
+          <div class="guide-num">05 • CALIBRATION (ทุก 3–4 สัปดาห์)</div>
+          <h3>เกณฑ์ติดตามผลและปรับแคลอรี</h3>
+          <div class="calibration-grid">
+            <div class="cal-box cal-good">
+              <div class="cal-title">รอบเอวลด 0.5–1 ซม. + แรงยกเพิ่มขึ้น</div>
+              <p>แผนตรงเป๊ะ ทำต่อยาว ๆ ไม่ต้องปรับ</p>
+            </div>
+            <div class="cal-box cal-warn">
+              <div class="cal-title">น้ำหนักเฉลี่ย & รอบเอวนิ่งครบ 4 สัปดาห์</div>
+              <p>ลดคาร์บลง <strong>~150 kcal</strong> หรือเพิ่มก้าวเดิน <strong>+2,000–2,500 ก้าว/วัน</strong> (คงโปรตีน 150g)</p>
+            </div>
+            <div class="cal-box cal-info">
+              <div class="cal-title">น้ำหนักลงเร็วเกิน 0.6–0.7 kg/สัปดาห์ + แรงตก</div>
+              <p>เพิ่มคาร์บกลับ <strong>+140–150 kcal</strong> เพื่อรักษามวลกล้ามเนื้อ</p>
+            </div>
+          </div>
+          <p class="muted" style="margin-top:12px;">แนะนำตรวจ InBody ซ้ำทุก <strong>2–3 เดือน</strong> เพื่อเทียบกับ Baseline วันที่ 13 ธ.ค. 2026</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ==================== 5. TRACKER ==================== -->
+    <section id="tab-tracker" class="tab-panel">
+      <div class="page-head">
+        <div class="eyebrow">PROGRESS & DATA LOG</div>
+        <h1>บันทึกผลและติดตามพัฒนาการ</h1>
+      </div>
+
+      <!-- Summary Delta Cards -->
+      <div class="summary-grid" id="trackerSummary"></div>
+
+      <!-- Morning Weight Average Logger + Chart -->
+      <div class="card">
+        <div class="card-header-row">
+          <div>
+            <h3>น้ำหนักตอนเช้า & ค่าเฉลี่ย 7 วัน</h3>
+            <p class="muted" id="weightTrendNote">ชั่งตอนเช้าหลังเข้าห้องน้ำ 4–7 วัน/สัปดาห์ (Baseline: 77.4 kg)</p>
+          </div>
+        </div>
+        <form id="weightLogForm" class="inline-form">
+          <input type="number" inputmode="decimal" id="morningWeightInput" step="0.1" min="45" max="150" placeholder="เช่น 77.2 กก." required />
+          <button type="submit" class="btn-primary">บันทึกน้ำหนัก</button>
+        </form>
+        <div id="weightChartWrap" class="chart-wrap"></div>
+        <div id="weightHistoryList" class="history-list"></div>
+      </div>
+
+      <!-- Body Measurements (Every 2-4 weeks) -->
+      <div class="card">
+        <div class="card-header-row">
+          <div>
+            <h3>สัดส่วนร่างกาย (ทุก 2–4 สัปดาห์)</h3>
+            <p class="muted">วัดแนบผิว: เอวระดับสะดือ • อกระดับหัวนม • แขนตอนเบ่ง • ต้นขา</p>
+          </div>
+          <select id="measureUnitSelect" class="unit-select" aria-label="หน่วยวัดสัดส่วน">
+            <option value="นิ้ว">นิ้ว</option>
+            <option value="ซม.">ซม.</option>
+          </select>
+        </div>
+
+        <form id="measureForm" class="measure-form">
+          <div class="field">
+            <label for="mWaist" id="mWaistLabel">รอบเอว (นิ้ว)</label>
+            <input type="number" inputmode="decimal" id="mWaist" step="0.1" placeholder="34.0" required />
+          </div>
+          <div class="field">
+            <label for="mChest" id="mChestLabel">รอบอก (นิ้ว)</label>
+            <input type="number" inputmode="decimal" id="mChest" step="0.1" placeholder="40.0" />
+          </div>
+          <div class="field">
+            <label for="mArm" id="mArmLabel">รอบแขนตอนเบ่ง (นิ้ว)</label>
+            <input type="number" inputmode="decimal" id="mArm" step="0.1" placeholder="—" />
+          </div>
+          <div class="field">
+            <label for="mThigh" id="mThighLabel">รอบต้นขา (นิ้ว)</label>
+            <input type="number" inputmode="decimal" id="mThigh" step="0.1" placeholder="—" />
+          </div>
+          <button type="submit" class="btn-primary field-full">บันทึกสัดส่วน</button>
+        </form>
+        <div id="measureHistoryList" class="history-list"></div>
+      </div>
+
+      <!-- Strength PRs (Auto + Manual Key Lifts) -->
+      <div class="card">
+        <div class="card-header-row">
+          <div>
+            <h3>สถิติน้ำหนักยก (PR & Key Lifts)</h3>
+            <p class="muted">ดึงอัตโนมัติจากหน้า Workout หรือบันทึกเพิ่มเองด้านล่าง</p>
+          </div>
+        </div>
+        <form id="manualPrForm" class="pr-form">
+          <select id="prLiftSelect" class="unit-select pr-select" aria-label="เลือกท่าหลัก"></select>
+          <input type="number" inputmode="decimal" id="prWeightInput" step="0.5" min="1" placeholder="น้ำหนัก (kg)" required />
+          <input type="number" inputmode="numeric" id="prRepsInput" min="1" max="30" placeholder="ครั้ง" required />
+          <button type="submit" class="btn-secondary">บันทึก</button>
+        </form>
+        <div id="prList" class="pr-list"></div>
+      </div>
+
+      <!-- Workout History & Backup -->
+      <div class="card">
+        <div class="card-header-row">
+          <div>
+            <h3>ประวัติการฝึก & สำรองข้อมูล</h3>
+            <p class="muted">ข้อมูลทั้งหมดเก็บในเครื่อง (LocalStorage) ส่งออกสำรองได้ตลอด</p>
+          </div>
+        </div>
+        <div id="sessionHistoryList" class="history-list" style="margin-bottom:14px;"></div>
+        <div class="backup-actions">
+          <button id="exportDataBtn" class="btn-secondary">ส่งออกข้อมูล (.json)</button>
+          <label class="btn-ghost import-label">
+            นำเข้าข้อมูล
+            <input type="file" id="importDataInput" accept=".json,application/json" hidden />
+          </label>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Floating Rest Timer -->
+  <div id="timerBar" class="timer-bar hidden" role="status" aria-live="polite">
+    <div class="timer-progress-track">
+      <div id="timerProgressFill" class="timer-progress-fill" style="width: 100%"></div>
+    </div>
+    <div class="timer-top">
+      <div class="timer-info">
+        <span class="timer-dot"></span>
+        <span class="timer-label" id="timerLabel">พักระหว่างเซต</span>
+      </div>
+      <button id="timerCloseBtn" class="timer-close" aria-label="ปิด">✕</button>
+    </div>
+    <div class="timer-bottom">
+      <div class="timer-clock" id="timerClock">02:00</div>
+      <div class="timer-actions">
+        <button id="timerMinus15" class="btn-ghost btn-sm">-15 วิ</button>
+        <button id="timerPlus15" class="btn-ghost btn-sm">+15 วิ</button>
+        <button id="timerToggleBtn" class="btn-secondary btn-sm">หยุด</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mobile Bottom Navigation Bar (5 Tabs) -->
+  <nav class="bottom-nav" role="tablist" aria-label="เมนูหลัก">
+    <button class="bottom-tab active" data-tab="overview" role="tab" aria-selected="true">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>
+      <span>ภาพรวม</span>
+    </button>
+    <button class="bottom-tab" data-tab="workout" role="tab" aria-selected="false">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 6.5h11M6.5 17.5h11M4 10v4M20 10v4M7 5v14M17 5v14"/></svg>
+      <span>ตารางฝึก</span>
+    </button>
+    <button class="bottom-tab" data-tab="nutrition" role="tab" aria-selected="false">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
+      <span>โภชนาการ</span>
+    </button>
+    <button class="bottom-tab" data-tab="guide" role="tab" aria-selected="false">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+      <span>คู่มือ</span>
+    </button>
+    <button class="bottom-tab" data-tab="tracker" role="tab" aria-selected="false">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+      <span>บันทึกผล</span>
+    </button>
+  </nav>
+
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <!-- Image Lightbox -->
+  <div id="lightbox" class="lightbox hidden" role="dialog" aria-modal="true" aria-label="ขยายภาพท่าฝึก">
+    <div class="lightbox-card">
+      <div class="lightbox-head">
+        <span id="lightboxTitle" class="lightbox-title"></span>
+        <button id="lightboxClose" class="timer-close" aria-label="ปิด">✕</button>
+      </div>
+      <img id="lightboxImg" src="" alt="" />
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

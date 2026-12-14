@@ -1,0 +1,16 @@
+{
+  "name": "PLAI'S BODY RECOMP HUB",
+  "short_name": "Plai Recomp",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#F9F7F5",
+  "theme_color": "#B66B68",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

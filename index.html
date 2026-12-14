@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="th" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#F7F6F2" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="Gym Hub" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="icon.svg" />
+  <link rel="apple-touch-icon" href="icon.svg" />
+  <title>GYM HUB — Dan & Plai</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #F7F6F2;
+      --surface: #FFFFFF;
+      --surface-subtle: #F2F1EC;
+      --text: #1C1C1E;
+      --text-secondary: #4A4A4E;
+      --text-muted: #6E6E73;
+      --border: #E6E4DD;
+      --dan: #2D5A4C;
+      --dan-soft: #EBF2EE;
+      --dan-border: #C3D9CE;
+      --plai: #B66B68;
+      --plai-soft: #F7ECEB;
+      --plai-border: #E8CBC9;
+      --shadow: 0 8px 24px rgba(28, 28, 30, 0.06);
+    }
+
+    [data-theme="dark"] {
+      --bg: #121413;
+      --surface: #1B1E1C;
+      --surface-subtle: #232825;
+      --text: #F4F4F0;
+      --text-secondary: #C8CBC8;
+      --text-muted: #8E9590;
+      --border: #2C322E;
+      --dan: #6EB099;
+      --dan-soft: rgba(110, 176, 153, 0.14);
+      --dan-border: rgba(110, 176, 153, 0.34);
+      --plai: #D99390;
+      --plai-soft: rgba(217, 147, 144, 0.15);
+      --plai-border: rgba(217, 147, 144, 0.36);
+      --shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      font-family: 'Noto Sans Thai', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 28px 18px 40px;
+      line-height: 1.6;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .wrap {
+      width: 100%;
+      max-width: 860px;
+      margin: 0 auto;
+    }
+
+    .top-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+
+    .eyebrow {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    h1 {
+      font-family: 'Inter', 'Noto Sans Thai', sans-serif;
+      font-size: 1.7rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      line-height: 1.25;
+    }
+
+    .sub {
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      margin-top: 4px;
+    }
+
+    .theme-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    .profile-card {
+      text-decoration: none;
+      color: inherit;
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 22px;
+      padding: 24px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      transition: transform 0.18s ease, border-color 0.18s ease;
+    }
+
+    .profile-card:hover {
+      transform: translateY(-3px);
+    }
+
+    .profile-card.dan:hover { border-color: var(--dan); }
+    .profile-card.plai:hover { border-color: var(--plai); }
+
+    .card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .avatar-group {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+    }
+
+    .avatar {
+      width: 48px;
+      height: 48px;
+      border-radius: 15px;
+      font-family: 'Inter', sans-serif;
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: #FFFFFF;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .dan .avatar { background: var(--dan); }
+    .plai .avatar { background: var(--plai); }
+
+    [data-theme="dark"] .avatar { color: #121413; }
+
+    .name {
+      font-size: 1.25rem;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+
+    .meta {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .score-chip {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 5px 11px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .dan .score-chip { background: var(--dan-soft); color: var(--dan); border: 1px solid var(--dan-border); }
+    .plai .score-chip { background: var(--plai-soft); color: var(--plai); border: 1px solid var(--plai-border); }
+
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .stat-box {
+      background: var(--surface-subtle);
+      border-radius: 12px;
+      padding: 10px 10px;
+      text-align: center;
+    }
+
+    .stat-box span {
+      display: block;
+      font-size: 0.72rem;
+      color: var(--text-muted);
+    }
+
+    .stat-box strong {
+      font-family: 'Inter', 'Noto Sans Thai', sans-serif;
+      font-size: 0.96rem;
+      color: var(--text);
+    }
+
+    .goal-line {
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+    }
+
+    .enter-btn {
+      margin-top: auto;
+      height: 44px;
+      border-radius: 12px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      color: #FFFFFF;
+    }
+
+    .dan .enter-btn { background: var(--dan); }
+    .plai .enter-btn { background: var(--plai); }
+    [data-theme="dark"] .enter-btn { color: #121413; }
+
+    .sync-footer {
+      margin-top: 20px;
+      text-align: center;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    @media (min-width: 720px) {
+      .grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <div class="top-row">
+      <div>
+        <div class="eyebrow">INBODY 270 • 5-DAY SYNCED SCHEDULE</div>
+        <h1>GYM HUB</h1>
+        <p class="sub">เลือกโปรไฟล์ที่ต้องการเข้าใช้งาน</p>
+      </div>
+      <button id="themeToggle" class="theme-btn" aria-label="สลับโหมดสี">
+        <span id="themeIcon" aria-hidden="true"></span>
+      </button>
+    </div>
+
+    <section class="grid">
+      <!-- DAN -->
+      <a href="./dan/index.html" class="profile-card dan">
+        <div class="card-head">
+          <div class="avatar-group">
+            <div class="avatar">D</div>
+            <div>
+              <div class="name">Dan (แดน)</div>
+              <div class="meta">180 ซม. • 77.4 กก. • PBF 25.4%</div>
+            </div>
+          </div>
+          <span class="score-chip">InBody 68</span>
+        </div>
+
+        <div class="stats-row">
+          <div class="stat-box"><span>พลังงาน/วัน</span><strong>2,100 kcal</strong></div>
+          <div class="stat-box"><span>โปรตีน</span><strong>150g</strong></div>
+          <div class="stat-box"><span>เวท 5 วัน</span><strong>90 เซต</strong></div>
+        </div>
+
+        <p class="goal-line">Body Recomposition — ลดพุงและไขมันช่องท้อง พร้อมสร้างกล้ามแขน ไหล่ และอกบน</p>
+
+        <div class="enter-btn">เข้าหน้าของ Dan →</div>
+      </a>
+
+      <!-- PLAI -->
+      <a href="./plai/index.html" class="profile-card plai">
+        <div class="card-head">
+          <div class="avatar-group">
+            <div class="avatar">P</div>
+            <div>
+              <div class="name">Plai (ปลาย)</div>
+              <div class="meta">167 ซม. • 57.8 กก. • PBF 37.6%</div>
+            </div>
+          </div>
+          <span class="score-chip">InBody 62</span>
+        </div>
+
+        <div class="stats-row">
+          <div class="stat-box"><span>พลังงาน/วัน</span><strong>1,350–1,400</strong></div>
+          <div class="stat-box"><span>โปรตีน</span><strong>95–100g</strong></div>
+          <div class="stat-box"><span>คาดิโอ</span><strong>115–130 น.</strong></div>
+        </div>
+
+        <p class="goal-line">Fat Loss & Tone — ลดน้ำหนัก ลดพุงล่างและผิวเปลือกส้ม พร้อมปั้นก้นและสัดส่วนกระชับ</p>
+
+        <div class="enter-btn">เข้าหน้าของ Plai →</div>
+      </a>
+    </section>
+
+    <p class="sync-footer">ตารางฝึก 5 วันซิงก์ตรงกัน: อังคาร • พุธ • พฤหัสบดี • เสาร์ • อาทิตย์ (พักจันทร์, ศุกร์)</p>
+  </main>
+
+  <script>
+    const ICON_MOON = `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>`;
+    const ICON_SUN = `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>`;
+    const key = 'hub_landing_theme';
+    let theme = localStorage.getItem(key) || 'light';
+    const icon = document.getElementById('themeIcon');
+    const meta = document.querySelector('meta[name="theme-color"]');
+    function apply() {
+      document.documentElement.setAttribute('data-theme', theme);
+      icon.innerHTML = theme === 'dark' ? ICON_SUN : ICON_MOON;
+      if (meta) meta.setAttribute('content', theme === 'dark' ? '#121413' : '#F7F6F2');
+    }
+    apply();
+    document.getElementById('themeToggle').addEventListener('click', () => {
+      theme = theme === 'dark' ? 'light' : 'dark';
+      localStorage.setItem(key, theme);
+      apply();
+    });
+  </script>
+</body>
+</html>

@@ -1509,20 +1509,28 @@
             <button type="button" id="toggleFavFilterBtn" class="btn-sm ${calMenuOnlyFav ? 'btn-primary' : 'btn-secondary'}">${calMenuOnlyFav ? '♥ เฉพาะโปรด' : 'ทั้งหมด'}</button>
           </div>
           ${filtered.length
-            ? `<div class="food-list">${filtered.map((f) => {
+            ? `<div class="ledger-list">${filtered.map((f) => {
                 const isFav = favSet.has(f.id);
                 return `
-                  <div class="food-row">
-                    <button type="button" class="food-add-btn" data-quick-log="${escapeHtml(f.id)}">
-                      <span class="food-info">
-                        <span class="food-name">+ ${escapeHtml(f.name)}</span>
-                        <span class="food-macros">P ${f.p}g • C ${f.c}g • F ${f.f}g</span>
-                      </span>
-                      <span class="food-kcal-badge">${f.kcal} kcal</span>
-                    </button>
-                    <button type="button" class="food-fav-btn ${isFav ? 'is-fav' : ''}" data-fav-food="${escapeHtml(f.id)}" aria-label="รายการโปรด">${isFav ? '♥' : '♡'}</button>
-                    <button type="button" class="food-edit-btn" data-edit-menu="${escapeHtml(f.id)}" aria-label="แก้ไขเมนู">✎</button>
-                    ${f.custom ? `<button type="button" class="food-del-btn" data-del-menu="${escapeHtml(f.id)}" aria-label="ลบเมนู">×</button>` : ''}
+                  <div class="ledger-row">
+                    <div class="ledger-top" data-quick-log="${escapeHtml(f.id)}">
+                      <div class="ledger-title-wrap">
+                        <div class="ledger-name">+ ${escapeHtml(f.name)}</div>
+                      </div>
+                      <span class="ledger-kcal">${f.kcal} kcal</span>
+                    </div>
+                    <div class="ledger-bottom">
+                      <div class="ledger-macros">
+                        <span class="macro-chip"><span class="macro-dot" style="background:var(--macro-p)"></span>P ${f.p}g</span>
+                        <span class="macro-chip"><span class="macro-dot" style="background:var(--macro-c)"></span>C ${f.c}g</span>
+                        <span class="macro-chip"><span class="macro-dot" style="background:var(--macro-f)"></span>F ${f.f}g</span>
+                      </div>
+                      <div class="ledger-actions">
+                        <button type="button" class="icon-mini-btn ${isFav ? 'is-fav-active' : ''}" data-fav-food="${escapeHtml(f.id)}" aria-label="รายการโปรด">${isFav ? '♥' : '♡'}</button>
+                        <button type="button" class="icon-mini-btn" data-edit-menu="${escapeHtml(f.id)}" aria-label="แก้ไขเมนู">✎</button>
+                        ${f.custom ? `<button type="button" class="icon-mini-btn is-del" data-del-menu="${escapeHtml(f.id)}" aria-label="ลบเมนู">×</button>` : ''}
+                      </div>
+                    </div>
                   </div>
                 `;
               }).join('')}</div>`

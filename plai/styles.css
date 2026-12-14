@@ -1517,6 +1517,7 @@ button, input, select {
 .icon-mini-btn { width: 34px; height: 34px; border-radius: 9px; border: 1px solid var(--border); background: var(--surface); color: var(--text-secondary); cursor: pointer; display: grid; place-items: center; font-size: 0.88rem; }
 .icon-mini-btn:hover { color: var(--accent); border-color: var(--accent-border); }
 .icon-mini-btn.is-del:hover { color: var(--danger); border-color: var(--danger-border); }
+.icon-mini-btn.is-fav-active { color: #D94E5A; border-color: rgba(217, 78, 90, 0.35); background: rgba(217, 78, 90, 0.08); }
 .ledger-empty { text-align: center; padding: 26px 12px; color: var(--text-muted); font-size: 0.86rem; }
 
 .menu-toolbar { display: flex; gap: 8px; margin-bottom: 12px; }

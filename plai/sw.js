@@ -1,4 +1,4 @@
-const CACHE_NAME = 'plai-recomp-hub-v9';
+const CACHE_NAME = 'plai-recomp-hub-v10';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -45,7 +45,7 @@ self.addEventListener('fetch', (event) => {
   }
 
   event.respondWith(
-    fetch(req)
+    fetch(req, { cache: 'no-cache' })
       .then((res) => putInCache(req, res))
       .catch(() => caches.match(req).then((cached) => cached || caches.match('./index.html')))
   );

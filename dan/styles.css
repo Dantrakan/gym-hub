@@ -2526,6 +2526,7 @@ button, input, select {
 
 .icon-mini-btn:hover { color: var(--accent); border-color: var(--accent-border); }
 .icon-mini-btn.is-del:hover { color: var(--danger); border-color: var(--danger-border); }
+.icon-mini-btn.is-fav-active { color: #D94E5A; border-color: rgba(217, 78, 90, 0.35); background: rgba(217, 78, 90, 0.08); }
 
 .ledger-empty {
   text-align: center;

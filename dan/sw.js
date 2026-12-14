@@ -1,4 +1,4 @@
-const CACHE_NAME = 'recomp-hub-v11';
+const CACHE_NAME = 'recomp-hub-v12';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -45,9 +45,9 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // HTML / JS / CSS: network-first so updates show immediately, fall back to cache offline
+  // HTML / JS / CSS: network-first (bypass HTTP cache) so updates show immediately
   event.respondWith(
-    fetch(req)
+    fetch(req, { cache: 'no-cache' })
       .then((res) => putInCache(req, res))
       .catch(() => caches.match(req).then((cached) => cached || caches.match('./index.html')))
   );

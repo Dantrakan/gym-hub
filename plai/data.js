@@ -119,7 +119,7 @@ const PLAI_DATA = {
           img: 'images/cable-row.jpg',
           subs: [
             { name: 'Chest-Supported Row', img: 'images/seated-row.jpg' },
-            { name: 'One-Arm DB Row', img: 'images/cable-row.jpg' }
+            { name: 'One-Arm DB Row', img: 'images/seated-row.jpg' }
           ]
         },
         {
@@ -164,7 +164,7 @@ const PLAI_DATA = {
           img: 'images/tricep-pushdown.jpg',
           subs: [
             { name: 'Overhead DB Extension', img: 'images/tricep-overhead.jpg' },
-            { name: 'Dip Machine', img: 'images/tricep-pushdown.jpg' }
+            { name: 'Dip Machine', img: 'images/tricep-dip.jpg' }
           ]
         }
       ]
@@ -212,7 +212,7 @@ const PLAI_DATA = {
           img: 'images/split-squat.jpg',
           subs: [
             { name: 'Walking Lunges', img: 'images/split-squat.jpg' },
-            { name: 'Smith Split Squat', img: 'images/split-squat.jpg' }
+            { name: 'Smith Split Squat', img: 'images/smith-squat.jpg' }
           ]
         },
         {
@@ -227,7 +227,7 @@ const PLAI_DATA = {
           img: 'images/leg-curl.jpg',
           subs: [
             { name: 'Lying Leg Curl', img: 'images/lying-leg-curl.jpg' },
-            { name: 'Ball Leg Curl', img: 'images/leg-curl.jpg' }
+            { name: 'Ball Leg Curl', img: 'images/lying-leg-curl.jpg' }
           ]
         },
         {
@@ -257,7 +257,7 @@ const PLAI_DATA = {
           img: 'images/leg-extension.jpg',
           subs: [
             { name: 'Step-Up ขึ้นกล่อง', img: 'images/step-up.jpg' },
-            { name: 'Wall Sit 45 วิ', img: 'images/leg-extension.jpg' }
+            { name: 'Wall Sit 45 วิ', img: 'images/smith-squat.jpg' }
           ]
         }
       ]
@@ -318,8 +318,8 @@ const PLAI_DATA = {
           rir: 'RIR 1–2',
           img: 'images/dead-bug.jpg',
           subs: [
-            { name: 'Pallof Press', img: 'images/dead-bug.jpg' },
-            { name: 'Bird-Dog', img: 'images/dead-bug.jpg' }
+            { name: 'Pallof Press', img: 'images/plank.jpg' },
+            { name: 'Bird-Dog', img: 'images/plank.jpg' }
           ]
         },
         {
@@ -331,7 +331,7 @@ const PLAI_DATA = {
           restSec: 60,
           restLabel: '60 วิ',
           rir: 'RIR 1–2',
-          img: 'images/knee-raise.jpg',
+          img: 'images/dead-bug.jpg',
           subs: [
             { name: 'Captain’s Chair Knee Raise', img: 'images/knee-raise.jpg' },
             { name: 'Cable Crunch', img: 'images/ab-crunch.jpg' }
@@ -381,7 +381,7 @@ const PLAI_DATA = {
           img: 'images/seated-row.jpg',
           subs: [
             { name: 'Wide Seated Cable Row', img: 'images/cable-row.jpg' },
-            { name: 'One-Arm DB Row', img: 'images/cable-row.jpg' }
+            { name: 'One-Arm DB Row', img: 'images/seated-row.jpg' }
           ]
         },
         {
@@ -471,10 +471,10 @@ const PLAI_DATA = {
           restSec: 150,
           restLabel: '2.5 นาที',
           rir: 'RIR 1–2',
-          img: 'images/smith-squat.jpg',
+          img: 'images/rdl.jpg',
           subs: [
-            { name: 'Cable Pull-Through', img: 'images/glute-kickback.jpg' },
-            { name: 'Kettlebell RDL', img: 'images/smith-squat.jpg' }
+            { name: 'Cable Pull-Through', img: 'images/back-extension.jpg' },
+            { name: 'Kettlebell RDL', img: 'images/rdl.jpg' }
           ]
         },
         {
@@ -518,7 +518,7 @@ const PLAI_DATA = {
           rir: 'RIR 1–2',
           img: 'images/ab-crunch.jpg',
           subs: [
-            { name: 'Plank 45–60 วิ', img: 'images/ab-crunch.jpg' },
+            { name: 'Plank 45–60 วิ', img: 'images/plank.jpg' },
             { name: 'Dead Bug', img: 'images/dead-bug.jpg' }
           ]
         }

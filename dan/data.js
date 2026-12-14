@@ -135,7 +135,7 @@ const HUB_DATA = {
           rir: 'RIR 1–2',
           img: 'images/chest-press.jpg',
           subs: [
-            { name: 'Flat Smith Press', img: 'images/chest-press.jpg' },
+            { name: 'Flat Smith Press', img: 'images/incline-press.jpg' },
             { name: 'Flat DB Press', img: 'images/incline-db-press.jpg' }
           ]
         },
@@ -151,7 +151,7 @@ const HUB_DATA = {
           img: 'images/seated-row.jpg',
           subs: [
             { name: 'Wide Cable Row', img: 'images/cable-row.jpg' },
-            { name: 'T-Bar Row Machine', img: 'images/seated-row.jpg' }
+            { name: 'T-Bar Row Machine', img: 'images/cable-row.jpg' }
           ]
         },
         {
@@ -180,7 +180,7 @@ const HUB_DATA = {
           rir: 'RIR 1–2',
           img: 'images/rear-delt.jpg',
           subs: [
-            { name: 'Rear Delt Cable Fly', img: 'images/rear-delt.jpg' },
+            { name: 'Rear Delt Cable Fly', img: 'images/face-pull.jpg' },
             { name: 'Rope Face Pull', img: 'images/face-pull.jpg' }
           ]
         }
@@ -247,7 +247,7 @@ const HUB_DATA = {
           img: 'images/leg-extension.jpg',
           subs: [
             { name: 'Smith Split Squat', img: 'images/split-squat.jpg' },
-            { name: 'Sissy Squat', img: 'images/leg-extension.jpg' }
+            { name: 'Sissy Squat', img: 'images/hack-squat.jpg' }
           ]
         },
         {
@@ -291,8 +291,8 @@ const HUB_DATA = {
           rir: 'RIR 1–2',
           img: 'images/ab-crunch.jpg',
           subs: [
-            { name: 'Rope Cable Crunch', img: 'images/ab-crunch.jpg' },
-            { name: 'Decline Crunch', img: 'images/ab-crunch.jpg' }
+            { name: 'Rope Cable Crunch', img: 'images/knee-raise.jpg' },
+            { name: 'Decline Crunch', img: 'images/dead-bug.jpg' }
           ]
         }
       ]
@@ -326,7 +326,7 @@ const HUB_DATA = {
           img: 'images/tricep-overhead.jpg',
           subs: [
             { name: 'Seated DB Overhead', img: 'images/tricep-overhead.jpg' },
-            { name: 'EZ-Bar Skullcrusher', img: 'images/tricep-overhead.jpg' }
+            { name: 'EZ-Bar Skullcrusher', img: 'images/tricep-dip.jpg' }
           ]
         },
         {
@@ -356,7 +356,7 @@ const HUB_DATA = {
           img: 'images/tricep-pushdown.jpg',
           subs: [
             { name: 'Dual-Rope Pushdown', img: 'images/tricep-pushdown.jpg' },
-            { name: 'Dip Machine', img: 'images/tricep-pushdown.jpg' }
+            { name: 'Dip Machine', img: 'images/tricep-dip.jpg' }
           ]
         },
         {
@@ -401,7 +401,7 @@ const HUB_DATA = {
           img: 'images/face-pull.jpg',
           subs: [
             { name: 'Reverse Pec Deck', img: 'images/rear-delt.jpg' },
-            { name: 'Rear Delt Cable Fly', img: 'images/rear-delt.jpg' }
+            { name: 'Rear Delt Cable Fly', img: 'images/face-pull.jpg' }
           ]
         },
         {
@@ -527,7 +527,7 @@ const HUB_DATA = {
           img: 'images/tricep-pushdown.jpg',
           subs: [
             { name: 'Single-Arm Pushdown', img: 'images/tricep-pushdown.jpg' },
-            { name: 'Dip Machine', img: 'images/tricep-pushdown.jpg' }
+            { name: 'Dip Machine', img: 'images/tricep-dip.jpg' }
           ]
         },
         {
@@ -541,7 +541,7 @@ const HUB_DATA = {
           rir: 'RIR 2',
           img: 'images/bicep-curl.jpg',
           subs: [
-            { name: 'Incline DB Curl (45°)', img: 'images/bicep-curl.jpg' },
+            { name: 'Incline DB Curl (45°)', img: 'images/hammer-curl.jpg' },
             { name: 'Biceps Curl Machine', img: 'images/bicep-curl.jpg' }
           ]
         }
@@ -606,9 +606,9 @@ const HUB_DATA = {
           restSec: 180,
           restLabel: '3 นาที',
           rir: 'RIR 1–2',
-          img: 'images/smith-squat.jpg',
+          img: 'images/rdl.jpg',
           subs: [
-            { name: 'DB RDL', img: 'images/smith-squat.jpg' },
+            { name: 'DB RDL', img: 'images/rdl.jpg' },
             { name: '45° Back Extension', img: 'images/back-extension.jpg' }
           ]
         },
@@ -621,7 +621,7 @@ const HUB_DATA = {
           restSec: 90,
           restLabel: '90 วิ',
           rir: 'RIR 1–2',
-          img: 'images/calf-raise.jpg',
+          img: 'images/leg-press.jpg',
           subs: [
             { name: 'Standing Calf Raise', img: 'images/calf-raise.jpg' },
             { name: 'Smith Calf Raise', img: 'images/calf-raise.jpg' }

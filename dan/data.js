@@ -163,7 +163,7 @@ const HUB_DATA = {
           restSec: 90,
           restLabel: '90 วิ',
           rir: 'RIR 1–2',
-          img: 'images/lateral-raise.jpg',
+          img: 'images/cable-lateral-raise.jpg',
           subs: [
             { name: 'Lateral Raise Machine', img: 'images/lateral-raise.jpg' },
             { name: 'DB Lateral Raise', img: 'images/db-lateral-raise.jpg' }
@@ -385,7 +385,7 @@ const HUB_DATA = {
           rir: 'RIR 1–2',
           img: 'images/lateral-raise.jpg',
           subs: [
-            { name: 'Cable Lateral Raise', img: 'images/lateral-raise.jpg' },
+            { name: 'Cable Lateral Raise', img: 'images/cable-lateral-raise.jpg' },
             { name: 'DB Lateral Raise', img: 'images/db-lateral-raise.jpg' }
           ]
         },
@@ -509,7 +509,7 @@ const HUB_DATA = {
           restSec: 90,
           restLabel: '90 วิ',
           rir: 'RIR 1–2',
-          img: 'images/lateral-raise.jpg',
+          img: 'images/cable-lateral-raise.jpg',
           subs: [
             { name: 'Lateral Raise Machine', img: 'images/lateral-raise.jpg' },
             { name: 'DB Lateral Raise', img: 'images/db-lateral-raise.jpg' }

@@ -148,7 +148,7 @@ const PLAI_DATA = {
           rir: 'RIR 1–2',
           img: 'images/db-lateral-raise.jpg',
           subs: [
-            { name: 'Cable Lateral Raise', img: 'images/lateral-raise.jpg' },
+            { name: 'Cable Lateral Raise', img: 'images/cable-lateral-raise.jpg' },
             { name: 'Lateral Raise Machine', img: 'images/lateral-raise.jpg' }
           ]
         },

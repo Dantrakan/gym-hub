@@ -35,6 +35,7 @@
     foodLogsByDate: {},    // { 'YYYY-MM-DD': [{ id, foodId, name, meal, qty, kcal, p, c, f, time }] }
     customFoods: [],       // [{ id, name, kcal, p, c, f, custom: true }]
     presetOverrides: {},   // { [presetId]: { name, kcal, p, c, f } }
+    deletedPresetIds: [],  // [presetId, ...]
     favFoodIds: null,      // null => default preset favorites
     measureUnit: 'นิ้ว',
     weightLogs: [],        // [{ id, date, isoDate, weight }]
@@ -70,6 +71,7 @@
       }
       if (!Array.isArray(merged.customFoods)) merged.customFoods = [];
       if (!merged.presetOverrides || typeof merged.presetOverrides !== 'object') merged.presetOverrides = {};
+      if (!Array.isArray(merged.deletedPresetIds)) merged.deletedPresetIds = [];
       return merged;
     } catch {
       return { ...defaultState };
@@ -1031,10 +1033,13 @@
 
   function getFoodCatalog() {
     const overrides = state.presetOverrides || {};
-    const presets = (HUB_DATA.foodPresets || []).map((f) => {
-      const ov = overrides[f.id];
-      return ov ? { ...f, ...ov, editedPreset: true } : { ...f };
-    });
+    const deleted = new Set(Array.isArray(state.deletedPresetIds) ? state.deletedPresetIds : []);
+    const presets = (HUB_DATA.foodPresets || [])
+      .filter((f) => !deleted.has(f.id))
+      .map((f) => {
+        const ov = overrides[f.id];
+        return ov ? { ...f, ...ov, editedPreset: true } : { ...f };
+      });
     return [...(state.customFoods || []), ...presets];
   }
 
@@ -1458,17 +1463,20 @@
       bodyHtml = `${favStripHtml}${listHtml}`;
     } else if (calSubTab === 'menu') {
       const q = calMenuSearch.trim().toLowerCase();
-      const filtered = catalog.filter((f) => {
-        if (calMenuOnlyFav && !favSet.has(f.id)) return false;
-        if (q && !f.name.toLowerCase().includes(q)) return false;
-        return true;
-      });
+      const filtered = catalog
+        .filter((f) => {
+          if (calMenuOnlyFav && !favSet.has(f.id)) return false;
+          if (q && !f.name.toLowerCase().includes(q)) return false;
+          return true;
+        })
+        .sort((a, b) => Number(favSet.has(b.id)) - Number(favSet.has(a.id)));
+      const deletedCount = Array.isArray(state.deletedPresetIds) ? state.deletedPresetIds.length : 0;
       bodyHtml = `
         <div class="card">
           <div class="card-header-row" style="margin-bottom:10px;">
             <div>
               <h3>คลังเมนู & รายการโปรด</h3>
-              <p class="muted">แตะชื่อเพื่อเพิ่มลงวันปัจจุบัน • กด ✎ แก้ไข • กด ♥ ปักหมุด</p>
+              <p class="muted">แตะชื่อเพื่อเพิ่ม • กด ♥ ขึ้นอันดับแรก • กด ✎ แก้ไข • กด × ลบ</p>
             </div>
             <button type="button" id="addNewMenuBtn" class="btn-primary btn-sm">+ เมนูใหม่</button>
           </div>
@@ -1496,7 +1504,7 @@
                       <div class="ledger-actions">
                         <button type="button" class="icon-mini-btn ${isFav ? 'is-fav-active' : ''}" data-fav-food="${escapeHtml(f.id)}" aria-label="รายการโปรด">${isFav ? '♥' : '♡'}</button>
                         <button type="button" class="icon-mini-btn" data-edit-menu="${escapeHtml(f.id)}" aria-label="แก้ไขเมนู">✎</button>
-                        ${f.custom ? `<button type="button" class="icon-mini-btn is-del" data-del-menu="${escapeHtml(f.id)}" aria-label="ลบเมนู">×</button>` : ''}
+                        <button type="button" class="icon-mini-btn is-del" data-del-menu="${escapeHtml(f.id)}" aria-label="ลบเมนู">×</button>
                       </div>
                     </div>
                   </div>
@@ -1504,6 +1512,7 @@
               }).join('')}</div>`
             : `<p class="muted" style="font-size:0.84rem;text-align:center;padding:16px 0;">ไม่พบเมนูที่ค้นหา</p>`
           }
+          ${deletedCount ? `<div style="text-align:right;margin-top:12px;"><button type="button" id="restorePresetsBtn" class="btn-ghost btn-sm">คืนค่าเมนูเริ่มต้น (${deletedCount})</button></div>` : ''}
         </div>
       `;
     } else {
@@ -1719,12 +1728,31 @@
       btn.addEventListener('click', () => {
         const id = btn.dataset.delMenu;
         if (!confirm('ลบเมนูนี้ออกจากคลังเมนู?')) return;
-        state.customFoods = (state.customFoods || []).filter((f) => f.id !== id);
+        const isCustom = (state.customFoods || []).some((f) => f.id === id);
+        if (isCustom) {
+          state.customFoods = (state.customFoods || []).filter((f) => f.id !== id);
+        } else {
+          if (!Array.isArray(state.deletedPresetIds)) state.deletedPresetIds = [];
+          if (!state.deletedPresetIds.includes(id)) state.deletedPresetIds.push(id);
+          if (state.presetOverrides && state.presetOverrides[id]) delete state.presetOverrides[id];
+        }
         if (Array.isArray(state.favFoodIds)) state.favFoodIds = state.favFoodIds.filter((fid) => fid !== id);
         saveState();
         renderCalories();
+        showToast('ลบเมนูแล้ว');
       });
     });
+
+    const restorePresetsBtn = document.getElementById('restorePresetsBtn');
+    if (restorePresetsBtn) {
+      restorePresetsBtn.addEventListener('click', () => {
+        if (!confirm('คืนค่าเมนูเริ่มต้นที่ลบไปทั้งหมด?')) return;
+        state.deletedPresetIds = [];
+        saveState();
+        renderCalories();
+        showToast('คืนค่าเมนูเริ่มต้นแล้ว');
+      });
+    }
 
     // Bind 7-Day Bar click
     el.querySelectorAll('[data-pick-day]').forEach((btn) => {

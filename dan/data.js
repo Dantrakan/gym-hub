@@ -151,7 +151,7 @@ const HUB_DATA = {
           img: 'images/seated-row.jpg',
           subs: [
             { name: 'Wide Cable Row', img: 'images/cable-row.jpg' },
-            { name: 'T-Bar Row Machine', img: 'images/cable-row.jpg' }
+            { name: 'Lats Row Machine (จับแคบ)', img: 'images/lats-row-machine.jpg' }
           ]
         },
         {
@@ -305,8 +305,8 @@ const HUB_DATA = {
       dayTag: 'DAY 3',
       title: 'ARMS & SHOULDERS + MAIN CARDIO',
       isRest: false,
-      setsSummary: '20 Working Sets',
-      duration: 'เวท ~65 นาที',
+      setsSummary: '22 Working Sets',
+      duration: 'เวท ~68 นาที',
       defaultRir: 'RIR 1–2',
       focus: 'เน้นแขนใหญ่ • ไหล่กว้าง • แขนท่อนล่าง',
       warmup: 'Dynamic Mobility 5 นาที + วอร์มข้อศอก–ข้อมือ',
@@ -371,14 +371,29 @@ const HUB_DATA = {
           img: 'images/hammer-curl.jpg',
           subs: [
             { name: 'DB Hammer Curl', img: 'images/db-hammer-curl.jpg' },
-            { name: 'Reverse Cable Curl', img: 'images/hammer-curl.jpg' }
+            { name: 'Preacher Hammer Curl', img: 'images/preacher-hammer-curl.jpg' }
+          ]
+        },
+        {
+          id: 'd3-sp',
+          name: 'Shoulder Press Machine',
+          muscle: 'ไหล่หน้า & ไหล่กลาง',
+          sets: 3,
+          reps: '8–12',
+          restSec: 120,
+          restLabel: '2 นาที',
+          rir: 'RIR 1–2',
+          img: 'images/shoulder-press-machine.jpg',
+          subs: [
+            { name: 'Smith Shoulder Press', img: 'images/incline-press.jpg' },
+            { name: 'Seated DB Shoulder Press', img: 'images/db-lateral-raise.jpg' }
           ]
         },
         {
           id: 'd3-5',
           name: 'Lateral Raise Machine',
           muscle: 'ไหล่ด้านข้าง',
-          sets: 4,
+          sets: 3,
           reps: '12–15',
           restSec: 90,
           restLabel: '90 วิ',
@@ -465,22 +480,22 @@ const HUB_DATA = {
           rir: 'RIR 1–2',
           img: 'images/lat-pulldown.jpg',
           subs: [
-            { name: 'Single-Arm Pulldown', img: 'images/lat-pulldown.jpg' },
-            { name: 'Machine Pulldown', img: 'images/lat-pulldown.jpg' }
+            { name: 'Lats Row Machine (จับแคบ)', img: 'images/lats-row-machine.jpg' },
+            { name: 'Single-Arm Pulldown', img: 'images/lat-pulldown.jpg' }
           ]
         },
         {
           id: 'd4-3',
-          name: 'Low-to-High Cable Fly',
-          muscle: 'อกส่วนบน & อกใน',
+          name: 'Chest Fly Machine (Pec Deck)',
+          muscle: 'อกส่วนกลาง & อกใน',
           sets: 3,
-          reps: '12–15',
+          reps: '10–15',
           restSec: 90,
           restLabel: '90 วิ',
           rir: 'RIR 1–2',
-          img: 'images/cable-fly.jpg',
+          img: 'images/pec-deck.jpg',
           subs: [
-            { name: 'Pec Deck Fly (เบาะต่ำ)', img: 'images/pec-deck.jpg' },
+            { name: 'Low-to-High Cable Fly', img: 'images/cable-fly.jpg' },
             { name: 'Incline DB Fly', img: 'images/incline-db-press.jpg' }
           ]
         },
@@ -647,9 +662,9 @@ const HUB_DATA = {
   ],
 
   weeklyVolume: [
-    { group: 'อก (Chest)', detail: '12 เซต (อกบน 9 / กลาง 3)' },
+    { group: 'อก (Chest)', detail: '12 เซต (อกบน 6 / กลาง & Pec Deck 6)' },
     { group: 'หลัง (Back)', detail: '12 เซต (Lats 6 / Upper Back 6)' },
-    { group: 'ไหล่ข้าง (Side Delts)', detail: '10 เซต (3 วัน)' },
+    { group: 'ไหล่หน้า & ข้าง (Delts)', detail: 'Shoulder Press 3 เซต • ไหล่ข้าง 9 เซต (3 วัน)' },
     { group: 'ไหล่หลัง (Rear Delts)', detail: '5 เซต (+Wide Row 6 เซต)' },
     { group: 'หลังแขน (Triceps)', detail: '9 เซตตรง (6+3)' },
     { group: 'หน้าแขน (Biceps/Brachialis)', detail: '9 เซตตรง (6+3)' },

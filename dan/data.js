@@ -406,17 +406,18 @@ const HUB_DATA = {
         },
         {
           id: 'd3-6',
-          name: 'Rope Face Pull',
-          muscle: 'ไหล่หลัง & ข้อต่อไหล่',
+          name: 'Smith Machine Shrug',
+          note: 'ยักไหล่ขึ้นตรงๆ ไม่หมุนไหล่ ค้างบน 1 วิ (ใช้ Straps ได้)',
+          muscle: 'บ่าบน (Upper Traps)',
           sets: 2,
           reps: '12–15',
           restSec: 90,
           restLabel: '90 วิ',
           rir: 'RIR 1–2',
-          img: 'images/face-pull.jpg',
+          img: 'images/smith-shrug.jpg',
           subs: [
-            { name: 'Reverse Pec Deck', img: 'images/rear-delt.jpg' },
-            { name: 'Rear Delt Cable Fly', img: 'images/face-pull.jpg' }
+            { name: 'Dumbbell Shrug', img: 'images/smith-shrug.jpg' },
+            { name: 'Cable Shrug', img: 'images/smith-shrug.jpg' }
           ]
         },
         {
@@ -665,7 +666,7 @@ const HUB_DATA = {
     { group: 'อก (Chest)', detail: '12 เซต (อกบน 6 / กลาง & Pec Deck 6)' },
     { group: 'หลัง (Back)', detail: '12 เซต (Lats 6 / Upper Back 6)' },
     { group: 'ไหล่หน้า & ข้าง (Delts)', detail: 'Shoulder Press 3 เซต • ไหล่ข้าง 9 เซต (3 วัน)' },
-    { group: 'ไหล่หลัง (Rear Delts)', detail: '5 เซต (+Wide Row 6 เซต)' },
+    { group: 'ไหล่หลัง & บ่าบน (Rear/Traps)', detail: 'ไหล่หลัง 3 เซต (+Wide Row 6) • บ่าบน 2 เซต' },
     { group: 'หลังแขน (Triceps)', detail: '9 เซตตรง (6+3)' },
     { group: 'หน้าแขน (Biceps/Brachialis)', detail: '9 เซตตรง (6+3)' },
     { group: 'แขนท่อนล่าง (Forearms)', detail: '2 เซตตรง (+Hammer 3 เซต)' },

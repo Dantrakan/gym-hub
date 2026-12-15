@@ -315,6 +315,21 @@ const HUB_DATA = {
       tip: 'ล็อกข้อศอกนิ่งในท่าแขน • ไม่กระชากน้ำหนัก • คุมจังหวะลง 2–3 วินาที',
       exercises: [
         {
+          id: 'd3-sp',
+          name: 'Shoulder Press Machine',
+          muscle: 'ไหล่หน้า & ไหล่กลาง',
+          sets: 3,
+          reps: '8–12',
+          restSec: 120,
+          restLabel: '2 นาที',
+          rir: 'RIR 1–2',
+          img: 'images/shoulder-press-machine.jpg',
+          subs: [
+            { name: 'Smith Shoulder Press', img: 'images/incline-press.jpg' },
+            { name: 'Seated DB Shoulder Press', img: 'images/db-lateral-raise.jpg' }
+          ]
+        },
+        {
           id: 'd3-1',
           name: 'Overhead Cable Triceps Extension',
           muscle: 'หลังแขน (Long Head)',
@@ -372,21 +387,6 @@ const HUB_DATA = {
           subs: [
             { name: 'DB Hammer Curl', img: 'images/db-hammer-curl.jpg' },
             { name: 'Preacher Hammer Curl', img: 'images/preacher-hammer-curl.jpg' }
-          ]
-        },
-        {
-          id: 'd3-sp',
-          name: 'Shoulder Press Machine',
-          muscle: 'ไหล่หน้า & ไหล่กลาง',
-          sets: 3,
-          reps: '8–12',
-          restSec: 120,
-          restLabel: '2 นาที',
-          rir: 'RIR 1–2',
-          img: 'images/shoulder-press-machine.jpg',
-          subs: [
-            { name: 'Smith Shoulder Press', img: 'images/incline-press.jpg' },
-            { name: 'Seated DB Shoulder Press', img: 'images/db-lateral-raise.jpg' }
           ]
         },
         {

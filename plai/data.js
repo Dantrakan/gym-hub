@@ -180,10 +180,10 @@ const PLAI_DATA = {
       setsSummary: '13 Working Sets',
       duration: 'เวท ~50 นาที • งด Cardio',
       focus: 'ต้นขาด้านหน้า • ด้านใน • ยกกระชับก้น (ลดผิวเปลือกส้ม)',
-      warmup: 'Dynamic Mobility 5 นาที + วอร์ม Leg Press 2 เซตเบา',
+      warmup: 'Dynamic Mobility 5 นาที + วอร์ม Goblet Squat ตัวเปล่า 2 เซตเบา',
       cardio: 'งดคาดิโอหลังวันเล่นขา (หรือเดินช้า 10 นาทีเก็บก้าว) เพื่อให้ขาและก้นฟื้นตัว 100%',
       noCardio: true,
-      tip: 'ดันส้นเท้าใน Leg Press และ Split Squat • โฟกัสความกระชับต้นขาด้านใน',
+      tip: 'ดันส้นเท้าใน Goblet Squat และ Reverse Lunge • โฟกัสความกระชับต้นขาด้านใน',
       exercises: [
         {
           id: 'p2-1',
@@ -442,10 +442,10 @@ const PLAI_DATA = {
       setsSummary: '13 Working Sets',
       duration: 'เวท ~50 นาที • งด Cardio',
       focus: 'ปั้นก้นหนัก • ต้นขาด้านหลัง • หน้าท้อง',
-      warmup: 'Dynamic Mobility 5 นาที + วอร์ม Hip Thrust เบา ๆ',
+      warmup: 'Dynamic Mobility 5 นาที + วอร์ม Floor Glute Bridge ตัวเปล่า 2 เซตเบา',
       cardio: 'งดคาดิโอ เพื่อให้ก้นและขาฟื้นตัวเต็มที่ก่อนพักวันจันทร์',
       noCardio: true,
-      tip: 'เกร็งก้นค้าง 1 วินาทีที่จุดสูงสุดของ Hip Thrust • พับสะโพกไปหลัง (Hip Hinge) ในท่า RDL',
+      tip: 'เกร็งก้นค้าง 1 วินาทีที่จุดสูงสุดของ Glute Bridge • พับสะโพกไปหลัง (Hip Hinge) ในท่า RDL',
       exercises: [
         {
           id: 'p5-1',
@@ -527,7 +527,7 @@ const PLAI_DATA = {
   ],
 
   weeklyVolume: [
-    { group: 'ก้น (Glutes)', detail: '9 เซตตรง (Hip Thrust 3, Abduction 3, Kickback 3) + แรงกระตุ้นหลักจาก RDL, Back Ext, Split Squat, Step-Up, Leg Press' },
+    { group: 'ก้น (Glutes)', detail: '9 เซตตรง (Glute Bridge 3, Abduction 3, Donkey Kick 3) + แรงกระตุ้นหลักจาก RDL, Back Ext, Reverse Lunge, Step-Up, Goblet Squat' },
     { group: 'ต้นขา (Quads / Ham / Add)', detail: 'Quads 8–10 เซต • Hamstrings 9 เซต • Adductors 2 เซตตรง' },
     { group: 'หลัง / อก / ไหล่ / แขน', detail: 'หลัง 12 เซต • อก 4 เซต • ไหล่ 4 เซต • แขน 4 เซตตรง' },
     { group: 'หน้าท้อง (Core)', detail: '7 เซต (เน้นกล้ามเนื้อชั้นลึกให้พุงแบน)' }
@@ -593,10 +593,10 @@ const PLAI_DATA = {
   ],
 
   keyLifts: [
-    'Leg Press Machine (วางเท้ากลาง–สูง กว้างนิดหน่อย)',
-    'Hip Thrust Machine',
-    'Dumbbell / Smith Machine RDL',
-    'Lat Pulldown (จับกลาง/กว้าง)',
+    'Goblet Squat (ตัวเปล่า หรือดัมเบล 2–4 kg)',
+    'Floor Glute Bridge (ตัวเปล่า หรือดัมเบล 3–5 kg)',
+    'Dumbbell RDL (ดัมเบล 2–4 kg/ข้าง)',
+    'One-Arm Dumbbell Row (ดัมเบล 2–3 kg)',
     'Hip Abduction Machine (โน้มตัวหน้าเล็กน้อย)'
   ]
 };

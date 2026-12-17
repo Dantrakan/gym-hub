@@ -774,6 +774,8 @@ const HUB_DATA = {
     { id: 'f-bread2', name: 'ขนมปังโฮลวีต 2 แผ่น', kcal: 160, p: 6, c: 28, f: 2.5, fav: false },
     { id: 'f-banana', name: 'กล้วยหอม 1 ลูก', kcal: 105, p: 1.3, c: 27, f: 0.4, fav: false },
     { id: 'f-fish150', name: 'ปลากะพง / แซลมอน 150g', kcal: 260, p: 33, c: 0, f: 13, fav: false },
+    { id: 'f-egg-chicken', name: 'ข้าวไข่ข้นอกไก่ 100g', kcal: 580, p: 40, c: 49, f: 22, fav: false },
+    { id: 'f-suki-chicken', name: 'ข้าวอกไก่ผัดไข่ซอสสุกี้', kcal: 575, p: 35, c: 60, f: 20, fav: false },
     { id: 'f-latte', name: 'กาแฟใส่นม / ลาเต้เย็น', kcal: 190, p: 6, c: 24, f: 7, fav: false },
     { id: 'f-donut', name: 'โดนัทน้ำตาล 1 ชิ้น', kcal: 230, p: 3.5, c: 30, f: 11, fav: false }
   ],
@@ -781,6 +783,8 @@ const HUB_DATA = {
   keyLifts: [
     'Incline Smith Machine Press (เบาะ 30°)',
     'Wide-Grip Lat Pulldown',
+    'Shoulder Press Machine',
+    'Preacher Curl Machine',
     'Leg Press Machine (วางเท้าต่ำ–กลาง)',
     'Hack Squat Machine',
     'Smith Machine RDL'

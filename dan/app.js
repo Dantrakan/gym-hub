@@ -1019,6 +1019,9 @@
     calModalEl.addEventListener('click', (e) => {
       if (e.target === calModalEl) closeCalModal();
     });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !calModalEl.classList.contains('hidden')) closeCalModal();
+    });
   }
 
   function openEntryModal({ mode = 'add', entry = null } = {}) {
@@ -1271,6 +1274,8 @@
         `
         : '';
 
+      const prevDateKey = shiftDateKey(calSelectedDate, -1);
+      const prevDayLog = getDayLog(prevDateKey);
       const listHtml = `
         <div class="ledger-card">
           <div class="ledger-head">
@@ -1300,7 +1305,10 @@
                   </div>
                 </div>
               `).join('')}</div>`
-            : `<div class="ledger-empty">ยังไม่มีรายการอาหารในวันนี้ — แตะเมนูโปรดด้านบน หรือกด "+ บันทึกรายการ"</div>`
+            : `<div class="ledger-empty">
+                <div>ยังไม่มีรายการอาหาร — แตะเมนูโปรดด้านบน หรือกด "+ บันทึกรายการ"</div>
+                ${prevDayLog.length ? `<button type="button" id="copyPrevDayBtn" class="btn-secondary btn-sm" style="margin-top:12px;">คัดลอก ${prevDayLog.length} รายการจากวันก่อนหน้า</button>` : ''}
+              </div>`
           }
         </div>
       `;
@@ -1516,12 +1524,32 @@
     el.querySelectorAll('[data-del-entry]').forEach((btn) => {
       btn.addEventListener('click', () => {
         const id = btn.dataset.delEntry;
+        const target = dayLog.find((item) => item.id === id);
         state.foodLogsByDate[calSelectedDate] = dayLog.filter((item) => item.id !== id);
         saveState();
         renderCalories();
         renderNutrition();
+        if (target) showToast(`ลบ "${target.name}" แล้ว`);
       });
     });
+
+    const copyPrevBtn = document.getElementById('copyPrevDayBtn');
+    if (copyPrevBtn) {
+      copyPrevBtn.addEventListener('click', () => {
+        const prevItems = getDayLog(shiftDateKey(calSelectedDate, -1));
+        if (!prevItems.length) return;
+        const now = nowTimeShort();
+        state.foodLogsByDate[calSelectedDate] = prevItems.map((item, idx) => ({
+          ...item,
+          id: `fl_${Date.now()}_${idx}`,
+          time: now
+        }));
+        saveState();
+        renderCalories();
+        renderNutrition();
+        showToast(`คัดลอก ${prevItems.length} รายการเรียบร้อย`);
+      });
+    }
 
     const clearDayBtn = document.getElementById('clearDayLogBtn');
     if (clearDayBtn) {

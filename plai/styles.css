@@ -1656,3 +1656,13 @@ button, input, select {
 .fav-chip-meta { color: var(--olive); }
 .week-bar-fill { background: var(--olive); }
 .week-bar-fill.is-over { background: var(--burgundy); }
+
+/* Mobile header & safe-area polish */
+.brand { min-width: 0; }
+.brand > div:last-child { min-width: 0; overflow: hidden; }
+.brand-title, .brand-sub { overflow: hidden; text-overflow: ellipsis; }
+body { padding-bottom: calc(var(--bottom-nav-h) + 28px + env(safe-area-inset-bottom)); }
+.seg-btn.active { background: var(--burgundy); color: #FFFFFF; }
+.sub-choice.active { border-color: var(--burgundy); background: var(--burgundy-soft); }
+.sub-choice.active .sub-kicker { color: var(--burgundy); }
+.glass-btn.filled { background: var(--olive-soft); border-color: var(--olive); color: var(--olive); }

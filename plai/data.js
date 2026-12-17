@@ -94,7 +94,7 @@ const PLAI_DATA = {
       exercises: [
         {
           id: 'p1-1',
-          name: 'Lat Pulldown (จับกลาง/กว้าง)',
+          name: 'Lat Pulldown (แผ่นเบาสุด / เริ่ม 1–2 แผ่น)',
           muscle: 'หลังปีก & บุคลิกภาพ',
           sets: 3,
           reps: '10–12',
@@ -103,43 +103,43 @@ const PLAI_DATA = {
           rir: 'RIR 1–2',
           img: 'images/lat-pulldown.jpg',
           subs: [
-            { name: 'Assisted Pull-up', img: 'images/assisted-pullup.jpg' },
+            { name: 'Chest-Supported DB Row', img: 'images/chest-supported-db-row.jpg' },
             { name: 'Single-Arm Pulldown', img: 'images/lat-pulldown.jpg' }
           ]
         },
         {
           id: 'p1-2',
-          name: 'Seated Cable Row (จับแคบ)',
-          muscle: 'หลังส่วนกลาง & แก้ห่อไหล่',
+          name: 'One-Arm Dumbbell Row (ดัมเบล 2–3 kg)',
+          muscle: 'หลังส่วนกลาง & แก้สมดุลซ้าย–ขวา',
           sets: 3,
-          reps: '10–12',
-          restSec: 120,
-          restLabel: '2 นาที',
+          reps: '10–12/ข้าง',
+          restSec: 90,
+          restLabel: '90 วิ',
           rir: 'RIR 1–2',
-          img: 'images/cable-row.jpg',
+          img: 'images/one-arm-db-row.jpg',
           subs: [
-            { name: 'Chest-Supported Row', img: 'images/seated-row.jpg' },
-            { name: 'One-Arm DB Row', img: 'images/one-arm-db-row.jpg' }
+            { name: 'Chest-Supported DB Row', img: 'images/chest-supported-db-row.jpg' },
+            { name: 'Seated Cable Row', img: 'images/cable-row.jpg' }
           ]
         },
         {
           id: 'p1-3',
-          name: 'Incline Dumbbell Press (เบาะ 30°)',
+          name: 'Incline Dumbbell Press (ดัมเบล 1–2 kg/ข้าง)',
           muscle: 'อกส่วนบน & กระชับอก',
           sets: 2,
           reps: '10–12',
-          restSec: 120,
-          restLabel: '2 นาที',
+          restSec: 90,
+          restLabel: '90 วิ',
           rir: 'RIR 1–2',
           img: 'images/incline-db-press.jpg',
           subs: [
-            { name: 'Chest Press Machine', img: 'images/chest-press.jpg' },
-            { name: 'Incline Push-up', img: 'images/incline-press.jpg' }
+            { name: 'Incline DB Fly (1–2 kg)', img: 'images/db-chest-fly.jpg' },
+            { name: 'Chest Press Machine', img: 'images/chest-press.jpg' }
           ]
         },
         {
           id: 'p1-4',
-          name: 'Dumbbell Lateral Raise',
+          name: 'Dumbbell Lateral Raise (ดัมเบล 1–2 kg/ข้าง)',
           muscle: 'ไหล่ด้านข้าง (แต่งทรงไหล่)',
           sets: 2,
           reps: '12–15',
@@ -154,17 +154,17 @@ const PLAI_DATA = {
         },
         {
           id: 'p1-5',
-          name: 'Rope Cable Triceps Pushdown',
+          name: 'Dumbbell Triceps Kickback (ดัมเบล 1–2 kg)',
           muscle: 'กระชับท้องแขน (ลดท้องแขนย้วย)',
           sets: 2,
-          reps: '12–15',
-          restSec: 75,
-          restLabel: '60–90 วิ',
+          reps: '12–15/ข้าง',
+          restSec: 60,
+          restLabel: '60 วิ',
           rir: 'RIR 1–2',
-          img: 'images/tricep-pushdown.jpg',
+          img: 'images/db-tricep-kickback.jpg',
           subs: [
             { name: 'Overhead DB Extension', img: 'images/db-overhead-tricep.jpg' },
-            { name: 'Dip Machine', img: 'images/tricep-dip.jpg' }
+            { name: 'Rope Cable Pushdown', img: 'images/tricep-pushdown.jpg' }
           ]
         }
       ]
@@ -187,32 +187,32 @@ const PLAI_DATA = {
       exercises: [
         {
           id: 'p2-1',
-          name: 'Leg Press Machine (วางเท้ากลาง–สูง กว้างนิดหน่อย)',
+          name: 'Goblet Squat (ตัวเปล่า หรือดัมเบล 2–4 kg)',
           muscle: 'หน้าขา & ก้น',
           sets: 3,
           reps: '10–12',
-          restSec: 150,
-          restLabel: '2.5 นาที',
+          restSec: 120,
+          restLabel: '2 นาที',
           rir: 'RIR 1–2',
-          img: 'images/leg-press.jpg',
+          img: 'images/goblet-squat.jpg',
           subs: [
-            { name: 'Goblet Squat', img: 'images/smith-squat.jpg' },
+            { name: 'Leg Press Machine', img: 'images/leg-press.jpg' },
             { name: 'Smith Machine Squat', img: 'images/smith-squat.jpg' }
           ]
         },
         {
           id: 'p2-2',
-          name: 'Bulgarian Split Squat (ตัวเปล่า/DB)',
+          name: 'Reverse Lunge (ตัวเปล่า จับราวพยุงได้)',
           muscle: 'ก้น & ขา (แก้ผิวเปลือกส้ม)',
           sets: 3,
           reps: '10–12/ข้าง',
-          restSec: 105,
-          restLabel: '90 วิ–2 นาที',
+          restSec: 90,
+          restLabel: '90 วิ',
           rir: 'RIR 1–2',
-          img: 'images/split-squat.jpg',
+          img: 'images/walking-lunges.jpg',
           subs: [
-            { name: 'Walking Lunges', img: 'images/walking-lunges.jpg' },
-            { name: 'Smith Split Squat', img: 'images/smith-squat.jpg' }
+            { name: 'Bulgarian Split Squat', img: 'images/split-squat.jpg' },
+            { name: 'Step-Up ขึ้นกล่อง', img: 'images/step-up.jpg' }
           ]
         },
         {
@@ -294,17 +294,17 @@ const PLAI_DATA = {
         },
         {
           id: 'p3-2',
-          name: 'Cable Glute Kickback',
+          name: 'Donkey Kick บนเสื่อ (ตัวเปล่า)',
           muscle: 'ยกกระชับก้น (Gluteus Maximus)',
           sets: 3,
           reps: '12–15/ข้าง',
           restSec: 60,
           restLabel: '60 วิ',
           rir: 'RIR 1–2',
-          img: 'images/glute-kickback.jpg',
+          img: 'images/donkey-kick.jpg',
           subs: [
-            { name: 'Glute Kickback Machine', img: 'images/glute-kickback.jpg' },
-            { name: 'Donkey Kick', img: 'images/donkey-kick.jpg' }
+            { name: 'Cable Glute Kickback', img: 'images/glute-kickback.jpg' },
+            { name: 'Floor Glute Bridge', img: 'images/glute-bridge.jpg' }
           ]
         },
         {
@@ -371,32 +371,32 @@ const PLAI_DATA = {
         },
         {
           id: 'p4-2',
-          name: 'Chest-Supported Row Machine (จับกว้าง)',
+          name: 'Chest-Supported Dumbbell Row (ดัมเบล 2–3 kg)',
           muscle: 'หลังส่วนบน & แก้หลังค่อม',
           sets: 3,
           reps: '10–12',
-          restSec: 120,
-          restLabel: '2 นาที',
+          restSec: 90,
+          restLabel: '90 วิ',
           rir: 'RIR 1–2',
-          img: 'images/seated-row.jpg',
+          img: 'images/chest-supported-db-row.jpg',
           subs: [
-            { name: 'Wide Seated Cable Row', img: 'images/cable-row.jpg' },
-            { name: 'One-Arm DB Row', img: 'images/one-arm-db-row.jpg' }
+            { name: 'One-Arm DB Row', img: 'images/one-arm-db-row.jpg' },
+            { name: 'Chest-Supported Row Machine', img: 'images/seated-row.jpg' }
           ]
         },
         {
           id: 'p4-3',
-          name: 'Pec Deck Fly',
+          name: 'Incline Dumbbell Fly (ดัมเบล 1–2 kg/ข้าง)',
           muscle: 'กระชับทรวงอก & ข้างรักแร้',
           sets: 2,
           reps: '12–15',
-          restSec: 90,
-          restLabel: '90 วิ',
+          restSec: 75,
+          restLabel: '60–90 วิ',
           rir: 'RIR 1–2',
-          img: 'images/pec-deck.jpg',
+          img: 'images/db-chest-fly.jpg',
           subs: [
-            { name: 'Cable Chest Fly', img: 'images/cable-fly.jpg' },
-            { name: 'Incline Chest Machine', img: 'images/incline-press.jpg' }
+            { name: 'Pec Deck Fly', img: 'images/pec-deck.jpg' },
+            { name: 'Cable Chest Fly', img: 'images/cable-fly.jpg' }
           ]
         },
         {
@@ -449,27 +449,27 @@ const PLAI_DATA = {
       exercises: [
         {
           id: 'p5-1',
-          name: 'Hip Thrust Machine',
+          name: 'Floor Glute Bridge (ตัวเปล่า หรือดัมเบล 3–5 kg)',
           muscle: 'ท่าปั้นก้นหลัก (Glutes)',
           sets: 3,
-          reps: '10–12',
-          restSec: 150,
-          restLabel: '2.5 นาที',
+          reps: '12–15',
+          restSec: 90,
+          restLabel: '90 วิ',
           rir: 'RIR 1–2',
-          img: 'images/hip-thrust.jpg',
+          img: 'images/glute-bridge.jpg',
           subs: [
-            { name: 'Smith Hip Thrust', img: 'images/hip-thrust.jpg' },
-            { name: 'Barbell Glute Bridge', img: 'images/hip-thrust.jpg' }
+            { name: 'Hip Thrust Machine', img: 'images/hip-thrust.jpg' },
+            { name: 'Smith Hip Thrust', img: 'images/hip-thrust.jpg' }
           ]
         },
         {
           id: 'p5-2',
-          name: 'Dumbbell / Smith Machine RDL',
+          name: 'Dumbbell RDL (ดัมเบล 2–4 kg/ข้าง)',
           muscle: 'ต้นขาด้านหลัง & ยกก้น',
           sets: 3,
           reps: '10–12',
-          restSec: 150,
-          restLabel: '2.5 นาที',
+          restSec: 120,
+          restLabel: '2 นาที',
           rir: 'RIR 1–2',
           img: 'images/rdl.jpg',
           subs: [
@@ -509,17 +509,17 @@ const PLAI_DATA = {
         },
         {
           id: 'p5-5',
-          name: 'Abdominal Crunch Machine',
-          muscle: 'หน้าท้องส่วนบน (ม้วนหลัง)',
+          name: 'Plank (เกร็งหน้าท้อง 30–45 วิ)',
+          muscle: 'หน้าท้อง & แกนกลางกระชับ',
           sets: 2,
-          reps: '12–15',
-          restSec: 75,
-          restLabel: '60–90 วิ',
+          reps: '30–45 วิ',
+          restSec: 60,
+          restLabel: '60 วิ',
           rir: 'RIR 1–2',
-          img: 'images/ab-crunch.jpg',
+          img: 'images/plank.jpg',
           subs: [
-            { name: 'Plank 45–60 วิ', img: 'images/plank.jpg' },
-            { name: 'Dead Bug', img: 'images/dead-bug.jpg' }
+            { name: 'Dead Bug', img: 'images/dead-bug.jpg' },
+            { name: 'Abdominal Crunch Machine', img: 'images/ab-crunch.jpg' }
           ]
         }
       ]

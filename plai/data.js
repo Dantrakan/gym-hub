@@ -87,30 +87,30 @@ const PLAI_DATA = {
       isRest: false,
       setsSummary: '12 Working Sets',
       duration: 'เวท ~50 นาที • Cardio 35–40 นาที',
-      focus: 'หลัง • อก • ไหล่ • กระชับท้องแขน',
-      warmup: 'Dynamic Mobility 5 นาที + วอร์มท่าแรก 1–2 เซตเบา',
+      focus: 'หลัง • อก • ไหล่ • กระชับท้องแขน (ดัมเบลเบา 1–3 kg ล้วน)',
+      warmup: 'Dynamic Mobility 5 นาที + หมุนหัวไหล่และแขนเบาๆ',
       cardio: 'Zone 2 หลังเวท: เดินชันต่ำ 4–6% (ความเร็ว 4.2–4.8) หรือ Elliptical 35–40 นาที (~190–220 kcal) ระดับ Talk Test',
-      tip: 'โฟกัสดึงสะบักลงในท่าหลังเพื่อบุคลิกหลังตรง • คุมจังหวะผ่อนลง 2–3 วินาที',
+      tip: 'ใช้น้ำหนักเบา 1–3 kg เน้นคุมฟอร์มช้าๆ ให้โดนกล้ามเนื้อ ไม่ต้องฝืนเครื่องหนักครับ',
       exercises: [
         {
           id: 'p1-1',
-          name: 'Lat Pulldown (แผ่นเบาสุด / เริ่ม 1–2 แผ่น)',
-          muscle: 'หลังปีก & บุคลิกภาพ',
+          name: 'Chest-Supported Dumbbell Row (ดัมเบล 1–2 kg/ข้าง)',
+          muscle: 'หลังส่วนบน & บุคลิกหลังตรง',
           sets: 3,
           reps: '10–12',
-          restSec: 120,
-          restLabel: '2 นาที',
+          restSec: 90,
+          restLabel: '90 วิ',
           rir: 'RIR 1–2',
-          img: 'images/lat-pulldown.jpg',
+          img: 'images/chest-supported-db-row.jpg',
           subs: [
-            { name: 'Chest-Supported DB Row', img: 'images/chest-supported-db-row.jpg' },
-            { name: 'Single-Arm Pulldown', img: 'images/lat-pulldown.jpg' }
+            { name: 'Lat Pulldown (แผ่นเบาสุด)', img: 'images/lat-pulldown.jpg' },
+            { name: 'One-Arm DB Row', img: 'images/one-arm-db-row.jpg' }
           ]
         },
         {
           id: 'p1-2',
           name: 'One-Arm Dumbbell Row (ดัมเบล 2–3 kg)',
-          muscle: 'หลังส่วนกลาง & แก้สมดุลซ้าย–ขวา',
+          muscle: 'หลังปีก & แก้สมดุลซ้าย–ขวา',
           sets: 3,
           reps: '10–12/ข้าง',
           restSec: 90,
@@ -118,8 +118,8 @@ const PLAI_DATA = {
           rir: 'RIR 1–2',
           img: 'images/one-arm-db-row.jpg',
           subs: [
-            { name: 'Chest-Supported DB Row', img: 'images/chest-supported-db-row.jpg' },
-            { name: 'Seated Cable Row', img: 'images/cable-row.jpg' }
+            { name: 'Seated Cable Row (เบาสุด)', img: 'images/cable-row.jpg' },
+            { name: 'Chest-Supported Row Machine', img: 'images/seated-row.jpg' }
           ]
         },
         {
@@ -139,7 +139,7 @@ const PLAI_DATA = {
         },
         {
           id: 'p1-4',
-          name: 'Dumbbell Lateral Raise (ดัมเบล 1–2 kg/ข้าง)',
+          name: 'Dumbbell Lateral Raise (ดัมเบล 1 kg/ข้าง)',
           muscle: 'ไหล่ด้านข้าง (แต่งทรงไหล่)',
           sets: 2,
           reps: '12–15',
@@ -163,7 +163,7 @@ const PLAI_DATA = {
           rir: 'RIR 1–2',
           img: 'images/db-tricep-kickback.jpg',
           subs: [
-            { name: 'Overhead DB Extension', img: 'images/db-overhead-tricep.jpg' },
+            { name: 'Overhead DB Extension (2–3 kg)', img: 'images/db-overhead-tricep.jpg' },
             { name: 'Rope Cable Pushdown', img: 'images/tricep-pushdown.jpg' }
           ]
         }
@@ -217,22 +217,22 @@ const PLAI_DATA = {
         },
         {
           id: 'p2-3',
-          name: 'Seated Leg Curl Machine',
-          muscle: 'ต้นขาด้านหลัง (Hamstrings)',
+          name: 'Floor Glute Bridge March (ตัวเปล่าบนเสื่อ)',
+          muscle: 'ต้นขาด้านหลัง & ก้น',
           sets: 3,
-          reps: '10–12',
-          restSec: 90,
-          restLabel: '90 วิ',
+          reps: '12–15',
+          restSec: 75,
+          restLabel: '60–90 วิ',
           rir: 'RIR 1–2',
-          img: 'images/leg-curl.jpg',
+          img: 'images/glute-bridge.jpg',
           subs: [
-            { name: 'Lying Leg Curl', img: 'images/lying-leg-curl.jpg' },
-            { name: 'Ball Leg Curl', img: 'images/lying-leg-curl.jpg' }
+            { name: 'Seated Leg Curl (แผ่นเบาสุด)', img: 'images/leg-curl.jpg' },
+            { name: 'Lying Leg Curl', img: 'images/lying-leg-curl.jpg' }
           ]
         },
         {
           id: 'p2-4',
-          name: 'Hip Adduction Machine (หนีบขาใน)',
+          name: 'Hip Adduction Machine (แผ่นเบาสุด หรือ Sumo Squat)',
           muscle: 'ต้นขาด้านในกระชับ',
           sets: 2,
           reps: '15–20',
@@ -241,23 +241,23 @@ const PLAI_DATA = {
           rir: 'RIR 1–2',
           img: 'images/hip-adduction.jpg',
           subs: [
-            { name: 'Sumo Goblet Squat', img: 'images/smith-squat.jpg' },
+            { name: 'Sumo Squat ตัวเปล่า', img: 'images/goblet-squat.jpg' },
             { name: 'Cable Adduction', img: 'images/hip-adduction.jpg' }
           ]
         },
         {
           id: 'p2-5',
-          name: 'Leg Extension Machine',
-          muscle: 'หน้าขา (กระชับความตึงผิว)',
+          name: 'Step-Up ขึ้นกล่องเตี้ย (ตัวเปล่า จับราวพยุงได้)',
+          muscle: 'หน้าขา & ก้น (กระชับผิวตึง)',
           sets: 2,
-          reps: '12–15',
+          reps: '10–12/ข้าง',
           restSec: 75,
           restLabel: '60–90 วิ',
           rir: 'RIR 1–2',
-          img: 'images/leg-extension.jpg',
+          img: 'images/step-up.jpg',
           subs: [
-            { name: 'Step-Up ขึ้นกล่อง', img: 'images/step-up.jpg' },
-            { name: 'Wall Sit 45 วิ', img: 'images/smith-squat.jpg' }
+            { name: 'Leg Extension (แผ่นเบาสุด)', img: 'images/leg-extension.jpg' },
+            { name: 'Goblet Squat ตัวเปล่า', img: 'images/goblet-squat.jpg' }
           ]
         }
       ]
@@ -279,17 +279,17 @@ const PLAI_DATA = {
       exercises: [
         {
           id: 'p3-1',
-          name: 'Hip Abduction Machine (โน้มตัวหน้าเล็กน้อย)',
+          name: 'Mini-Band Side Walk (เดินกางขาสลับซ้าย–ขวา)',
           muscle: 'ข้างสะโพก & ก้นส่วนบน',
           sets: 3,
-          reps: '15–20',
+          reps: '15–20 ก้าว/ข้าง',
           restSec: 60,
           restLabel: '60 วิ',
           rir: 'RIR 1–2',
-          img: 'images/hip-abduction.jpg',
+          img: 'images/mini-band-walk.jpg',
           subs: [
-            { name: 'Cable Hip Abduction', img: 'images/hip-abduction.jpg' },
-            { name: 'Mini-Band Walk', img: 'images/mini-band-walk.jpg' }
+            { name: 'Hip Abduction Machine (เบาสุด)', img: 'images/hip-abduction.jpg' },
+            { name: 'Donkey Kick บนเสื่อ', img: 'images/donkey-kick.jpg' }
           ]
         },
         {
@@ -356,31 +356,31 @@ const PLAI_DATA = {
       exercises: [
         {
           id: 'p4-1',
-          name: 'Single-Arm Cable Lat Pulldown',
+          name: 'One-Arm Dumbbell Row (ดัมเบล 2–3 kg • เริ่มแขนขวา)',
           muscle: 'แก้สมดุลซ้าย–ขวา & หลังปีก',
           sets: 3,
           reps: '10–12/ข้าง',
           restSec: 90,
           restLabel: '90 วิ',
           rir: 'RIR 1–2',
-          img: 'images/lat-pulldown.jpg',
+          img: 'images/one-arm-db-row.jpg',
           subs: [
-            { name: 'Neutral-Grip Lat Pulldown', img: 'images/lat-pulldown.jpg' },
-            { name: 'Machine Pulldown', img: 'images/lat-pulldown.jpg' }
+            { name: 'Single-Arm Cable Pulldown', img: 'images/lat-pulldown.jpg' },
+            { name: 'Lat Pulldown (แผ่นเบาสุด)', img: 'images/lat-pulldown.jpg' }
           ]
         },
         {
           id: 'p4-2',
-          name: 'Chest-Supported Dumbbell Row (ดัมเบล 2–3 kg)',
+          name: 'Chest-Supported Dumbbell Row (ดัมเบล 1–2 kg/ข้าง)',
           muscle: 'หลังส่วนบน & แก้หลังค่อม',
           sets: 3,
-          reps: '10–12',
+          reps: '12–15',
           restSec: 90,
           restLabel: '90 วิ',
           rir: 'RIR 1–2',
           img: 'images/chest-supported-db-row.jpg',
           subs: [
-            { name: 'One-Arm DB Row', img: 'images/one-arm-db-row.jpg' },
+            { name: 'Wide Seated Cable Row (เบาสุด)', img: 'images/cable-row.jpg' },
             { name: 'Chest-Supported Row Machine', img: 'images/seated-row.jpg' }
           ]
         },
@@ -401,31 +401,31 @@ const PLAI_DATA = {
         },
         {
           id: 'p4-4',
-          name: 'Rope Face Pull',
+          name: 'Dumbbell Rear Delt Fly (ดัมเบล 1 kg/ข้าง)',
           muscle: 'เปิดไหล่ & แก้ไหล่ห่อ',
           sets: 2,
           reps: '12–15',
-          restSec: 75,
-          restLabel: '60–90 วิ',
+          restSec: 60,
+          restLabel: '60 วิ',
           rir: 'RIR 1–2',
-          img: 'images/face-pull.jpg',
+          img: 'images/rear-delt.jpg',
           subs: [
-            { name: 'Reverse Pec Deck', img: 'images/rear-delt.jpg' },
-            { name: 'Band Pull-Apart', img: 'images/rear-delt.jpg' }
+            { name: 'Rope Face Pull (แผ่นเบาสุด)', img: 'images/face-pull.jpg' },
+            { name: 'Reverse Pec Deck', img: 'images/rear-delt.jpg' }
           ]
         },
         {
           id: 'p4-5',
-          name: 'Alternating Dumbbell Hammer Curl',
+          name: 'Alternating Dumbbell Hammer Curl (ดัมเบล 1–2 kg)',
           muscle: 'ต้นแขนด้านหน้า (กระชับแขน/สมดุลซ้าย–ขวา)',
           sets: 2,
           reps: '12–15',
-          restSec: 75,
-          restLabel: '60–90 วิ',
+          restSec: 60,
+          restLabel: '60 วิ',
           rir: 'RIR 1–2',
           img: 'images/db-hammer-curl.jpg',
           subs: [
-            { name: 'Cable Biceps Curl', img: 'images/bicep-curl.jpg' },
+            { name: 'Cable Biceps Curl (เบาสุด)', img: 'images/bicep-curl.jpg' },
             { name: 'Preacher Curl Machine', img: 'images/bicep-curl.jpg' }
           ]
         }

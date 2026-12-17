@@ -14,7 +14,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=13" />
+  <link rel="stylesheet" href="styles.css?v=14" />
 </head>
 <body>
   <header class="topbar">
@@ -56,16 +56,6 @@
     <!-- 2. WORKOUT -->
     <section id="tab-workout" class="tab-panel">
       <div class="phase-banner" id="phaseBanner"></div>
-
-      <div class="quick-timer-bar">
-        <span class="qt-label">จับเวลาพักด่วน</span>
-        <div class="qt-pills">
-          <button class="qt-btn" data-quick-timer="60">60 วิ</button>
-          <button class="qt-btn" data-quick-timer="90">90 วิ</button>
-          <button class="qt-btn" data-quick-timer="120">2 นาที</button>
-          <button class="qt-btn" data-quick-timer="150">2.5 นาที</button>
-        </div>
-      </div>
 
       <div class="day-selector" id="daySelector" role="tablist" aria-label="เลือกวันในสัปดาห์"></div>
       <div id="dayHeaderCard"></div>
@@ -222,28 +212,6 @@
     </section>
   </main>
 
-  <!-- Floating Rest Timer -->
-  <div id="timerBar" class="timer-bar hidden" role="status" aria-live="polite">
-    <div class="timer-progress-track">
-      <div id="timerProgressFill" class="timer-progress-fill" style="width: 100%"></div>
-    </div>
-    <div class="timer-top">
-      <div class="timer-info">
-        <span class="timer-dot"></span>
-        <span class="timer-label" id="timerLabel">พักระหว่างเซต</span>
-      </div>
-      <button id="timerCloseBtn" class="timer-close" aria-label="ปิด">✕</button>
-    </div>
-    <div class="timer-bottom">
-      <div class="timer-clock" id="timerClock">01:30</div>
-      <div class="timer-actions">
-        <button id="timerMinus15" class="btn-ghost btn-sm">-15 วิ</button>
-        <button id="timerPlus15" class="btn-ghost btn-sm">+15 วิ</button>
-        <button id="timerToggleBtn" class="btn-secondary btn-sm">หยุด</button>
-      </div>
-    </div>
-  </div>
-
   <!-- Mobile Bottom Nav (5 Tabs) -->
   <nav class="bottom-nav" role="tablist" aria-label="เมนูหลัก">
     <button class="bottom-tab active" data-tab="overview" role="tab" aria-selected="true">
@@ -286,7 +254,7 @@
     <div class="cal-modal-sheet" id="calModalBody"></div>
   </div>
 
-  <script src="data.js?v=13"></script>
-  <script src="app.js?v=13"></script>
+  <script src="data.js?v=14"></script>
+  <script src="app.js?v=14"></script>
 </body>
 </html>

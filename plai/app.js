@@ -155,157 +155,8 @@
     btn.addEventListener('click', () => switchTab(btn.dataset.tab));
   });
 
-  // ==================== REST TIMER + AUDIO + WAKE LOCK ====================
-  const timerBar = document.getElementById('timerBar');
-  const timerProgressFill = document.getElementById('timerProgressFill');
-  const timerLabel = document.getElementById('timerLabel');
-  const timerClock = document.getElementById('timerClock');
-  const timerMinus15 = document.getElementById('timerMinus15');
-  const timerPlus15 = document.getElementById('timerPlus15');
-  const timerToggleBtn = document.getElementById('timerToggleBtn');
-  const timerCloseBtn = document.getElementById('timerCloseBtn');
-
-  let timerTotal = 1;
-  let timerRemaining = 0;
-  let timerEndAt = 0;
-  let timerRunning = false;
-  let timerInterval = null;
-  let wakeLockSentinel = null;
-  let audioCtx = null;
-
-  function unlockAudio() {
-    try {
-      if (!audioCtx) {
-        const AC = window.AudioContext || window.webkitAudioContext;
-        if (AC) audioCtx = new AC();
-      }
-      if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
-    } catch {
-      // ignore
-    }
-  }
-  document.addEventListener('pointerdown', unlockAudio, { passive: true });
-
-  async function requestWakeLock() {
-    try {
-      if ('wakeLock' in navigator && !wakeLockSentinel) {
-        wakeLockSentinel = await navigator.wakeLock.request('screen');
-        wakeLockSentinel.addEventListener('release', () => { wakeLockSentinel = null; });
-      }
-    } catch {
-      // ignore
-    }
-  }
-
-  function releaseWakeLock() {
-    if (wakeLockSentinel) {
-      wakeLockSentinel.release().catch(() => {});
-      wakeLockSentinel = null;
-    }
-  }
-
-  function playBeep() {
-    try {
-      if (navigator.vibrate) navigator.vibrate([200, 100, 200]);
-      if (!audioCtx) return;
-      const osc = audioCtx.createOscillator();
-      const gain = audioCtx.createGain();
-      osc.type = 'sine';
-      osc.frequency.setValueAtTime(880, audioCtx.currentTime);
-      gain.gain.setValueAtTime(0.15, audioCtx.currentTime);
-      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.45);
-      osc.connect(gain);
-      gain.connect(audioCtx.destination);
-      osc.start();
-      osc.stop(audioCtx.currentTime + 0.45);
-    } catch {
-      // ignore
-    }
-  }
-
-  function formatTime(sec) {
-    const s = Math.max(0, Math.floor(sec));
-    const m = Math.floor(s / 60);
-    const r = s % 60;
-    return `${String(m).padStart(2, '0')}:${String(r).padStart(2, '0')}`;
-  }
-
-  function updateTimerUI() {
-    timerClock.textContent = formatTime(timerRemaining);
-    timerToggleBtn.textContent = timerRunning ? 'หยุด' : 'เดินต่อ';
-    if (timerProgressFill) {
-      const pct = timerTotal > 0 ? Math.max(0, Math.min(100, (timerRemaining / timerTotal) * 100)) : 0;
-      timerProgressFill.style.width = `${pct}%`;
-    }
-  }
-
-  function tickTimer() {
-    if (!timerRunning) return;
-    timerRemaining = Math.max(0, Math.ceil((timerEndAt - Date.now()) / 1000));
-    if (timerRemaining <= 0) {
-      timerRunning = false;
-      clearInterval(timerInterval);
-      releaseWakeLock();
-      timerLabel.textContent = 'หมดเวลาพัก';
-      playBeep();
-    }
-    updateTimerUI();
-  }
-
-  function startRestTimer(seconds, label = 'พักระหว่างเซต') {
-    clearInterval(timerInterval);
-    timerTotal = Math.max(1, seconds);
-    timerRemaining = seconds;
-    timerEndAt = Date.now() + seconds * 1000;
-    timerRunning = true;
-    timerLabel.textContent = label;
-    timerBar.classList.remove('hidden');
-    updateTimerUI();
-    requestWakeLock();
-    timerInterval = setInterval(tickTimer, 250);
-  }
-
-  function adjustTimer(deltaSec) {
-    timerRemaining = Math.max(0, timerRemaining + deltaSec);
-    if (timerRemaining > timerTotal) timerTotal = timerRemaining;
-    if (timerRunning) timerEndAt = Date.now() + timerRemaining * 1000;
-    updateTimerUI();
-  }
-
-  document.querySelectorAll('[data-quick-timer]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      startRestTimer(Number(btn.dataset.quickTimer), `พัก ${btn.textContent}`);
-    });
-  });
-
-  timerMinus15.addEventListener('click', () => adjustTimer(-15));
-  timerPlus15.addEventListener('click', () => adjustTimer(15));
-  timerToggleBtn.addEventListener('click', () => {
-    if (timerRemaining <= 0) return;
-    timerRunning = !timerRunning;
-    if (timerRunning) {
-      timerEndAt = Date.now() + timerRemaining * 1000;
-      clearInterval(timerInterval);
-      timerInterval = setInterval(tickTimer, 250);
-      requestWakeLock();
-    } else {
-      clearInterval(timerInterval);
-      releaseWakeLock();
-    }
-    updateTimerUI();
-  });
-
-  timerCloseBtn.addEventListener('click', () => {
-    clearInterval(timerInterval);
-    timerRunning = false;
-    releaseWakeLock();
-    timerBar.classList.add('hidden');
-  });
-
   document.addEventListener('visibilitychange', () => {
     if (document.visibilityState === 'visible') {
-      tickTimer();
-      if (timerRunning) requestWakeLock();
       const today = localDateKey();
       let rolled = false;
       if (state.proteinDate !== today) { state.proteinToday = 0; state.proteinDate = today; rolled = true; }
@@ -670,7 +521,7 @@
                 <span class="pill pill-rose">${ex.muscle}</span>
                 ${allDone ? `<button type="button" class="pill pill-rose" data-collapse-ex="${ex.id}" style="border:none;cursor:pointer;">✓ เสร็จแล้ว • พับ</button>` : isCurrent ? `<span class="pill">กำลังฝึก</span>` : ''}
               </div>
-              <button class="btn-secondary btn-sm start-rest-btn" data-rest-sec="${ex.restSec}" data-ex-name="${escapeHtml(activeName)}">พัก ${ex.restLabel}</button>
+              <span class="pill">พัก ${ex.restLabel}</span>
             </div>
 
             <h3 class="ex-name">${activeName}</h3>
@@ -746,7 +597,6 @@
           if (justFinished) expandedCompleted.delete(exId);
           saveState();
           renderWorkout();
-          if (!wasDone) startRestTimer(Number(btn.dataset.restSec), `พัก • ${btn.dataset.exName}`);
           if (justFinished) {
             setTimeout(() => {
               const next = workoutBodyEl.querySelector('.current-focus');
@@ -754,10 +604,6 @@
             }, 280);
           }
         });
-      });
-
-      workoutBodyEl.querySelectorAll('.start-rest-btn').forEach((btn) => {
-        btn.addEventListener('click', () => startRestTimer(Number(btn.dataset.restSec), `พัก • ${btn.dataset.exName}`));
       });
 
       workoutBodyEl.querySelectorAll('.ex-media').forEach((box) => {

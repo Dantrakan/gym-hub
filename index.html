@@ -16,7 +16,6 @@
   <style>
     :root {
       --bg: #F5F2EB;
-      --bg-grad: radial-gradient(circle at 12% 0%, rgba(18, 35, 61, 0.09) 0%, transparent 45%), radial-gradient(circle at 92% 8%, rgba(139, 30, 50, 0.08) 0%, transparent 42%);
       --surface: #FFFFFF;
       --surface-subtle: #EFECE4;
       --text: #111B2B;
@@ -38,7 +37,6 @@
 
     [data-theme="dark"] {
       --bg: #0B1220;
-      --bg-grad: radial-gradient(circle at 15% 0%, rgba(139, 30, 50, 0.22) 0%, transparent 45%), radial-gradient(circle at 90% 10%, rgba(85, 107, 47, 0.16) 0%, transparent 45%);
       --surface: #131E33;
       --surface-subtle: #1B2942;
       --text: #F5F2EB;
@@ -63,7 +61,6 @@
     body {
       font-family: 'Noto Sans Thai', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       background-color: var(--bg);
-      background-image: var(--bg-grad);
       color: var(--text);
       min-height: 100dvh;
       display: flex;
@@ -86,7 +83,7 @@
       align-items: flex-start;
       gap: 12px;
       margin-bottom: 24px;
-      background: linear-gradient(135deg, #12233D 0%, #1B3154 62%, #3A1B2B 100%);
+      background: #12233D;
       color: #F5F2EB;
       padding: 24px 22px;
       border-radius: 22px;
@@ -163,8 +160,8 @@
       height: 5px;
     }
 
-    .profile-card.dan::before { background: linear-gradient(90deg, #12233D 0%, #8B1E32 65%, #556B2F 100%); }
-    .profile-card.plai::before { background: linear-gradient(90deg, #8B1E32 0%, #B58938 65%, #556B2F 100%); }
+    .profile-card.dan::before { background: #12233D; }
+    .profile-card.plai::before { background: #8B1E32; }
 
     .profile-card:hover {
       transform: translateY(-3px);
@@ -200,8 +197,8 @@
       box-shadow: 0 6px 16px rgba(18, 35, 61, 0.22);
     }
 
-    .dan .avatar { background: linear-gradient(135deg, #12233D 0%, #243E68 100%); }
-    .plai .avatar { background: linear-gradient(135deg, #8B1E32 0%, #B4384E 100%); }
+    .dan .avatar { background: #12233D; }
+    .plai .avatar { background: #8B1E32; }
 
     .name {
       font-size: 1.25rem;
@@ -272,8 +269,8 @@
       box-shadow: 0 6px 18px rgba(18, 35, 61, 0.16);
     }
 
-    .dan .enter-btn { background: linear-gradient(135deg, #12233D 0%, #1E3A63 100%); }
-    .plai .enter-btn { background: linear-gradient(135deg, #8B1E32 0%, #A82840 100%); }
+    .dan .enter-btn { background: #12233D; }
+    .plai .enter-btn { background: #8B1E32; }
 
     .sync-footer {
       margin-top: 20px;

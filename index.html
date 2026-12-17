@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#F7F6F2" />
+  <meta name="theme-color" content="#12233D" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="Gym Hub" />
   <link rel="manifest" href="manifest.json" />
@@ -15,44 +15,55 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #F7F6F2;
+      --bg: #F5F2EB;
+      --bg-grad: radial-gradient(circle at 12% 0%, rgba(18, 35, 61, 0.09) 0%, transparent 45%), radial-gradient(circle at 92% 8%, rgba(139, 30, 50, 0.08) 0%, transparent 42%);
       --surface: #FFFFFF;
-      --surface-subtle: #F2F1EC;
-      --text: #1C1C1E;
-      --text-secondary: #4A4A4E;
-      --text-muted: #6E6E73;
-      --border: #E6E4DD;
-      --dan: #2D5A4C;
-      --dan-soft: #EBF2EE;
-      --dan-border: #C3D9CE;
-      --plai: #B66B68;
-      --plai-soft: #F7ECEB;
-      --plai-border: #E8CBC9;
-      --shadow: 0 8px 24px rgba(28, 28, 30, 0.06);
+      --surface-subtle: #EFECE4;
+      --text: #111B2B;
+      --text-secondary: #3B4657;
+      --text-muted: #667085;
+      --border: #E2DDD2;
+      --navy: #12233D;
+      --navy-soft: #E9EEF6;
+      --navy-border: #C5D3E8;
+      --burgundy: #8B1E32;
+      --burgundy-soft: #F9ECEF;
+      --burgundy-border: #E5BDC5;
+      --olive: #556B2F;
+      --olive-soft: #EFF3E8;
+      --olive-border: #CEDBB7;
+      --gold: #B58938;
+      --shadow: 0 12px 32px rgba(18, 35, 61, 0.08);
     }
 
     [data-theme="dark"] {
-      --bg: #121413;
-      --surface: #1B1E1C;
-      --surface-subtle: #232825;
-      --text: #F4F4F0;
-      --text-secondary: #C8CBC8;
-      --text-muted: #8E9590;
-      --border: #2C322E;
-      --dan: #6EB099;
-      --dan-soft: rgba(110, 176, 153, 0.14);
-      --dan-border: rgba(110, 176, 153, 0.34);
-      --plai: #D99390;
-      --plai-soft: rgba(217, 147, 144, 0.15);
-      --plai-border: rgba(217, 147, 144, 0.36);
-      --shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+      --bg: #0B1220;
+      --bg-grad: radial-gradient(circle at 15% 0%, rgba(139, 30, 50, 0.22) 0%, transparent 45%), radial-gradient(circle at 90% 10%, rgba(85, 107, 47, 0.16) 0%, transparent 45%);
+      --surface: #131E33;
+      --surface-subtle: #1B2942;
+      --text: #F5F2EB;
+      --text-secondary: #CBD5E1;
+      --text-muted: #8EA0BC;
+      --border: #243451;
+      --navy: #7BA6E6;
+      --navy-soft: rgba(123, 166, 230, 0.14);
+      --navy-border: rgba(123, 166, 230, 0.34);
+      --burgundy: #E0526B;
+      --burgundy-soft: rgba(224, 82, 107, 0.16);
+      --burgundy-border: rgba(224, 82, 107, 0.36);
+      --olive: #9BB56D;
+      --olive-soft: rgba(155, 181, 109, 0.15);
+      --olive-border: rgba(155, 181, 109, 0.34);
+      --gold: #E3BE74;
+      --shadow: 0 16px 36px rgba(0, 0, 0, 0.45);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
 
     body {
       font-family: 'Noto Sans Thai', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      background: var(--bg);
+      background-color: var(--bg);
+      background-image: var(--bg-grad);
       color: var(--text);
       min-height: 100dvh;
       display: flex;
@@ -65,7 +76,7 @@
 
     .wrap {
       width: 100%;
-      max-width: 860px;
+      max-width: 880px;
       margin: 0 auto;
     }
 
@@ -74,29 +85,36 @@
       justify-content: space-between;
       align-items: flex-start;
       gap: 12px;
-      margin-bottom: 28px;
+      margin-bottom: 24px;
+      background: linear-gradient(135deg, #12233D 0%, #1B3154 62%, #3A1B2B 100%);
+      color: #F5F2EB;
+      padding: 24px 22px;
+      border-radius: 22px;
+      box-shadow: 0 14px 34px rgba(18, 35, 61, 0.22);
+      border: 1px solid rgba(255, 255, 255, 0.08);
     }
 
     .eyebrow {
       font-family: 'Inter', sans-serif;
       font-size: 0.72rem;
       font-weight: 700;
-      letter-spacing: 0.1em;
-      color: var(--text-muted);
-      margin-bottom: 4px;
+      letter-spacing: 0.12em;
+      color: #E3BE74;
+      margin-bottom: 5px;
     }
 
     h1 {
       font-family: 'Inter', 'Noto Sans Thai', sans-serif;
-      font-size: 1.7rem;
-      font-weight: 700;
-      letter-spacing: -0.01em;
-      line-height: 1.25;
+      font-size: 1.85rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      color: #FFFFFF;
     }
 
     .sub {
-      color: var(--text-muted);
-      font-size: 0.92rem;
+      color: rgba(245, 242, 235, 0.78);
+      font-size: 0.9rem;
       margin-top: 4px;
     }
 
@@ -104,13 +122,14 @@
       width: 40px;
       height: 40px;
       border-radius: 12px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(255, 255, 255, 0.1);
+      color: #FFFFFF;
       display: grid;
       place-items: center;
       cursor: pointer;
       flex-shrink: 0;
+      backdrop-filter: blur(8px);
     }
 
     .grid {
@@ -120,6 +139,8 @@
     }
 
     .profile-card {
+      position: relative;
+      overflow: hidden;
       text-decoration: none;
       color: inherit;
       background: var(--surface);
@@ -130,15 +151,27 @@
       display: flex;
       flex-direction: column;
       gap: 16px;
-      transition: transform 0.18s ease, border-color 0.18s ease;
+      transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
     }
+
+    .profile-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 5px;
+    }
+
+    .profile-card.dan::before { background: linear-gradient(90deg, #12233D 0%, #8B1E32 65%, #556B2F 100%); }
+    .profile-card.plai::before { background: linear-gradient(90deg, #8B1E32 0%, #B58938 65%, #556B2F 100%); }
 
     .profile-card:hover {
       transform: translateY(-3px);
     }
 
-    .profile-card.dan:hover { border-color: var(--dan); }
-    .profile-card.plai:hover { border-color: var(--plai); }
+    .profile-card.dan:hover { border-color: var(--navy); }
+    .profile-card.plai:hover { border-color: var(--burgundy); }
 
     .card-head {
       display: flex;
@@ -159,17 +192,16 @@
       border-radius: 15px;
       font-family: 'Inter', sans-serif;
       font-size: 1.25rem;
-      font-weight: 700;
+      font-weight: 800;
       color: #FFFFFF;
       display: grid;
       place-items: center;
       flex-shrink: 0;
+      box-shadow: 0 6px 16px rgba(18, 35, 61, 0.22);
     }
 
-    .dan .avatar { background: var(--dan); }
-    .plai .avatar { background: var(--plai); }
-
-    [data-theme="dark"] .avatar { color: #121413; }
+    .dan .avatar { background: linear-gradient(135deg, #12233D 0%, #243E68 100%); }
+    .plai .avatar { background: linear-gradient(135deg, #8B1E32 0%, #B4384E 100%); }
 
     .name {
       font-size: 1.25rem;
@@ -185,15 +217,15 @@
 
     .score-chip {
       font-family: 'Inter', sans-serif;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       font-weight: 700;
       padding: 5px 11px;
       border-radius: 999px;
       white-space: nowrap;
+      background: var(--olive-soft);
+      color: var(--olive);
+      border: 1px solid var(--olive-border);
     }
-
-    .dan .score-chip { background: var(--dan-soft); color: var(--dan); border: 1px solid var(--dan-border); }
-    .plai .score-chip { background: var(--plai-soft); color: var(--plai); border: 1px solid var(--plai-border); }
 
     .stats-row {
       display: grid;
@@ -203,8 +235,9 @@
 
     .stat-box {
       background: var(--surface-subtle);
+      border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 10px 10px;
+      padding: 10px 8px;
       text-align: center;
     }
 
@@ -227,8 +260,8 @@
 
     .enter-btn {
       margin-top: auto;
-      height: 44px;
-      border-radius: 12px;
+      height: 46px;
+      border-radius: 13px;
       font-size: 0.92rem;
       font-weight: 700;
       display: flex;
@@ -236,11 +269,11 @@
       justify-content: center;
       gap: 6px;
       color: #FFFFFF;
+      box-shadow: 0 6px 18px rgba(18, 35, 61, 0.16);
     }
 
-    .dan .enter-btn { background: var(--dan); }
-    .plai .enter-btn { background: var(--plai); }
-    [data-theme="dark"] .enter-btn { color: #121413; }
+    .dan .enter-btn { background: linear-gradient(135deg, #12233D 0%, #1E3A63 100%); }
+    .plai .enter-btn { background: linear-gradient(135deg, #8B1E32 0%, #A82840 100%); }
 
     .sync-footer {
       margin-top: 20px;

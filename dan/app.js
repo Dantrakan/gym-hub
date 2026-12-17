@@ -114,7 +114,7 @@
     document.documentElement.setAttribute('data-theme', theme);
     themeIcon.innerHTML = theme === 'dark' ? ICON_SUN : ICON_MOON;
     if (themeColorMeta) {
-      themeColorMeta.setAttribute('content', theme === 'dark' ? '#121413' : '#F7F6F2');
+      themeColorMeta.setAttribute('content', theme === 'dark' ? '#0B1220' : '#12233D');
     }
   }
 

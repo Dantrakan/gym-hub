@@ -17,45 +17,82 @@ const HUB_DATA = {
   },
 
   inbody: {
-    date: '13 ธันวาคม 2026 • 14:17 น.',
+    date: '20 ธันวาคม 2026 • 15:22 น.',
     id: '12884',
-    score: 68,
-    curveType: 'C-Curve (Skinny-Fat)',
-    weight: { val: 77.4, unit: 'kg', range: '60.6–82.0', pct: 109, status: 'normal' },
-    smm: { val: 32.6, unit: 'kg', range: '31.7–38.7', pct: 95, status: 'low-normal' },
-    bfm: { val: 19.6, unit: 'kg', range: '8.6–17.1', pct: 152, status: 'high' },
-    pbf: { val: 25.4, unit: '%', range: '10–20%', status: 'high' },
-    bmi: { val: 23.9, unit: 'kg/m²', range: '18.5–24.9', status: 'normal' },
-    obesityDegree: { val: 109, unit: '%', range: '90–110%', status: 'normal' },
-    ffm: { val: 57.8, unit: 'kg', range: '54.5–66.6', status: 'normal' },
-    bmr: { val: 1617, unit: 'kcal', range: '1,649–1,933', status: 'low' },
-    water: { val: 42.4, unit: 'L', range: '40.0–49.0' },
-    protein: { val: 11.4, unit: 'kg', range: '10.7–13.1' },
-    minerals: { val: 4.0, unit: 'kg', range: '3.71–4.53' },
-    smi: { val: 7.8, unit: 'kg/m²', range: '≥ 7.0' },
-    visceralFat: { val: 8, unit: 'เกรด', range: 'ปลอดภัย < 10 (เริ่มปริ่ม)', status: 'warn' },
-    whr: { val: 0.98, unit: '', range: '0.80–0.90', status: 'high' },
+    score: 71,
+    curveType: 'C-Curve → กำลังขยับเข้าสมดุล (กล้ามขึ้น +1.1 kg • ไขมันลง -1.0 kg)',
+    weight: { val: 78.3, unit: 'kg', range: '60.6–82.0', pct: 110, status: 'normal' },
+    smm: { val: 33.7, unit: 'kg', range: '31.7–38.7', pct: 98, status: 'normal' },
+    bfm: { val: 18.6, unit: 'kg', range: '8.6–17.1', pct: 144, status: 'high' },
+    pbf: { val: 23.8, unit: '%', range: '10–20%', status: 'high' },
+    bmi: { val: 24.2, unit: 'kg/m²', range: '18.5–24.9', status: 'normal' },
+    obesityDegree: { val: 110, unit: '%', range: '90–110%', status: 'normal' },
+    ffm: { val: 59.7, unit: 'kg', range: '54.5–66.6', status: 'normal' },
+    bmr: { val: 1659, unit: 'kcal', range: '1,664–1,951', status: 'low-normal' },
+    water: { val: 43.8, unit: 'L', range: '40.0–49.0' },
+    protein: { val: 11.8, unit: 'kg', range: '10.7–13.1' },
+    minerals: { val: 4.11, unit: 'kg', range: '3.71–4.53' },
+    smi: { val: 8.0, unit: 'kg/m²', range: '≥ 7.0' },
+    visceralFat: { val: 8, unit: 'เกรด', range: 'ปลอดภัย < 10 (เป้า < 6)', status: 'warn' },
+    whr: { val: 0.96, unit: '', range: '0.80–0.90', status: 'high' },
     inbodyAdvice: {
-      targetWeight: '71.2 kg (-6.2 kg)',
-      fatControl: '-9.0 kg',
-      muscleControl: '+2.8 kg',
-      recKcal: '2,350 kcal'
+      targetWeight: '71.3 kg (-7.0 kg)',
+      fatControl: '-7.9 kg',
+      muscleControl: '+0.9 kg',
+      recKcal: '2,866 kcal'
     },
     segmentalLean: [
-      { part: 'แขนซ้าย', kg: '3.34 kg', pct: 96.2, note: 'ขยายได้อีกเยอะ' },
-      { part: 'แขนขวา', kg: '3.36 kg', pct: 96.8, note: 'สมดุลดีมาก' },
-      { part: 'ลำตัว', kg: '26.9 kg', pct: 97.2, note: 'ต่ำกว่า 100% เล็กน้อย' },
-      { part: 'ขาซ้าย', kg: '9.27 kg', pct: 96.1, note: 'ช่วยดัน BMR' },
-      { part: 'ขาขวา', kg: '9.35 kg', pct: 97.0, note: 'สมดุลดีมาก' }
+      { part: 'แขนซ้าย', kg: '3.46 kg', pct: 99.4, note: '+0.12 kg จากวันแรก' },
+      { part: 'แขนขวา', kg: '3.43 kg', pct: 98.4, note: '+0.07 kg สมดุลดีมาก' },
+      { part: 'ลำตัว', kg: '27.4 kg', pct: 98.5, note: '+0.5 kg แตะเกือบ 100%' },
+      { part: 'ขาซ้าย', kg: '9.38 kg', pct: 97.0, note: '+0.11 kg ช่วยดัน BMR' },
+      { part: 'ขาขวา', kg: '9.51 kg', pct: 98.3, note: '+0.16 kg สมดุลดีมาก' }
     ],
     segmentalFat: [
-      { part: 'ลำตัว (Trunk Fat)', kg: '10.7 kg', pct: 238.0, highlight: true, note: '55% ของไขมันทั้งตัวกระจุกที่พุง' },
-      { part: 'แขนซ้าย', kg: '1.2 kg', pct: 179.4 },
-      { part: 'แขนขวา', kg: '1.1 kg', pct: 177.1 },
-      { part: 'ขาซ้าย', kg: '2.7 kg', pct: 146.7 },
-      { part: 'ขาขวา', kg: '2.7 kg', pct: 148.2 }
+      { part: 'ลำตัว (Trunk Fat)', kg: '10.2 kg', pct: 225.4, highlight: true, note: 'ลดลง -0.5 kg จาก 10.7 kg' },
+      { part: 'แขนซ้าย', kg: '1.0 kg', pct: 162.7 },
+      { part: 'แขนขวา', kg: '1.1 kg', pct: 164.5 },
+      { part: 'ขาซ้าย', kg: '2.6 kg', pct: 139.0 },
+      { part: 'ขาขวา', kg: '2.6 kg', pct: 140.6 }
     ]
   },
+
+  inbodyHistory: [
+    {
+      id: 'ib-2026-12-13',
+      date: '13 ธ.ค. 2026',
+      tag: 'Baseline (เริ่มต้น)',
+      score: 68,
+      weight: 77.4,
+      smm: 32.6,
+      bfm: 19.6,
+      pbf: 25.4,
+      trunkFat: 10.7,
+      visceral: 8,
+      whr: 0.98,
+      bmr: 1617,
+      water: 42.4,
+      minerals: 4.00,
+      builtIn: true
+    },
+    {
+      id: 'ib-2026-12-20',
+      date: '20 ธ.ค. 2026',
+      tag: 'สัปดาห์ที่ 1',
+      score: 71,
+      weight: 78.3,
+      smm: 33.7,
+      bfm: 18.6,
+      pbf: 23.8,
+      trunkFat: 10.2,
+      visceral: 8,
+      whr: 0.96,
+      bmr: 1659,
+      water: 43.8,
+      minerals: 4.11,
+      builtIn: true
+    }
+  ],
 
   roadmap: {
     buildGoal: 'Natural Muscular / Athletic Build (Body Recomposition)',

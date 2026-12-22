@@ -1666,3 +1666,25 @@ body { padding-bottom: calc(var(--bottom-nav-h) + 28px + env(safe-area-inset-bot
 .sub-choice.active { border-color: var(--burgundy); background: var(--burgundy-soft); }
 .sub-choice.active .sub-kicker { color: var(--burgundy); }
 .glass-btn.filled { background: var(--olive-soft); border-color: var(--olive); color: var(--olive); }
+
+/* InBody Comparison & History */
+.ib-form-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+.ib-delta-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+.ib-delta-box { background: var(--surface-subtle); border: 1px solid var(--border); border-radius: 13px; padding: 11px 12px; display: flex; flex-direction: column; gap: 6px; }
+.ib-delta-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+.ib-delta-label { font-size: 0.76rem; font-weight: 700; color: var(--text-muted); }
+.ib-delta-badge { font-family: 'Inter', 'Noto Sans Thai', sans-serif; font-size: 0.72rem; font-weight: 800; padding: 2px 8px; border-radius: 999px; background: var(--surface); color: var(--text-secondary); border: 1px solid var(--border); white-space: nowrap; }
+.ib-delta-badge.is-good { background: var(--olive-soft); color: var(--olive); border-color: var(--olive-border); }
+.ib-delta-badge.is-bad { background: var(--burgundy-soft); color: var(--burgundy); border-color: var(--burgundy-border); }
+.ib-delta-vals { display: flex; align-items: baseline; gap: 6px; font-family: 'Inter', sans-serif; font-variant-numeric: tabular-nums; }
+.ib-val-old { font-size: 0.85rem; color: var(--text-muted); text-decoration: line-through; }
+.ib-val-arrow { font-size: 0.8rem; color: var(--text-muted); }
+.ib-val-new { font-size: 1.05rem; font-weight: 800; color: var(--text); }
+.ib-scan-row { background: var(--surface-subtle); border: 1px solid var(--border); border-radius: 13px; padding: 12px 13px; display: flex; flex-direction: column; gap: 9px; }
+.ib-scan-row.is-latest { border-color: var(--olive-border); border-left: 4px solid var(--olive); }
+.ib-scan-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+.ib-scan-metrics { display: flex; gap: 6px; flex-wrap: wrap; }
+@media (min-width: 820px) {
+  .ib-delta-grid { grid-template-columns: repeat(4, 1fr); }
+  .ib-form-grid { grid-template-columns: repeat(4, 1fr); }
+}

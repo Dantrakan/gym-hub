@@ -42,7 +42,8 @@
     measureUnit: 'นิ้ว',
     measureLogs: [],      // [{ id, date, unit, weight, waist, hip, thigh }]
     exercisePRs: {},      // { [exName]: { weight, reps, date } }
-    workoutSessions: []   // [{ id, date, dayId, title, cardio }]
+    workoutSessions: [],  // [{ id, date, dayId, title, cardio }]
+    inbodyLogs: []        // [{ id, date, tag, score, weight, smm, bfm, pbf, trunkFat, visceral, whr, bmr, water, minerals }]
   };
 
   function loadState() {
@@ -76,6 +77,7 @@
       if (!Array.isArray(merged.customFoods)) merged.customFoods = [];
       if (!merged.presetOverrides || typeof merged.presetOverrides !== 'object') merged.presetOverrides = {};
       if (!Array.isArray(merged.deletedPresetIds)) merged.deletedPresetIds = [];
+      if (!Array.isArray(merged.inbodyLogs)) merged.inbodyLogs = [];
       return merged;
     } catch {
       return { ...defaultState };
@@ -88,6 +90,8 @@
   let calSubTab = 'log';      // 'log' | 'menu' | 'week'
   let calMenuSearch = '';
   let calMenuOnlyFav = false;
+  let showInbodyForm = false;
+  let ibCompareMode = 'first'; // 'first' | 'prev'
 
   function saveState() {
     try {
@@ -185,9 +189,29 @@
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeLightbox(); });
 
   // ==================== 1. OVERVIEW & INBODY ====================
+  function formatDeltaBadge(prevVal, currVal, unit, goodDir = 'up', decimals = 1) {
+    const p = Number(prevVal);
+    const c = Number(currVal);
+    if (!Number.isFinite(p) || !Number.isFinite(c)) return '';
+    const rawDiff = c - p;
+    const diff = decimals === 0 ? Math.round(rawDiff) : Number(rawDiff.toFixed(decimals));
+    if (diff === 0) return `<span class="ib-delta-badge">คงที่</span>`;
+    const sign = diff > 0 ? '+' : '';
+    let cls = '';
+    if (goodDir === 'up') cls = diff > 0 ? 'is-good' : 'is-bad';
+    else if (goodDir === 'down') cls = diff < 0 ? 'is-good' : 'is-bad';
+    return `<span class="ib-delta-badge ${cls}">${sign}${diff}${unit}</span>`;
+  }
+
   function renderOverview() {
     const { profile, inbody, roadmap } = PLAI_DATA;
     const el = document.getElementById('overviewContent');
+
+    const allScans = [...(PLAI_DATA.inbodyHistory || []), ...(state.inbodyLogs || [])];
+    const latest = allScans[allScans.length - 1] || {};
+    const base = (ibCompareMode === 'prev' && allScans.length >= 2)
+      ? allScans[allScans.length - 2]
+      : (allScans[0] || latest);
 
     const leanBars = inbody.segmentalLean.map((s) => `
       <div class="bar-row">
@@ -209,30 +233,131 @@
       </div>
     `).join('');
 
+    const deltaItems = [
+      { label: 'คะแนน InBody', b: base.score, c: latest.score, u: '', dir: 'up', dec: 0 },
+      { label: 'กล้ามเนื้อ (SMM)', b: base.smm, c: latest.smm, u: ' kg', dir: 'up', dec: 1 },
+      { label: 'มวลไขมัน (BFM)', b: base.bfm, c: latest.bfm, u: ' kg', dir: 'down', dec: 1 },
+      { label: '% ไขมัน (PBF)', b: base.pbf, c: latest.pbf, u: '%', dir: 'down', dec: 1 },
+      { label: 'ไขมันพุง (Trunk)', b: base.trunkFat, c: latest.trunkFat, u: ' kg', dir: 'down', dec: 1 },
+      { label: 'น้ำในตัว (TBW)', b: base.water, c: latest.water, u: ' L', dir: 'up', dec: 1 },
+      { label: 'กระดูก / แร่ธาตุ', b: base.minerals, c: latest.minerals, u: ' kg', dir: 'up', dec: 2 },
+      { label: 'เผาผลาญ (BMR)', b: base.bmr, c: latest.bmr, u: '', dir: 'up', dec: 0 }
+    ];
+
+    const compareCardHtml = `
+      <div class="card">
+        <div class="card-header-row">
+          <div>
+            <div class="eyebrow">INBODY PROGRESS COMPARISON</div>
+            <h3>เปรียบเทียบพัฒนาการ InBody (${escapeHtml(base.date)} → ${escapeHtml(latest.date)})</h3>
+            <p class="muted">บันทึกไว้แล้ว ${allScans.length} ครั้ง • น้ำหนักขึ้นเล็กน้อยจากน้ำในกล้ามเนื้อ (+1.0 L) ขณะที่ไขมันลดจริง</p>
+          </div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            ${allScans.length > 2 ? `
+              <button type="button" class="btn-sm ${ibCompareMode === 'first' ? 'btn-secondary' : 'btn-ghost'}" data-ib-mode="first">เทียบวันแรก</button>
+              <button type="button" class="btn-sm ${ibCompareMode === 'prev' ? 'btn-secondary' : 'btn-ghost'}" data-ib-mode="prev">เทียบครั้งก่อน</button>
+            ` : ''}
+            <button type="button" id="toggleIbFormBtn" class="btn-primary btn-sm">${showInbodyForm ? 'ปิดฟอร์ม' : '+ บันทึกรอบใหม่'}</button>
+          </div>
+        </div>
+
+        <div class="food-drawer ${showInbodyForm ? '' : 'hidden'}" style="margin-bottom:14px;">
+          <form id="inbodyLogForm" class="custom-food-form">
+            <div class="ib-form-grid">
+              <div><label class="modal-field-label">วันที่ตรวจ</label><input type="text" id="ibDate" value="${todayShortTH()}" placeholder="เช่น 20 ม.ค. 2027" required /></div>
+              <div><label class="modal-field-label">หมายเหตุ / สัปดาห์</label><input type="text" id="ibTag" placeholder="เช่น ครบ 1 เดือน" /></div>
+              <div><label class="modal-field-label">คะแนน InBody</label><input type="number" inputmode="numeric" id="ibScore" step="1" placeholder="64" required /></div>
+              <div><label class="modal-field-label">น้ำหนัก (kg)</label><input type="number" inputmode="decimal" id="ibWeight" step="0.1" placeholder="58.4" required /></div>
+              <div><label class="modal-field-label">กล้ามเนื้อ SMM (kg)</label><input type="number" inputmode="decimal" id="ibSmm" step="0.1" placeholder="19.8" required /></div>
+              <div><label class="modal-field-label">มวลไขมัน BFM (kg)</label><input type="number" inputmode="decimal" id="ibBfm" step="0.1" placeholder="21.0" required /></div>
+              <div><label class="modal-field-label">% ไขมัน PBF (%)</label><input type="number" inputmode="decimal" id="ibPbf" step="0.1" placeholder="36.0" required /></div>
+              <div><label class="modal-field-label">ไขมันพุง Trunk (kg)</label><input type="number" inputmode="decimal" id="ibTrunk" step="0.1" placeholder="10.3" /></div>
+              <div><label class="modal-field-label">น้ำในตัว TBW (L)</label><input type="number" inputmode="decimal" id="ibWater" step="0.1" placeholder="27.4" /></div>
+              <div><label class="modal-field-label">แร่ธาตุ/กระดูก (kg)</label><input type="number" inputmode="decimal" id="ibMinerals" step="0.01" placeholder="2.85" /></div>
+              <div><label class="modal-field-label">เผาผลาญ BMR (kcal)</label><input type="number" inputmode="numeric" id="ibBmr" step="1" placeholder="1178" /></div>
+              <div><label class="modal-field-label">ไขมันช่องท้อง (เกรด)</label><input type="number" inputmode="numeric" id="ibVisceral" step="1" placeholder="11" /></div>
+            </div>
+            <div style="display:flex;justify-content:flex-end;margin-top:8px;">
+              <button type="submit" class="btn-primary btn-sm">บันทึกผล InBody</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="ib-delta-grid">
+          ${deltaItems.map((d) => {
+            const hasBoth = Number.isFinite(Number(d.b)) && Number.isFinite(Number(d.c));
+            return `
+              <div class="ib-delta-box">
+                <div class="ib-delta-top">
+                  <span class="ib-delta-label">${d.label}</span>
+                  ${hasBoth ? formatDeltaBadge(d.b, d.c, d.u, d.dir, d.dec) : ''}
+                </div>
+                <div class="ib-delta-vals">
+                  <span class="ib-val-old">${d.b ?? '—'}</span>
+                  <span class="ib-val-arrow">→</span>
+                  <strong class="ib-val-new">${d.c ?? '—'}${d.u}</strong>
+                </div>
+              </div>
+            `;
+          }).join('')}
+        </div>
+
+        <div class="food-section-head" style="margin-top:16px;">
+          <span class="food-section-title">ประวัติผลตรวจ InBody ทั้งหมด (${allScans.length} ครั้ง)</span>
+        </div>
+        <div class="ledger-list">
+          ${[...allScans].reverse().map((s, idx) => `
+            <div class="ib-scan-row ${idx === 0 ? 'is-latest' : ''}">
+              <div class="ib-scan-head">
+                <div>
+                  <strong>${escapeHtml(s.date)}</strong>
+                  ${s.tag ? `<span class="pill ${idx === 0 ? 'pill-sage' : ''}" style="margin-left:6px;">${escapeHtml(s.tag)}</span>` : ''}
+                </div>
+                <div style="display:flex;align-items:center;gap:8px;">
+                  <span class="ledger-kcal">Score ${s.score}</span>
+                  ${!s.builtIn ? `<button type="button" class="icon-mini-btn is-del" data-del-ib="${escapeHtml(s.id)}" aria-label="ลบ">×</button>` : ''}
+                </div>
+              </div>
+              <div class="ib-scan-metrics">
+                <span class="macro-chip">นน. ${s.weight} kg</span>
+                <span class="macro-chip">กล้าม ${s.smm} kg</span>
+                <span class="macro-chip">ไขมัน ${s.bfm} kg (${s.pbf}%)</span>
+                ${s.trunkFat ? `<span class="macro-chip">พุง ${s.trunkFat} kg</span>` : ''}
+                ${s.water ? `<span class="macro-chip">น้ำ ${s.water} L</span>` : ''}
+                ${s.minerals ? `<span class="macro-chip">กระดูก ${s.minerals} kg</span>` : ''}
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      </div>
+    `;
+
     el.innerHTML = `
       <div class="editorial-hero">
         <div>
-          <div class="eyebrow">INBODY 270 BASELINE • ID ${inbody.id}</div>
+          <div class="eyebrow">INBODY 270 LATEST • ID ${inbody.id}</div>
           <h1>${profile.name} • Body Recomposition</h1>
-          <p class="muted">${profile.gender} • อายุ ${profile.age} ปี • สูง ${profile.heightCm} ซม. • ตรวจเมื่อ ${inbody.date}</p>
+          <p class="muted">${profile.gender} • อายุ ${profile.age} ปี • สูง ${profile.heightCm} ซม. • อัปเดตล่าสุด ${escapeHtml(latest.date || inbody.date)}</p>
           <p class="muted" style="margin-top:4px;">${inbody.curveType}</p>
         </div>
         <div class="score-pill">
-          <div class="score-num">${inbody.score}<span style="font-size:1rem;color:var(--text-muted)">/100</span></div>
+          <div class="score-num">${latest.score ?? inbody.score}<span style="font-size:1rem;opacity:0.7">/100</span></div>
           <div class="score-sub">InBody Score</div>
         </div>
       </div>
 
       <div class="kpi-grid">
-        <div class="kpi-card"><div class="kpi-label">น้ำหนัก (Weight)</div><div class="kpi-value">${inbody.weight.val} kg</div><div class="kpi-range">ปกติ ${inbody.weight.range}</div></div>
-        <div class="kpi-card is-warn"><div class="kpi-label">กล้ามเนื้อ (SMM)</div><div class="kpi-value">${inbody.smm.val} kg</div><div class="kpi-range">${inbody.smm.range}</div></div>
-        <div class="kpi-card is-high"><div class="kpi-label">มวลไขมัน (BFM)</div><div class="kpi-value">${inbody.bfm.val} kg</div><div class="kpi-range">${inbody.bfm.range}</div></div>
-        <div class="kpi-card is-high"><div class="kpi-label">เปอร์เซ็นต์ไขมัน (PBF)</div><div class="kpi-value">${inbody.pbf.val}%</div><div class="kpi-range">${inbody.pbf.range}</div></div>
-        <div class="kpi-card is-high"><div class="kpi-label">ไขมันช่องท้อง (Visceral)</div><div class="kpi-value">เกรด ${inbody.visceralFat.val}</div><div class="kpi-range">${inbody.visceralFat.range}</div></div>
-        <div class="kpi-card is-high"><div class="kpi-label">เอวต่อสะโพก (WHR)</div><div class="kpi-value">${inbody.whr.val}</div><div class="kpi-range">${inbody.whr.range}</div></div>
-        <div class="kpi-card is-warn"><div class="kpi-label">เผาผลาญพื้นฐาน (BMR)</div><div class="kpi-value">${inbody.bmr.val.toLocaleString()} kcal</div><div class="kpi-range">${inbody.bmr.range}</div></div>
-        <div class="kpi-card is-warn"><div class="kpi-label">มวลไร้ไขมัน (FFM)</div><div class="kpi-value">${inbody.ffm.val} kg</div><div class="kpi-range">BMI ${inbody.bmi.val} • ${inbody.bmi.range}</div></div>
+        <div class="kpi-card"><div class="kpi-label">น้ำหนัก (Weight)</div><div class="kpi-value">${latest.weight ?? inbody.weight.val} kg</div><div class="kpi-range">ปกติ ${inbody.weight.range}</div></div>
+        <div class="kpi-card is-warn"><div class="kpi-label">กล้ามเนื้อ (SMM)</div><div class="kpi-value">${latest.smm ?? inbody.smm.val} kg</div><div class="kpi-range">${inbody.smm.range}</div></div>
+        <div class="kpi-card is-high"><div class="kpi-label">มวลไขมัน (BFM)</div><div class="kpi-value">${latest.bfm ?? inbody.bfm.val} kg</div><div class="kpi-range">${inbody.bfm.range}</div></div>
+        <div class="kpi-card is-high"><div class="kpi-label">เปอร์เซ็นต์ไขมัน (PBF)</div><div class="kpi-value">${latest.pbf ?? inbody.pbf.val}%</div><div class="kpi-range">${inbody.pbf.range}</div></div>
+        <div class="kpi-card is-high"><div class="kpi-label">ไขมันช่องท้อง (Visceral)</div><div class="kpi-value">เกรด ${latest.visceral ?? inbody.visceralFat.val}</div><div class="kpi-range">${inbody.visceralFat.range}</div></div>
+        <div class="kpi-card is-high"><div class="kpi-label">เอวต่อสะโพก (WHR)</div><div class="kpi-value">${latest.whr ?? inbody.whr.val}</div><div class="kpi-range">${inbody.whr.range}</div></div>
+        <div class="kpi-card is-warn"><div class="kpi-label">เผาผลาญพื้นฐาน (BMR)</div><div class="kpi-value">${(latest.bmr ?? inbody.bmr.val).toLocaleString()} kcal</div><div class="kpi-range">${inbody.bmr.range}</div></div>
+        <div class="kpi-card"><div class="kpi-label">น้ำในร่างกาย (TBW)</div><div class="kpi-value">${latest.water ?? '27.4'} L</div><div class="kpi-range">เพิ่ม +1.0 L (เกณฑ์ 30.5–37.3 L)</div></div>
       </div>
+
+      ${compareCardHtml}
 
       <div class="callout-warn">
         <strong>หมายเหตุสำคัญเกี่ยวกับใบตรวจ InBody:</strong> ${inbody.ignoreNote}
@@ -291,6 +416,65 @@
         </ul>
       </div>
     `;
+
+    const toggleIbBtn = document.getElementById('toggleIbFormBtn');
+    if (toggleIbBtn) {
+      toggleIbBtn.addEventListener('click', () => {
+        showInbodyForm = !showInbodyForm;
+        renderOverview();
+      });
+    }
+
+    el.querySelectorAll('[data-ib-mode]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        ibCompareMode = btn.dataset.ibMode;
+        renderOverview();
+      });
+    });
+
+    const ibForm = document.getElementById('inbodyLogForm');
+    if (ibForm) {
+      ibForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const getNum = (id) => {
+          const elIn = document.getElementById(id);
+          if (!elIn) return null;
+          const v = parseFloat(elIn.value);
+          return Number.isFinite(v) ? v : null;
+        };
+        const entry = {
+          id: `ib_${Date.now()}`,
+          date: document.getElementById('ibDate').value.trim() || todayShortTH(),
+          tag: document.getElementById('ibTag').value.trim() || `ครั้งที่ ${allScans.length + 1}`,
+          score: getNum('ibScore'),
+          weight: getNum('ibWeight'),
+          smm: getNum('ibSmm'),
+          bfm: getNum('ibBfm'),
+          pbf: getNum('ibPbf'),
+          trunkFat: getNum('ibTrunk'),
+          water: getNum('ibWater'),
+          minerals: getNum('ibMinerals'),
+          bmr: getNum('ibBmr'),
+          visceral: getNum('ibVisceral'),
+          builtIn: false
+        };
+        if (!Array.isArray(state.inbodyLogs)) state.inbodyLogs = [];
+        state.inbodyLogs.push(entry);
+        showInbodyForm = false;
+        saveState();
+        renderOverview();
+        showToast('บันทึกผล InBody รอบใหม่แล้ว');
+      });
+    }
+
+    el.querySelectorAll('[data-del-ib]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        if (!confirm('ลบประวัติผลตรวจ InBody รอบนี้?')) return;
+        state.inbodyLogs = (state.inbodyLogs || []).filter((x) => x.id !== btn.dataset.delIb);
+        saveState();
+        renderOverview();
+      });
+    });
   }
 
   // ==================== 2. WORKOUT TAB ====================

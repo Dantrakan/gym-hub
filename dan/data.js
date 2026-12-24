@@ -95,21 +95,21 @@ const HUB_DATA = {
   ],
 
   roadmap: {
-    buildGoal: 'Natural Muscular / Athletic Build (Body Recomposition)',
+    buildGoal: 'Captain America Blueprint • 5-Day PPLPP Body Recomposition',
     priorities: [
-      '1. แขนใหญ่คม (Biceps / Triceps / Forearms)',
-      '2. ไหล่กว้างกลม (Side & Rear Delts)',
-      '3. อกบนเต็ม (Upper Chest)',
-      '4. หลัง V-Taper (Lats & Upper Back)',
-      '5. ลดพุง (Trunk Fat 10.7 kg & Visceral Fat เกรด 8)',
-      '6. ขาและก้นสมดุล (ช่วยดัน BMR)'
+      '1. อกบนเต็มเป็นแผ่น & ร่องอกชัด (Upper & Inner Chest — 14 เซต)',
+      '2. ไหล่กว้างกลม 3 มิติ บ่าไม่ชันตัน (Side & Rear Delts — 17 เซต)',
+      '3. แขนคมเห็นรอยตัดไหล่–แขนชัด (Triceps 11 • Biceps/Brachialis 12 • Forearms 2)',
+      '4. หลัง V-Taper ดึงไหล่ผายรับเอวคอด (Lats & Upper Back — 12 เซต)',
+      '5. ลดพุง & ปั้นร่องท้อง 6-Pack (Trunk Fat & Core — 6 เซตแยก 2 วัน)',
+      '6. ขาสมดุลแข็งแรงแบบนักกีฬา (Legs — 15 เซต ช่วยดัน BMR)'
     ],
     targets: [
       { label: 'น้ำหนักเป้าหมาย', value: '73–75 kg', sub: 'สลับไขมันเป็นกล้าม ไม่ลดจนซูบ' },
       { label: 'ลดไขมันสะสม', value: '-6 ถึง -8 kg', sub: 'รีด Trunk & Visceral Fat' },
-      { label: 'เพิ่มมวลกล้ามเนื้อ', value: '+2.5 ถึง +3 kg', sub: 'ดัน SMM สูงกว่า 35 kg' },
+      { label: 'เพิ่มมวลกล้ามเนื้อ', value: '+2.5 ถึง +3 kg', sub: 'ดัน SMM แตะ 36+ kg' },
       { label: 'รอบเอวระดับสะดือ', value: '30–31"', sub: 'ลดจาก 34" (-3 ถึง -4 นิ้ว)' },
-      { label: 'Chest-to-Waist Ratio', value: '~1.30', sub: 'เพิ่มจาก 1.18 (อก 40"+)' }
+      { label: 'Chest-to-Waist Ratio', value: '~1.30', sub: 'อกผายเอวสอบทรง V-Taper' }
     ]
   },
 
@@ -117,23 +117,24 @@ const HUB_DATA = {
     {
       id: 'day1',
       shortLabel: 'วันที่ 1',
-      shortSub: 'Upper A',
+      shortSub: 'Push A',
       fullDay: 'วันที่ 1',
-      dayTag: 'DAY 1',
-      title: 'UPPER A + CARDIO',
+      dayTag: 'DAY 1 • PUSH A',
+      title: 'PUSH A + CARDIO',
       isRest: false,
       setsSummary: '18 Working Sets',
-      duration: 'เวท ~65 นาที',
+      duration: 'เวท ~60–65 นาที',
       defaultRir: 'RIR 1–2',
-      focus: 'อก • หลัง • ไหล่',
-      warmup: 'Dynamic Mobility 5 นาที + Warm-up Sets ท่าแรก (50%×8, 75%×4, 90%×1–2)',
+      focus: 'อกแผ่นหนา • ไหล่ข้าง • หลังแขน',
+      warmup: 'Dynamic Mobility 5 นาที + Warm-up Sets ท่าอกท่าแรก (50%×8, 75%×4, 90%×1–2)',
       cardioA: 'Zone 2 หลังเวท: ปั่นจักรยาน (Stationary Bike) หรือเดินชันต่ำ 3–5% เวลา 30 นาที ระดับ Talk Test (แผน Option A)',
       cardioB: 'Zone 2 หลังเวท: ปั่นจักรยาน (Stationary Bike) หรือเดินชันต่ำ 3–5% เวลา 20–25 นาที ระดับ Talk Test (แผน Option B)',
-      tip: 'คุมจังหวะผ่อนลง 2–3 วินาที • ดัน/ดึงมั่นคง 1 วินาที • พักให้ถึงเวลาเพื่อรักษาน้ำหนักยก',
+      tip: 'เชิดอกค้างไว้ตลอดเซต อย่าให้อกยุบตอนดันสุด • บีบอกค้าง 1–2 วิในท่า Pec Deck',
       exercises: [
         {
-          id: 'd1-1',
+          id: 'pa-1',
           name: 'Incline Smith Machine Press (เบาะ 30°)',
+          note: 'เชิดอกค้างไว้ ไม่ต้องดันจนไหล่ห่อหลุดเบาะ',
           muscle: 'อกส่วนบน',
           sets: 3,
           reps: '8–10',
@@ -142,29 +143,15 @@ const HUB_DATA = {
           rir: 'RIR 1–2',
           img: 'images/incline-press.jpg',
           subs: [
-            { name: 'Incline Press Machine', img: 'images/incline-press.jpg' },
-            { name: 'Incline DB Press', img: 'images/incline-db-press.jpg' }
+            { name: 'Incline DB Press', img: 'images/incline-db-press.jpg' },
+            { name: 'Low-to-High Cable Fly', img: 'images/cable-fly.jpg' }
           ]
         },
         {
-          id: 'd1-2',
-          name: 'Wide-Grip Lat Pulldown',
-          muscle: 'หลังกว้าง (Lats)',
-          sets: 3,
-          reps: '8–12',
-          restSec: 150,
-          restLabel: '2.5 นาที',
-          rir: 'RIR 1–2',
-          img: 'images/lat-pulldown.jpg',
-          subs: [
-            { name: 'Assisted Pull-up', img: 'images/assisted-pullup.jpg' },
-            { name: 'High Row Machine', img: 'images/cable-row.jpg' }
-          ]
-        },
-        {
-          id: 'd1-3',
+          id: 'pa-2',
           name: 'Flat Chest Press Machine',
-          muscle: 'อกส่วนกลาง',
+          note: 'ปรับเบาะให้ด้ามจับอยู่ระดับราวนม/กลางอก',
+          muscle: 'อกส่วนกลาง (ความหนาแผ่นอก)',
           sets: 3,
           reps: '8–12',
           restSec: 150,
@@ -177,25 +164,26 @@ const HUB_DATA = {
           ]
         },
         {
-          id: 'd1-4',
-          name: 'Chest-Supported Row Machine (จับกว้าง/คว่ำมือ)',
-          muscle: 'หลังส่วนบน',
-          sets: 3,
-          reps: '8–12',
-          restSec: 150,
-          restLabel: '2.5 นาที',
+          id: 'pa-3',
+          name: 'Chest Fly Machine (Pec Deck)',
+          note: 'หุบสุดเกร็งบีบอกค้าง 1–2 วิ ผ่อนยืดช้าๆ 3 วิ',
+          muscle: 'ร่องอก & เก็บอกเต็มมัด',
+          sets: 2,
+          reps: '12–15',
+          restSec: 90,
+          restLabel: '90 วิ',
           rir: 'RIR 1–2',
-          img: 'images/seated-row.jpg',
+          img: 'images/pec-deck.jpg',
           subs: [
-            { name: 'Wide Cable Row', img: 'images/cable-row.jpg' },
-            { name: 'Lats Row Machine (จับแคบ)', img: 'images/lats-row-machine.jpg' }
+            { name: 'Low-to-High Cable Fly', img: 'images/cable-fly.jpg' },
+            { name: 'Incline DB Fly', img: 'images/incline-db-press.jpg' }
           ]
         },
         {
-          id: 'd1-5',
+          id: 'pa-4',
           name: 'Single-Arm Cable Lateral Raise',
-          muscle: 'ไหล่ด้านข้าง',
-          sets: 3,
+          muscle: 'ไหล่ด้านข้าง (ไหล่ผาย 3D)',
+          sets: 4,
           reps: '12–15',
           restSec: 90,
           restLabel: '90 วิ',
@@ -207,169 +195,9 @@ const HUB_DATA = {
           ]
         },
         {
-          id: 'd1-6',
-          name: 'Reverse Pec Deck Machine',
-          muscle: 'ไหล่ด้านหลัง',
-          sets: 3,
-          reps: '12–15',
-          restSec: 90,
-          restLabel: '90 วิ',
-          rir: 'RIR 1–2',
-          img: 'images/rear-delt.jpg',
-          subs: [
-            { name: 'Rear Delt Cable Fly', img: 'images/face-pull.jpg' },
-            { name: 'Rope Face Pull', img: 'images/face-pull.jpg' }
-          ]
-        }
-      ]
-    },
-    {
-      id: 'day2',
-      shortLabel: 'วันที่ 2',
-      shortSub: 'Lower A',
-      fullDay: 'วันที่ 2',
-      dayTag: 'DAY 2',
-      title: 'LOWER A',
-      isRest: false,
-      setsSummary: '17 Working Sets',
-      duration: 'เวท ~65 นาที',
-      defaultRir: 'RIR 1–2',
-      focus: 'ต้นขาด้านหน้า • ก้น • น่อง • ท้อง',
-      warmup: 'Dynamic Mobility 5 นาที + วอร์ม Leg Curl 2 เซตเบา',
-      cardioA: 'งดคาดิโอหลังวันเล่นขา เพื่อให้กล้ามเนื้อขาฟื้นตัวเต็มที่',
-      cardioB: 'งดคาดิโอหลังวันเล่นขา เพื่อให้กล้ามเนื้อขาฟื้นตัวเต็มที่',
-      noCardio: true,
-      tip: 'ดันส้นเท้าใน Leg Press • คุมจังหวะลง 2–3 วินาที • ม้วนหลังตอน Crunch',
-      exercises: [
-        {
-          id: 'd2-1',
-          name: 'Seated Leg Curl Machine',
-          note: 'วอร์ม 2 เซตเบา แล้วเล่นเซตจริง',
-          muscle: 'ต้นขาด้านหลัง',
-          sets: 3,
-          reps: '10–12',
-          restSec: 120,
-          restLabel: '2 นาที',
-          rir: 'RIR 1–2',
-          img: 'images/leg-curl.jpg',
-          subs: [
-            { name: 'Lying Leg Curl', img: 'images/lying-leg-curl.jpg' },
-            { name: 'Single-Leg Curl', img: 'images/leg-curl.jpg' }
-          ]
-        },
-        {
-          id: 'd2-2',
-          name: 'Leg Press Machine (วางเท้าต่ำ–กลาง)',
-          muscle: 'ต้นขาด้านหน้า (Quads)',
-          sets: 3,
-          reps: '8–12',
-          restSec: 180,
-          restLabel: '3 นาที',
-          rir: 'RIR 1–2',
-          img: 'images/leg-press.jpg',
-          subs: [
-            { name: 'Pendulum Squat', img: 'images/hack-squat.jpg' },
-            { name: 'Smith Squat', img: 'images/smith-squat.jpg' }
-          ]
-        },
-        {
-          id: 'd2-3',
-          name: 'Leg Extension Machine',
-          muscle: 'หน้าขา (Rectus Femoris)',
-          sets: 3,
-          reps: '12–15',
-          restSec: 105,
-          restLabel: '90 วิ–2 นาที',
-          rir: 'RIR 1–2',
-          img: 'images/leg-extension.jpg',
-          subs: [
-            { name: 'Smith Split Squat', img: 'images/split-squat.jpg' },
-            { name: 'Sissy Squat', img: 'images/hack-squat.jpg' }
-          ]
-        },
-        {
-          id: 'd2-4',
-          name: 'Hip Thrust Machine',
-          muscle: 'ก้น (Glutes)',
-          sets: 2,
-          reps: '10–12',
-          restSec: 120,
-          restLabel: '2 นาที',
-          rir: 'RIR 1–2',
-          img: 'images/hip-thrust.jpg',
-          subs: [
-            { name: 'Smith Hip Thrust', img: 'images/hip-thrust.jpg' },
-            { name: 'Cable Pull-Through', img: 'images/back-extension.jpg' }
-          ]
-        },
-        {
-          id: 'd2-5',
-          name: 'Standing Calf Raise Machine (เข่าตรง)',
-          muscle: 'น่อง',
-          sets: 3,
-          reps: '10–15',
-          restSec: 90,
-          restLabel: '90 วิ',
-          rir: 'RIR 1–2',
-          img: 'images/calf-raise.jpg',
-          subs: [
-            { name: 'Smith Calf Raise', img: 'images/calf-raise.jpg' },
-            { name: 'Leg Press Calf Press', img: 'images/leg-press.jpg' }
-          ]
-        },
-        {
-          id: 'd2-6',
-          name: 'Abdominal Crunch Machine (ม้วนหลัง)',
-          muscle: 'หน้าท้อง',
-          sets: 3,
-          reps: '12–15',
-          restSec: 90,
-          restLabel: '90 วิ',
-          rir: 'RIR 1–2',
-          img: 'images/ab-crunch.jpg',
-          subs: [
-            { name: 'Rope Cable Crunch', img: 'images/knee-raise.jpg' },
-            { name: 'Decline Crunch', img: 'images/dead-bug.jpg' }
-          ]
-        }
-      ]
-    },
-    {
-      id: 'day3',
-      shortLabel: 'วันที่ 3',
-      shortSub: 'Arms',
-      fullDay: 'วันที่ 3',
-      dayTag: 'DAY 3',
-      title: 'ARMS & SHOULDERS + MAIN CARDIO',
-      isRest: false,
-      setsSummary: '22 Working Sets',
-      duration: 'เวท ~68 นาที',
-      defaultRir: 'RIR 1–2',
-      focus: 'เน้นแขนใหญ่ • ไหล่กว้าง • แขนท่อนล่าง',
-      warmup: 'Dynamic Mobility 5 นาที + วอร์มข้อศอก–ข้อมือ',
-      cardioA: 'Cardio Zone 2 (คาดิโอหลัก): เดินชันบนลู่วิ่ง หรือปั่นจักรยาน 30 นาที ระดับ Talk Test (พรุ่งนี้พักเต็มวัน)',
-      cardioB: 'Cardio Zone 2 (คาดิโอหลัก): เดินชันบนลู่วิ่ง หรือปั่นจักรยาน 25–30 นาที ระดับ Talk Test (พรุ่งนี้พักเต็มวัน)',
-      tip: 'ล็อกข้อศอกนิ่งในท่าแขน • ไม่กระชากน้ำหนัก • คุมจังหวะลง 2–3 วินาที',
-      exercises: [
-        {
-          id: 'd3-sp',
-          name: 'Shoulder Press Machine',
-          muscle: 'ไหล่หน้า & ไหล่กลาง',
-          sets: 3,
-          reps: '8–12',
-          restSec: 120,
-          restLabel: '2 นาที',
-          rir: 'RIR 1–2',
-          img: 'images/shoulder-press-machine.jpg',
-          subs: [
-            { name: 'Smith Shoulder Press', img: 'images/incline-press.jpg' },
-            { name: 'Seated DB Shoulder Press', img: 'images/db-lateral-raise.jpg' }
-          ]
-        },
-        {
-          id: 'd3-1',
+          id: 'pa-5',
           name: 'Overhead Cable Triceps Extension',
-          muscle: 'หลังแขน (Long Head)',
+          muscle: 'หลังแขน (Long Head เพิ่มความหนา)',
           sets: 3,
           reps: '10–15',
           restSec: 120,
@@ -378,13 +206,94 @@ const HUB_DATA = {
           img: 'images/tricep-overhead.jpg',
           subs: [
             { name: 'Seated DB Overhead', img: 'images/db-overhead-tricep.jpg' },
-            { name: 'EZ-Bar Skullcrusher', img: 'images/tricep-dip.jpg' }
+            { name: 'Dip Machine', img: 'images/tricep-dip.jpg' }
           ]
         },
         {
-          id: 'd3-2',
+          id: 'pa-6',
+          name: 'Cable Triceps Pushdown (V-Bar / บาร์ตรง)',
+          muscle: 'หลังแขน (Lateral/Medial คมชัด)',
+          sets: 3,
+          reps: '10–12',
+          restSec: 105,
+          restLabel: '90 วิ–2 นาที',
+          rir: 'RIR 1–2',
+          img: 'images/tricep-pushdown.jpg',
+          subs: [
+            { name: 'Dip Machine', img: 'images/tricep-dip.jpg' },
+            { name: 'Seated DB Overhead', img: 'images/db-overhead-tricep.jpg' }
+          ]
+        }
+      ]
+    },
+    {
+      id: 'day2',
+      shortLabel: 'วันที่ 2',
+      shortSub: 'Pull A',
+      fullDay: 'วันที่ 2',
+      dayTag: 'DAY 2 • PULL A',
+      title: 'PULL A',
+      isRest: false,
+      setsSummary: '18 Working Sets',
+      duration: 'เวท ~60 นาที',
+      defaultRir: 'RIR 1–2',
+      focus: 'หลังกว้าง V-Taper • ไหล่หลัง • หน้าแขน • ท้องล่าง',
+      warmup: 'Dynamic Mobility 5 นาที + วอร์ม Lat Pulldown 2 เซตเบา',
+      cardioA: 'งดคาดิโอ เพื่อถนอมแรงขาสด 100% สำหรับวันเล่นขาพรุ่งนี้',
+      cardioB: 'งดคาดิโอ เพื่อถนอมแรงขาสด 100% สำหรับวันเล่นขาพรุ่งนี้',
+      noCardio: true,
+      tip: 'นำด้วยข้อศอกตอนดึงหลัง • ล็อกข้อศอกนิ่งในท่าแขน • ม้วนเชิงกรานตอนยกขา',
+      exercises: [
+        {
+          id: 'pla-1',
+          name: 'Wide-Grip Lat Pulldown',
+          muscle: 'ปีกหลังส่วนบน (กรอบ V-Taper)',
+          sets: 3,
+          reps: '8–12',
+          restSec: 150,
+          restLabel: '2.5 นาที',
+          rir: 'RIR 1–2',
+          img: 'images/lat-pulldown.jpg',
+          subs: [
+            { name: 'Assisted Pull-up', img: 'images/assisted-pullup.jpg' },
+            { name: 'Lats Row Machine (จับแคบ)', img: 'images/lats-row-machine.jpg' }
+          ]
+        },
+        {
+          id: 'pla-2',
+          name: 'Chest-Supported Row Machine (จับกว้าง/คว่ำมือ)',
+          note: 'ดึงสะบักเปิดไหล่ให้ผายกว้าง ส่งให้หน้าอกดูเชิดเด่น',
+          muscle: 'หลังส่วนบน',
+          sets: 3,
+          reps: '8–12',
+          restSec: 150,
+          restLabel: '2.5 นาที',
+          rir: 'RIR 1–2',
+          img: 'images/seated-row.jpg',
+          subs: [
+            { name: 'Wide-Grip Seated Cable Row', img: 'images/cable-row.jpg' },
+            { name: 'One-Arm DB Row', img: 'images/one-arm-db-row.jpg' }
+          ]
+        },
+        {
+          id: 'pla-3',
+          name: 'Reverse Pec Deck Machine',
+          muscle: 'ไหล่ด้านหลัง (ไหล่กลม 3 มิติ)',
+          sets: 3,
+          reps: '12–15',
+          restSec: 90,
+          restLabel: '90 วิ',
+          rir: 'RIR 1–2',
+          img: 'images/rear-delt.jpg',
+          subs: [
+            { name: 'Rope Face Pull', img: 'images/face-pull.jpg' },
+            { name: 'Wide-Grip Seated Cable Row', img: 'images/cable-row.jpg' }
+          ]
+        },
+        {
+          id: 'pla-4',
           name: 'Preacher Curl Machine',
-          muscle: 'หน้าแขน (Short Head)',
+          muscle: 'หน้าแขน (Short Head ลูกกล้ามชัด)',
           sets: 3,
           reps: '8–12',
           restSec: 120,
@@ -392,29 +301,14 @@ const HUB_DATA = {
           rir: 'RIR 1–2',
           img: 'images/bicep-curl.jpg',
           subs: [
-            { name: 'EZ-Bar Preacher', img: 'images/bicep-curl.jpg' },
+            { name: 'Behind-the-Back Cable Curl', img: 'images/bayesian-curl.jpg' },
             { name: 'Cable Biceps Curl', img: 'images/hammer-curl.jpg' }
           ]
         },
         {
-          id: 'd3-3',
-          name: 'Cable Triceps Pushdown (V-Bar / บาร์ตรง)',
-          muscle: 'หลังแขน (Lateral/Medial)',
-          sets: 3,
-          reps: '10–12',
-          restSec: 120,
-          restLabel: '2 นาที',
-          rir: 'RIR 1–2',
-          img: 'images/tricep-pushdown.jpg',
-          subs: [
-            { name: 'Dual-Rope Pushdown', img: 'images/tricep-pushdown.jpg' },
-            { name: 'Dip Machine', img: 'images/tricep-dip.jpg' }
-          ]
-        },
-        {
-          id: 'd3-4',
+          id: 'pla-5',
           name: 'Rope Cable Hammer Curl',
-          muscle: 'Brachialis & Forearm',
+          muscle: 'Brachialis & แขนท่อนล่าง',
           sets: 3,
           reps: '10–12',
           restSec: 90,
@@ -427,263 +321,9 @@ const HUB_DATA = {
           ]
         },
         {
-          id: 'd3-5',
-          name: 'Lateral Raise Machine',
-          muscle: 'ไหล่ด้านข้าง',
-          sets: 3,
-          reps: '12–15',
-          restSec: 90,
-          restLabel: '90 วิ',
-          rir: 'RIR 1–2',
-          img: 'images/lateral-raise.jpg',
-          subs: [
-            { name: 'Cable Lateral Raise', img: 'images/cable-lateral-raise.jpg' },
-            { name: 'DB Lateral Raise', img: 'images/db-lateral-raise.jpg' }
-          ]
-        },
-        {
-          id: 'd3-6',
-          name: 'Smith Machine Shrug',
-          note: 'ยักไหล่ขึ้นตรงๆ ไม่หมุนไหล่ ค้างบน 1 วิ (ใช้ Straps ได้)',
-          muscle: 'บ่าบน (Upper Traps)',
-          sets: 2,
-          reps: '12–15',
-          restSec: 90,
-          restLabel: '90 วิ',
-          rir: 'RIR 1–2',
-          img: 'images/smith-shrug.jpg',
-          subs: [
-            { name: 'Dumbbell Shrug', img: 'images/smith-shrug.jpg' },
-            { name: 'Cable Shrug', img: 'images/smith-shrug.jpg' }
-          ]
-        },
-        {
-          id: 'd3-7',
-          name: 'Cable Wrist Curl',
-          muscle: 'แขนท่อนล่าง (Flexors)',
-          sets: 2,
-          reps: '15–20',
-          restSec: 60,
-          restLabel: '60 วิ',
-          rir: 'RIR 1–2',
-          img: 'images/wrist-curl.jpg',
-          subs: [
-            { name: 'DB Wrist Curl', img: 'images/wrist-curl.jpg' },
-            { name: 'Barbell Wrist Curl', img: 'images/wrist-curl.jpg' }
-          ]
-        }
-      ]
-    },
-    {
-      id: 'day4',
-      shortLabel: 'วันที่ 4',
-      shortSub: 'Upper B',
-      fullDay: 'วันที่ 4',
-      dayTag: 'DAY 4',
-      title: 'UPPER B + ARMS TOP-UP + CARDIO',
-      isRest: false,
-      setsSummary: '21 Working Sets',
-      duration: 'เวท ~70 นาที',
-      defaultRir: 'RIR 1–2 (แขน RIR 2)',
-      focus: 'อกส่วนบน • หลัง • ไหล่ • แขน Top-up',
-      warmup: 'Dynamic Mobility 5 นาที + Warm-up Sets ท่าแรก',
-      cardioA: 'Zone 2 หลังเวท: Elliptical หรือ Stationary Bike 30 นาที ระดับ Talk Test (แผน Option A • เก็บแรงขาไว้พรุ่งนี้)',
-      cardioB: 'Zone 2 หลังเวท: Elliptical หรือ Stationary Bike 20–25 นาที ระดับ Talk Test (แผน Option B • เก็บแรงขาไว้พรุ่งนี้)',
-      tip: 'ใช้ Straps ในท่าดึงหลัง • ท่าแขนวันนี้คุม RIR 2 เพื่อไม่ให้ล้าเกินไป',
-      exercises: [
-        {
-          id: 'd4-1',
-          name: 'Incline Chest Press Machine (Plate/Pin-Loaded)',
-          muscle: 'อกส่วนบน',
-          sets: 3,
-          reps: '8–10',
-          restSec: 165,
-          restLabel: '2.5–3 นาที',
-          rir: 'RIR 1–2',
-          img: 'images/incline-press.jpg',
-          subs: [
-            { name: 'Incline Smith Press', img: 'images/incline-press.jpg' },
-            { name: 'Incline DB Press', img: 'images/incline-db-press.jpg' }
-          ]
-        },
-        {
-          id: 'd4-2',
-          name: 'Neutral-Grip Lat Pulldown',
-          note: 'ใช้ Straps ได้',
-          muscle: 'หลังกว้าง',
-          sets: 3,
-          reps: '8–12',
-          restSec: 150,
-          restLabel: '2.5 นาที',
-          rir: 'RIR 1–2',
-          img: 'images/lat-pulldown.jpg',
-          subs: [
-            { name: 'Lats Row Machine (จับแคบ)', img: 'images/lats-row-machine.jpg' },
-            { name: 'Single-Arm Pulldown', img: 'images/lat-pulldown.jpg' }
-          ]
-        },
-        {
-          id: 'd4-3',
-          name: 'Chest Fly Machine (Pec Deck)',
-          muscle: 'อกส่วนกลาง & อกใน',
-          sets: 3,
-          reps: '10–15',
-          restSec: 90,
-          restLabel: '90 วิ',
-          rir: 'RIR 1–2',
-          img: 'images/pec-deck.jpg',
-          subs: [
-            { name: 'Low-to-High Cable Fly', img: 'images/cable-fly.jpg' },
-            { name: 'Incline DB Fly', img: 'images/incline-db-press.jpg' }
-          ]
-        },
-        {
-          id: 'd4-4',
-          name: 'Wide-Grip Seated Cable Row',
-          note: 'ใช้ Straps ได้',
-          muscle: 'หลังส่วนบน',
-          sets: 3,
-          reps: '10–12',
-          restSec: 150,
-          restLabel: '2.5 นาที',
-          rir: 'RIR 1–2',
-          img: 'images/cable-row.jpg',
-          subs: [
-            { name: 'High Row Machine', img: 'images/seated-row.jpg' },
-            { name: 'Chest-Supported Row', img: 'images/seated-row.jpg' }
-          ]
-        },
-        {
-          id: 'd4-5',
-          name: 'Single-Arm Cable Lateral Raise',
-          muscle: 'ไหล่ด้านข้าง',
-          sets: 3,
-          reps: '12–15',
-          restSec: 90,
-          restLabel: '90 วิ',
-          rir: 'RIR 1–2',
-          img: 'images/cable-lateral-raise.jpg',
-          subs: [
-            { name: 'Lateral Raise Machine', img: 'images/lateral-raise.jpg' },
-            { name: 'DB Lateral Raise', img: 'images/db-lateral-raise.jpg' }
-          ]
-        },
-        {
-          id: 'd4-6',
-          name: 'Single-Arm Cross-Body Cable Triceps Ext.',
-          muscle: 'หลังแขน (ถนอมศอก)',
-          sets: 3,
-          reps: '10–15',
-          restSec: 90,
-          restLabel: '90 วิ',
-          rir: 'RIR 2',
-          img: 'images/tricep-pushdown.jpg',
-          subs: [
-            { name: 'Single-Arm Pushdown', img: 'images/tricep-pushdown.jpg' },
-            { name: 'Dip Machine', img: 'images/tricep-dip.jpg' }
-          ]
-        },
-        {
-          id: 'd4-7',
-          name: 'Behind-the-Back Cable Curl (Bayesian Curl)',
-          muscle: 'หน้าแขน (ยืดสุด)',
-          sets: 3,
-          reps: '10–15',
-          restSec: 90,
-          restLabel: '90 วิ',
-          rir: 'RIR 2',
-          img: 'images/bayesian-curl.jpg',
-          subs: [
-            { name: 'Incline DB Curl (45°)', img: 'images/hammer-curl.jpg' },
-            { name: 'Biceps Curl Machine', img: 'images/bicep-curl.jpg' }
-          ]
-        }
-      ]
-    },
-    {
-      id: 'day5',
-      shortLabel: 'วันที่ 5',
-      shortSub: 'Lower B',
-      fullDay: 'วันที่ 5',
-      dayTag: 'DAY 5',
-      title: 'LOWER B',
-      isRest: false,
-      setsSummary: '14 Working Sets',
-      duration: 'เวท ~60 นาที',
-      defaultRir: 'RIR 1–2',
-      focus: 'ต้นขาด้านหลัง • หน้าขา • น่อง • ท้องล่าง',
-      warmup: 'Dynamic Mobility 5 นาที + วอร์ม Leg Curl 1–2 เซตเบา',
-      cardioA: 'งดคาดิโอหลังวันเล่นขา (พรุ่งนี้พักเต็มวัน)',
-      cardioB: 'งดคาดิโอหลังวันเล่นขา (พรุ่งนี้พักเต็มวัน)',
-      noCardio: true,
-      tip: 'ใช้ Straps ใน RDL • ดันสะโพกไปหลัง (Hip Hinge) • ม้วนเชิงกรานตอนยกขา',
-      exercises: [
-        {
-          id: 'd5-1',
-          name: 'Lying Leg Curl Machine',
-          note: 'วอร์ม 1–2 เซตเบา แล้วเล่นเซตจริง',
-          muscle: 'ต้นขาด้านหลัง',
-          sets: 2,
-          reps: '10–12',
-          restSec: 120,
-          restLabel: '2 นาที',
-          rir: 'RIR 1–2',
-          img: 'images/lying-leg-curl.jpg',
-          subs: [
-            { name: 'Seated Leg Curl', img: 'images/leg-curl.jpg' },
-            { name: 'Standing Leg Curl', img: 'images/leg-curl.jpg' }
-          ]
-        },
-        {
-          id: 'd5-2',
-          name: 'Hack Squat Machine',
-          muscle: 'ต้นขาด้านหน้า & ก้น',
-          sets: 3,
-          reps: '8–10',
-          restSec: 180,
-          restLabel: '3 นาที',
-          rir: 'RIR 1–2',
-          img: 'images/hack-squat.jpg',
-          subs: [
-            { name: 'Pendulum Squat', img: 'images/hack-squat.jpg' },
-            { name: 'Smith Machine Squat', img: 'images/smith-squat.jpg' }
-          ]
-        },
-        {
-          id: 'd5-3',
-          name: 'Smith Machine RDL',
-          note: 'ใช้ Straps ได้',
-          muscle: 'หลังขา & ก้น',
-          sets: 3,
-          reps: '8–10',
-          restSec: 180,
-          restLabel: '3 นาที',
-          rir: 'RIR 1–2',
-          img: 'images/rdl.jpg',
-          subs: [
-            { name: 'DB RDL', img: 'images/rdl.jpg' },
-            { name: '45° Back Extension', img: 'images/back-extension.jpg' }
-          ]
-        },
-        {
-          id: 'd5-4',
-          name: 'Calf Press on Leg Press Machine (เข่าตรง)',
-          muscle: 'น่อง',
-          sets: 3,
-          reps: '12–15',
-          restSec: 90,
-          restLabel: '90 วิ',
-          rir: 'RIR 1–2',
-          img: 'images/leg-press.jpg',
-          subs: [
-            { name: 'Standing Calf Raise', img: 'images/calf-raise.jpg' },
-            { name: 'Smith Calf Raise', img: 'images/calf-raise.jpg' }
-          ]
-        },
-        {
-          id: 'd5-5',
+          id: 'pla-6',
           name: 'Captain’s Chair Knee / Leg Raise (ม้วนเชิงกราน)',
-          muscle: 'หน้าท้องล่าง & Core',
+          muscle: 'หน้าท้องล่าง & V-Cut',
           sets: 3,
           reps: '10–15',
           restSec: 90,
@@ -692,7 +332,343 @@ const HUB_DATA = {
           img: 'images/knee-raise.jpg',
           subs: [
             { name: 'Hanging Leg Raise', img: 'images/hanging-leg-raise.jpg' },
-            { name: 'Reverse Crunch', img: 'images/ab-crunch.jpg' }
+            { name: 'Abdominal Crunch Machine', img: 'images/ab-crunch.jpg' }
+          ]
+        }
+      ]
+    },
+    {
+      id: 'day3',
+      shortLabel: 'วันที่ 3',
+      shortSub: 'Legs',
+      fullDay: 'วันที่ 3',
+      dayTag: 'DAY 3 • LEGS & CORE',
+      title: 'LEGS & CORE',
+      isRest: false,
+      setsSummary: '18 Working Sets',
+      duration: 'เวท ~65 นาที',
+      defaultRir: 'RIR 1–2',
+      focus: 'หน้าขา • หลังขา • ก้น • น่อง • หน้าท้อง Six-Pack',
+      warmup: 'Dynamic Mobility 5 นาที + วอร์ม Leg Curl 2 เซตเบา',
+      cardioA: 'งดคาดิโอหลังวันเล่นขา เพื่อให้ขาฟื้นตัว 100% ในวันพักพรุ่งนี้',
+      cardioB: 'งดคาดิโอหลังวันเล่นขา เพื่อให้ขาฟื้นตัว 100% ในวันพักพรุ่งนี้',
+      noCardio: true,
+      tip: 'ดันส้นเท้าใน Leg Press • พับสะโพกไปหลังใน RDL • ม้วนหลังตอน Crunch',
+      exercises: [
+        {
+          id: 'leg-1',
+          name: 'Seated Leg Curl Machine',
+          note: 'วอร์ม 2 เซตเบา แล้วเล่นเซตจริง ช่วยอุ่นข้อเข่าก่อนพับขาหนัก',
+          muscle: 'ต้นขาด้านหลัง (Hamstrings)',
+          sets: 3,
+          reps: '10–12',
+          restSec: 120,
+          restLabel: '2 นาที',
+          rir: 'RIR 1–2',
+          img: 'images/leg-curl.jpg',
+          subs: [
+            { name: 'Lying Leg Curl', img: 'images/lying-leg-curl.jpg' },
+            { name: '45° Back Extension', img: 'images/back-extension.jpg' }
+          ]
+        },
+        {
+          id: 'leg-2',
+          name: 'Leg Press Machine (วางเท้าต่ำ–กลาง)',
+          muscle: 'ต้นขาด้านหน้า & ก้น',
+          sets: 3,
+          reps: '8–12',
+          restSec: 180,
+          restLabel: '3 นาที',
+          rir: 'RIR 1–2',
+          img: 'images/leg-press.jpg',
+          subs: [
+            { name: 'Hack Squat Machine', img: 'images/hack-squat.jpg' },
+            { name: 'Smith Machine Squat', img: 'images/smith-squat.jpg' }
+          ]
+        },
+        {
+          id: 'leg-3',
+          name: 'Smith Machine RDL',
+          note: 'ใช้ Straps ได้ • พับสะโพกไปหลัง (Hip Hinge)',
+          muscle: 'หลังขา & ก้น',
+          sets: 3,
+          reps: '8–10',
+          restSec: 180,
+          restLabel: '3 นาที',
+          rir: 'RIR 1–2',
+          img: 'images/rdl.jpg',
+          subs: [
+            { name: 'Hip Thrust Machine', img: 'images/hip-thrust.jpg' },
+            { name: '45° Back Extension', img: 'images/back-extension.jpg' }
+          ]
+        },
+        {
+          id: 'leg-4',
+          name: 'Leg Extension Machine',
+          muscle: 'หน้าขา (Rectus Femoris)',
+          sets: 3,
+          reps: '12–15',
+          restSec: 105,
+          restLabel: '90 วิ–2 นาที',
+          rir: 'RIR 1–2',
+          img: 'images/leg-extension.jpg',
+          subs: [
+            { name: 'Smith Split Squat', img: 'images/split-squat.jpg' },
+            { name: 'Hack Squat Machine', img: 'images/hack-squat.jpg' }
+          ]
+        },
+        {
+          id: 'leg-5',
+          name: 'Standing Calf Raise Machine (เข่าตรง)',
+          muscle: 'น่อง',
+          sets: 3,
+          reps: '10–15',
+          restSec: 90,
+          restLabel: '90 วิ',
+          rir: 'RIR 1–2',
+          img: 'images/calf-raise.jpg',
+          subs: [
+            { name: 'Leg Press Calf Press', img: 'images/leg-press.jpg' },
+            { name: 'Smith Squat Calf Raise', img: 'images/smith-squat.jpg' }
+          ]
+        },
+        {
+          id: 'leg-6',
+          name: 'Abdominal Crunch Machine (ม้วนหลัง)',
+          muscle: 'หน้าท้องบน–กลาง (ก้อน Six-Pack)',
+          sets: 3,
+          reps: '12–15',
+          restSec: 90,
+          restLabel: '90 วิ',
+          rir: 'RIR 1–2',
+          img: 'images/ab-crunch.jpg',
+          subs: [
+            { name: 'Captain’s Chair Leg Raise', img: 'images/knee-raise.jpg' },
+            { name: 'Decline Crunch', img: 'images/dead-bug.jpg' }
+          ]
+        }
+      ]
+    },
+    {
+      id: 'day4',
+      shortLabel: 'วันที่ 4',
+      shortSub: 'Push B',
+      fullDay: 'วันที่ 4',
+      dayTag: 'DAY 4 • PUSH B',
+      title: 'PUSH B + CARDIO',
+      isRest: false,
+      setsSummary: '18 Working Sets',
+      duration: 'เวท ~60–65 นาที',
+      defaultRir: 'RIR 1–2',
+      focus: 'อกบน & ขอบอกใน • หัวไหล่กลม 3D • หลังแขน',
+      warmup: 'Dynamic Mobility 5 นาที + Warm-up Sets ท่า Incline Press',
+      cardioA: 'Zone 2 หลังเวท: เดินชันบนลู่วิ่ง หรือ Elliptical 30 นาที ระดับ Talk Test (แผน Option A)',
+      cardioB: 'Zone 2 หลังเวท: เดินชันบนลู่วิ่ง หรือ Elliptical 25 นาที ระดับ Talk Test (แผน Option B)',
+      tip: 'เน้นเสยอกบนใน Low-to-High Fly • กางศอกนำข้อมือในท่าไหล่ข้างเพื่อตัดทรงไหล่กลม',
+      exercises: [
+        {
+          id: 'pb-1',
+          name: 'Incline Chest Press Machine (Plate/Pin-Loaded)',
+          note: 'เชิดอกค้างตลอดเซต ปั้นอกบนให้เต็มถึงไหปลาร้าแบบกัปตัน',
+          muscle: 'อกส่วนบน',
+          sets: 3,
+          reps: '8–10',
+          restSec: 165,
+          restLabel: '2.5–3 นาที',
+          rir: 'RIR 1–2',
+          img: 'images/incline-press.jpg',
+          subs: [
+            { name: 'Incline DB Press', img: 'images/incline-db-press.jpg' },
+            { name: 'Flat Chest Press Machine', img: 'images/chest-press.jpg' }
+          ]
+        },
+        {
+          id: 'pb-2',
+          name: 'Shoulder Press Machine',
+          muscle: 'ไหล่หน้า & ไหล่กลาง',
+          sets: 3,
+          reps: '8–12',
+          restSec: 135,
+          restLabel: '2–2.5 นาที',
+          rir: 'RIR 1–2',
+          img: 'images/shoulder-press-machine.jpg',
+          subs: [
+            { name: 'Seated DB Shoulder Press', img: 'images/shoulder-press.jpg' },
+            { name: 'Smith Shoulder Press', img: 'images/incline-press.jpg' }
+          ]
+        },
+        {
+          id: 'pb-3',
+          name: 'Low-to-High Cable Fly',
+          note: 'เสยเคเบิลจากล่างขึ้นระดับอกบน บีบค้าง 1 วิ',
+          muscle: 'อกส่วนบน & ร่องอกใน',
+          sets: 3,
+          reps: '12–15',
+          restSec: 90,
+          restLabel: '90 วิ',
+          rir: 'RIR 1–2',
+          img: 'images/cable-fly.jpg',
+          subs: [
+            { name: 'Chest Fly Machine (Pec Deck)', img: 'images/pec-deck.jpg' },
+            { name: 'Incline DB Fly', img: 'images/incline-db-press.jpg' }
+          ]
+        },
+        {
+          id: 'pb-4',
+          name: 'Lateral Raise Machine',
+          muscle: 'ไหล่ด้านข้าง (หัวไหล่กลมตัดต้นแขน)',
+          sets: 4,
+          reps: '12–15',
+          restSec: 90,
+          restLabel: '90 วิ',
+          rir: 'RIR 1–2',
+          img: 'images/lateral-raise.jpg',
+          subs: [
+            { name: 'Single-Arm Cable Lateral Raise', img: 'images/cable-lateral-raise.jpg' },
+            { name: 'DB Lateral Raise', img: 'images/db-lateral-raise.jpg' }
+          ]
+        },
+        {
+          id: 'pb-5',
+          name: 'Overhead Cable Triceps Extension',
+          muscle: 'หลังแขน (Long Head)',
+          sets: 3,
+          reps: '10–15',
+          restSec: 120,
+          restLabel: '2 นาที',
+          rir: 'RIR 1–2',
+          img: 'images/tricep-overhead.jpg',
+          subs: [
+            { name: 'Seated DB Overhead', img: 'images/db-overhead-tricep.jpg' },
+            { name: 'Dip Machine', img: 'images/tricep-dip.jpg' }
+          ]
+        },
+        {
+          id: 'pb-6',
+          name: 'Single-Arm Cross-Body Cable Triceps Ext.',
+          muscle: 'หลังแขนด้านข้าง (ถนอมศอก)',
+          sets: 2,
+          reps: '12–15',
+          restSec: 90,
+          restLabel: '90 วิ',
+          rir: 'RIR 1–2',
+          img: 'images/tricep-pushdown.jpg',
+          subs: [
+            { name: 'Dip Machine', img: 'images/tricep-dip.jpg' },
+            { name: 'Seated DB Overhead', img: 'images/db-overhead-tricep.jpg' }
+          ]
+        }
+      ]
+    },
+    {
+      id: 'day5',
+      shortLabel: 'วันที่ 5',
+      shortSub: 'Pull B',
+      fullDay: 'วันที่ 5',
+      dayTag: 'DAY 5 • PULL B',
+      title: 'PULL B + CARDIO',
+      isRest: false,
+      setsSummary: '17 Working Sets',
+      duration: 'เวท ~60 นาที',
+      defaultRir: 'RIR 1–2',
+      focus: 'ปีกหลัง V-Taper • เปิดไหล่ • หน้าแขนยืดสุด & ท่อนแขน',
+      warmup: 'Dynamic Mobility 5 นาที + วอร์ม Pulldown 2 เซตเบา',
+      cardioA: 'Zone 2 หลังเวท: เดินชันบนลู่วิ่ง หรือปั่นจักรยาน 30 นาที ระดับ Talk Test (พรุ่งนี้พักเต็มวัน)',
+      cardioB: 'Zone 2 หลังเวท: เดินชันบนลู่วิ่ง หรือปั่นจักรยาน 25–30 นาที ระดับ Talk Test (พรุ่งนี้พักเต็มวัน)',
+      tip: 'ใช้ Straps ในท่าดึงหลัง • โฟกัสช่วงยืดสุดใน Bayesian Curl เพื่อปั้นยอดกล้ามแขน',
+      exercises: [
+        {
+          id: 'plb-1',
+          name: 'Neutral-Grip Lat Pulldown',
+          note: 'ใช้ Straps ได้ • ดึงศอกแนบลำตัวเน้นปีกล่างรับเอวคอด',
+          muscle: 'ปีกหลัง (Lats V-Taper)',
+          sets: 3,
+          reps: '8–12',
+          restSec: 150,
+          restLabel: '2.5 นาที',
+          rir: 'RIR 1–2',
+          img: 'images/lat-pulldown.jpg',
+          subs: [
+            { name: 'Lats Row Machine (จับแคบ)', img: 'images/lats-row-machine.jpg' },
+            { name: 'Assisted Pull-up', img: 'images/assisted-pullup.jpg' }
+          ]
+        },
+        {
+          id: 'plb-2',
+          name: 'Wide-Grip Seated Cable Row',
+          note: 'ใช้ Straps ได้ • บีบสะบักดึงไหล่ให้ผายไม่ห่อ',
+          muscle: 'หลังส่วนบน & สะบัก',
+          sets: 3,
+          reps: '10–12',
+          restSec: 150,
+          restLabel: '2.5 นาที',
+          rir: 'RIR 1–2',
+          img: 'images/cable-row.jpg',
+          subs: [
+            { name: 'Chest-Supported Row', img: 'images/seated-row.jpg' },
+            { name: 'One-Arm DB Row', img: 'images/one-arm-db-row.jpg' }
+          ]
+        },
+        {
+          id: 'plb-3',
+          name: 'Rope Face Pull',
+          note: 'ดึงเชือกเข้าหาระดับหน้าผาก เปิดไหล่หลังโดยไม่ปั้นบ่าจนคอตัน',
+          muscle: 'ไหล่หลัง & เปิดข้อต่อไหล่',
+          sets: 3,
+          reps: '12–15',
+          restSec: 90,
+          restLabel: '90 วิ',
+          rir: 'RIR 1–2',
+          img: 'images/face-pull.jpg',
+          subs: [
+            { name: 'Reverse Pec Deck Machine', img: 'images/rear-delt.jpg' },
+            { name: 'Smith Machine Shrug', img: 'images/smith-shrug.jpg' }
+          ]
+        },
+        {
+          id: 'plb-4',
+          name: 'Behind-the-Back Cable Curl (Bayesian Curl)',
+          muscle: 'หน้าแขน (Long Head ยืดสุด)',
+          sets: 3,
+          reps: '10–15',
+          restSec: 105,
+          restLabel: '90 วิ–2 นาที',
+          rir: 'RIR 1–2',
+          img: 'images/bayesian-curl.jpg',
+          subs: [
+            { name: 'Preacher Curl Machine', img: 'images/bicep-curl.jpg' },
+            { name: 'Rope Cable Hammer Curl', img: 'images/hammer-curl.jpg' }
+          ]
+        },
+        {
+          id: 'plb-5',
+          name: 'Preacher Hammer Curl',
+          note: 'ล็อกศอกกับเบาะ เน้น Brachialis ดันทรงแขนให้หนาตลอดเวลา',
+          muscle: 'Brachialis ล็อกศอก',
+          sets: 3,
+          reps: '10–12',
+          restSec: 90,
+          restLabel: '90 วิ',
+          rir: 'RIR 1–2',
+          img: 'images/preacher-hammer-curl.jpg',
+          subs: [
+            { name: 'DB Hammer Curl', img: 'images/db-hammer-curl.jpg' },
+            { name: 'Rope Cable Hammer Curl', img: 'images/hammer-curl.jpg' }
+          ]
+        },
+        {
+          id: 'plb-6',
+          name: 'Cable Wrist Curl',
+          muscle: 'แขนท่อนล่าง (Forearms)',
+          sets: 2,
+          reps: '15–20',
+          restSec: 60,
+          restLabel: '60 วิ',
+          rir: 'RIR 1–2',
+          img: 'images/wrist-curl.jpg',
+          subs: [
+            { name: 'DB Hammer Curl', img: 'images/db-hammer-curl.jpg' },
+            { name: 'Rope Cable Hammer Curl', img: 'images/hammer-curl.jpg' }
           ]
         }
       ]
@@ -700,17 +676,14 @@ const HUB_DATA = {
   ],
 
   weeklyVolume: [
-    { group: 'อก (Chest)', detail: '12 เซต (อกบน 6 / กลาง & Pec Deck 6)' },
-    { group: 'หลัง (Back)', detail: '12 เซต (Lats 6 / Upper Back 6)' },
-    { group: 'ไหล่หน้า & ข้าง (Delts)', detail: 'Shoulder Press 3 เซต • ไหล่ข้าง 9 เซต (3 วัน)' },
-    { group: 'ไหล่หลัง & บ่าบน (Rear/Traps)', detail: 'ไหล่หลัง 3 เซต (+Wide Row 6) • บ่าบน 2 เซต' },
-    { group: 'หลังแขน (Triceps)', detail: '9 เซตตรง (6+3)' },
-    { group: 'หน้าแขน (Biceps/Brachialis)', detail: '9 เซตตรง (6+3)' },
-    { group: 'แขนท่อนล่าง (Forearms)', detail: '2 เซตตรง (+Hammer 3 เซต)' },
-    { group: 'หน้าขา (Quads)', detail: '9 เซต' },
-    { group: 'หลังขา (Hamstrings)', detail: '8 เซต (Curl 5 / RDL 3)' },
-    { group: 'ก้น (Glutes)', detail: '2 เซตตรง (+9 เซตร่วม)' },
-    { group: 'น่อง / ท้อง', detail: 'น่อง 6 เซต • ท้อง 6 เซต' }
+    { group: 'อก (Chest)', detail: '14 เซต (อกบน/เสยเคเบิล 9 • อกกลาง/Pec Deck 5)' },
+    { group: 'ไหล่ 3 มิติ (Delts)', detail: '17 เซต (Press 3 • ไหล่ข้าง 8 • ไหล่หลัง 6 • ไม่เน้นบ่าชัน)' },
+    { group: 'หลังแขน (Triceps)', detail: '11 เซตตรง (Push A 6 • Push B 5)' },
+    { group: 'หน้าแขน (Biceps/Brachialis)', detail: '12 เซตตรง (Pull A 6 • Pull B 6)' },
+    { group: 'แขนท่อนล่าง (Forearms)', detail: '2 เซตตรง (+Hammer Curl 6 เซต)' },
+    { group: 'หลัง V-Taper (Back)', detail: '12 เซต (Lats ปีก 6 • Upper Back ดึงไหล่ผาย 6)' },
+    { group: 'ขา & น่อง (Legs)', detail: '15 เซต (Quads 6 • Hamstrings/Glutes 6 • น่อง 3)' },
+    { group: 'หน้าท้อง (Core 6-Pack)', detail: '6 เซต (ท้องล่าง 3 วัน Pull A • ท้องบน 3 วัน Legs)' }
   ],
 
   nutrition: {
@@ -751,7 +724,7 @@ const HUB_DATA = {
         fatPct: '~27%',
         carbs: '205–215g',
         carbsPct: '~43%',
-        activity: 'เดินเฉลี่ย 5,000 ก้าว/วัน + คาดิโอ Zone 2 รวม 65–80 นาที/สัปดาห์ (อ. 20–25 น. / พฤ. 25–30 น. / ส. 20–25 น.)'
+        activity: 'เดินเฉลี่ย 5,000 ก้าว/วัน + คาดิโอ Zone 2 รวม 70–80 นาที/สัปดาห์ (วันที่ 1 Push A • วันที่ 4 Push B • วันที่ 5 Pull B)'
       }
     },
     meals: [
@@ -796,7 +769,7 @@ const HUB_DATA = {
       { name: 'Creatine Monohydrate', detail: '5g/วัน (กินได้ทุกวันเวลาไหนก็ได้) เพิ่มแรงยกและเติมน้ำเข้ากล้ามเนื้อ' },
       { name: 'Caffeine (กาแฟดำ)', detail: '1 แก้วก่อนซ้อม 30 นาที กระตุ้นพละกำลังและโฟกัส (ไม่เกิน 14:00 น.)' },
       { name: 'Omega-3 & Multivitamin', detail: 'ทานพร้อมอาหาร ช่วยฟื้นฟูกล้ามเนื้อและลดการอักเสบ' },
-      { name: 'Lifting Straps (สายรัดข้อมือ)', detail: 'แนะนำสำหรับท่าดึงหลังวันเสาร์ (Neutral-Grip Pulldown, Wide Seated Row) และ Smith Machine RDL วันอาทิตย์' }
+      { name: 'Lifting Straps (สายรัดข้อมือ)', detail: 'แนะนำสำหรับท่าดึงหลังในวัน Pull (Lat Pulldown, Seated Cable Row) และ Smith Machine RDL ในวัน Legs' }
     ]
   },
 
@@ -819,11 +792,11 @@ const HUB_DATA = {
 
   keyLifts: [
     'Incline Smith Machine Press (เบาะ 30°)',
+    'Incline Chest Press Machine (Plate/Pin-Loaded)',
     'Wide-Grip Lat Pulldown',
     'Shoulder Press Machine',
     'Preacher Curl Machine',
     'Leg Press Machine (วางเท้าต่ำ–กลาง)',
-    'Hack Squat Machine',
     'Smith Machine RDL'
   ]
 };

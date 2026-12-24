@@ -117,91 +117,61 @@ const PLAI_DATA = {
     {
       id: 'day1',
       shortLabel: 'วันที่ 1',
-      shortSub: 'Upper A',
+      shortSub: 'Bike+Core',
       fullDay: 'วันที่ 1',
-      dayTag: 'DAY 1',
-      title: 'UPPER A + CARDIO',
+      dayTag: 'DAY 1 • FAT-BURN',
+      title: 'BIKE CARDIO + CORE',
       isRest: false,
-      setsSummary: '12 Working Sets',
-      duration: 'เวท ~50 นาที • Cardio 35–40 นาที',
-      focus: 'หลัง • อก • ไหล่ • กระชับท้องแขน (ดัมเบลเบา 1–3 kg ล้วน)',
-      warmup: 'Dynamic Mobility 5 นาที + หมุนหัวไหล่และแขนเบาๆ',
-      cardio: 'Zone 2 หลังเวท: เดินชันต่ำ 4–6% (ความเร็ว 4.2–4.8) หรือ Elliptical 35–40 นาที (~190–220 kcal) ระดับ Talk Test',
-      tip: 'ใช้น้ำหนักเบา 1–3 kg เน้นคุมฟอร์มช้าๆ ให้โดนกล้ามเนื้อ ไม่ต้องฝืนเครื่องหนักครับ',
+      setsSummary: '8 Working Sets (เบาๆ)',
+      duration: 'Core ~15 นาที • ปั่นจักรยาน 45 นาที',
+      focus: 'ลดน้ำหนัก & ไขมันช่องท้อง • ปั่นจักรยานเป็นหลัก + เก็บพุงล่าง',
+      warmup: 'หมุนข้อต่อสะโพกและเข่า 3 นาที ก่อนเริ่มท่าท้องบนเสื่อ',
+      cardio: 'ปั่นจักรยาน (Stationary Bike) 45 นาที • ความหนืดกลาง Level 5–7 • รอบขา 75–85 RPM (เผาจริง ~250–270 kcal • หักตัวเลขบนหน้าจอออก 30%)',
+      tip: 'หน้าจอจักรยานมักโชว์แคลเกินจริง 30% ให้เน้นปรับหนืดพอตึงขา (ไม่ปั่นฟรีเบาหวิว) และปั่นต่อเนื่องให้ครบ 45 นาทีครับ',
       exercises: [
         {
-          id: 'p1-1',
-          name: 'Chest-Supported Dumbbell Row (ดัมเบล 1–2 kg/ข้าง)',
-          muscle: 'หลังส่วนบน & บุคลิกหลังตรง',
-          sets: 3,
-          reps: '10–12',
-          restSec: 90,
-          restLabel: '90 วิ',
-          rir: 'RIR 1–2',
-          img: 'images/chest-supported-db-row.jpg',
-          subs: [
-            { name: 'Lat Pulldown (แผ่นเบาสุด)', img: 'images/lat-pulldown.jpg' },
-            { name: 'One-Arm DB Row', img: 'images/one-arm-db-row.jpg' }
-          ]
-        },
-        {
-          id: 'p1-2',
-          name: 'One-Arm Dumbbell Row (ดัมเบล 2–3 kg)',
-          muscle: 'หลังปีก & แก้สมดุลซ้าย–ขวา',
+          id: 'pf1-1',
+          name: 'Dead Bug (เกร็งพุงล่างติดพื้น)',
+          muscle: 'หน้าท้องชั้นลึก (พุงแบนราบ)',
           sets: 3,
           reps: '10–12/ข้าง',
-          restSec: 90,
-          restLabel: '90 วิ',
-          rir: 'RIR 1–2',
-          img: 'images/one-arm-db-row.jpg',
-          subs: [
-            { name: 'Seated Cable Row (เบาสุด)', img: 'images/cable-row.jpg' },
-            { name: 'Chest-Supported Row Machine', img: 'images/seated-row.jpg' }
-          ]
-        },
-        {
-          id: 'p1-3',
-          name: 'Incline Dumbbell Press (ดัมเบล 1–2 kg/ข้าง)',
-          muscle: 'อกส่วนบน & กระชับอก',
-          sets: 2,
-          reps: '10–12',
-          restSec: 90,
-          restLabel: '90 วิ',
-          rir: 'RIR 1–2',
-          img: 'images/incline-db-press.jpg',
-          subs: [
-            { name: 'Incline DB Fly (1–2 kg)', img: 'images/db-chest-fly.jpg' },
-            { name: 'Chest Press Machine', img: 'images/chest-press.jpg' }
-          ]
-        },
-        {
-          id: 'p1-4',
-          name: 'Dumbbell Lateral Raise (ดัมเบล 1 kg/ข้าง)',
-          muscle: 'ไหล่ด้านข้าง (แต่งทรงไหล่)',
-          sets: 2,
-          reps: '12–15',
-          restSec: 75,
-          restLabel: '60–90 วิ',
-          rir: 'RIR 1–2',
-          img: 'images/db-lateral-raise.jpg',
-          subs: [
-            { name: 'Cable Lateral Raise', img: 'images/cable-lateral-raise.jpg' },
-            { name: 'Lateral Raise Machine', img: 'images/lateral-raise.jpg' }
-          ]
-        },
-        {
-          id: 'p1-5',
-          name: 'Dumbbell Triceps Kickback (ดัมเบล 1–2 kg)',
-          muscle: 'กระชับท้องแขน (ลดท้องแขนย้วย)',
-          sets: 2,
-          reps: '12–15/ข้าง',
           restSec: 60,
           restLabel: '60 วิ',
           rir: 'RIR 1–2',
-          img: 'images/db-tricep-kickback.jpg',
+          img: 'images/dead-bug.jpg',
           subs: [
-            { name: 'Overhead DB Extension (2–3 kg)', img: 'images/db-overhead-tricep.jpg' },
-            { name: 'Rope Cable Pushdown', img: 'images/tricep-pushdown.jpg' }
+            { name: 'Plank บนเสื่อ', img: 'images/plank.jpg' },
+            { name: 'Abdominal Crunch Machine', img: 'images/ab-crunch.jpg' }
+          ]
+        },
+        {
+          id: 'pf1-2',
+          name: 'Reverse Crunch บนเบาะ (ม้วนสะโพกขึ้น)',
+          muscle: 'หน้าท้องส่วนล่าง (ลดพุงล่าง)',
+          sets: 3,
+          reps: '12–15',
+          restSec: 60,
+          restLabel: '60 วิ',
+          rir: 'RIR 1–2',
+          img: 'images/knee-raise.jpg',
+          subs: [
+            { name: 'Dead Bug', img: 'images/dead-bug.jpg' },
+            { name: 'Abdominal Crunch Machine', img: 'images/ab-crunch.jpg' }
+          ]
+        },
+        {
+          id: 'pf1-3',
+          name: 'Plank (เกร็งหน้าท้องเอวคอด)',
+          muscle: 'แกนกลางลำตัว & เอวคอด',
+          sets: 2,
+          reps: '30–45 วิ',
+          restSec: 60,
+          restLabel: '60 วิ',
+          rir: 'RIR 1–2',
+          img: 'images/plank.jpg',
+          subs: [
+            { name: 'Dead Bug', img: 'images/dead-bug.jpg' },
+            { name: 'Captain’s Chair Knee Raise', img: 'images/knee-raise.jpg' }
           ]
         }
       ]
@@ -211,90 +181,74 @@ const PLAI_DATA = {
       shortLabel: 'วันที่ 2',
       shortSub: 'Lower A',
       fullDay: 'วันที่ 2',
-      dayTag: 'DAY 2',
-      title: 'LOWER A',
+      dayTag: 'DAY 2 • LEG DAY A',
+      title: 'LOWER A + LIGHT BIKE',
       isRest: false,
-      setsSummary: '13 Working Sets',
-      duration: 'เวท ~50 นาที • งด Cardio',
-      focus: 'ต้นขาด้านหน้า • ด้านใน • ยกกระชับก้น (ลดผิวเปลือกส้ม)',
-      warmup: 'Dynamic Mobility 5 นาที + วอร์ม Goblet Squat ตัวเปล่า 2 เซตเบา',
-      cardio: 'งดคาดิโอหลังวันเล่นขา (หรือเดินช้า 10 นาทีเก็บก้าว) เพื่อให้ขาและก้นฟื้นตัว 100%',
-      noCardio: true,
-      tip: 'ดันส้นเท้าใน Goblet Squat และ Reverse Lunge • โฟกัสความกระชับต้นขาด้านใน',
+      setsSummary: '12 Working Sets',
+      duration: 'เวทขา ~35–40 นาที • ปั่นเบาๆ 20–25 นาที',
+      focus: 'ขาเรียว • ต้นขาด้านใน • แก้ผิวเปลือกส้ม + ปั่นจักรยานรีดบวมน้ำ',
+      warmup: 'Dynamic Mobility 5 นาที + วอร์ม Leg Press เบาๆ 1–2 เซต',
+      cardio: 'ปั่นจักรยานคูลดาวน์ 20–25 นาที • ความหนืดเบา–กลาง Level 3–5 • รอบขา 70–80 RPM (เผาจริง ~110–130 kcal • ช่วยลดอาการขาบวมน้ำ)',
+      tip: 'กล้ามขาเป็นกล้ามมัดใหญ่สุด ช่วยดันระบบเผาผลาญ (BMR) และทำให้ผิวเปลือกส้มที่ขาเรียบตึงขึ้นโดยไม่ทำให้ขาใหญ่ครับ',
       exercises: [
         {
-          id: 'p2-1',
-          name: 'Goblet Squat (ตัวเปล่า หรือดัมเบล 2–4 kg)',
+          id: 'pf2-1',
+          name: 'Leg Press Machine (วางเท้ากลาง–สูง)',
           muscle: 'หน้าขา & ก้น',
           sets: 3,
           reps: '10–12',
           restSec: 120,
           restLabel: '2 นาที',
           rir: 'RIR 1–2',
-          img: 'images/goblet-squat.jpg',
+          img: 'images/leg-press.jpg',
           subs: [
-            { name: 'Leg Press Machine', img: 'images/leg-press.jpg' },
+            { name: 'Goblet Squat (ตัวเปล่า/DB เบา)', img: 'images/goblet-squat.jpg' },
             { name: 'Smith Machine Squat', img: 'images/smith-squat.jpg' }
           ]
         },
         {
-          id: 'p2-2',
-          name: 'Reverse Lunge (ตัวเปล่า จับราวพยุงได้)',
-          muscle: 'ก้น & ขา (แก้ผิวเปลือกส้ม)',
+          id: 'pf2-2',
+          name: 'Seated Leg Curl Machine (แผ่นเบา–กลาง)',
+          muscle: 'ต้นขาด้านหลัง (แก้ผิวเปลือกส้ม)',
           sets: 3,
-          reps: '10–12/ข้าง',
+          reps: '10–12',
           restSec: 90,
           restLabel: '90 วิ',
           rir: 'RIR 1–2',
-          img: 'images/walking-lunges.jpg',
+          img: 'images/leg-curl.jpg',
           subs: [
-            { name: 'Bulgarian Split Squat', img: 'images/split-squat.jpg' },
-            { name: 'Step-Up ขึ้นกล่อง', img: 'images/step-up.jpg' }
-          ]
-        },
-        {
-          id: 'p2-3',
-          name: 'Floor Glute Bridge March (ตัวเปล่าบนเสื่อ)',
-          muscle: 'ต้นขาด้านหลัง & ก้น',
-          sets: 3,
-          reps: '12–15',
-          restSec: 75,
-          restLabel: '60–90 วิ',
-          rir: 'RIR 1–2',
-          img: 'images/glute-bridge.jpg',
-          subs: [
-            { name: 'Seated Leg Curl (แผ่นเบาสุด)', img: 'images/leg-curl.jpg' },
+            { name: 'Floor Glute Bridge', img: 'images/glute-bridge.jpg' },
             { name: 'Lying Leg Curl', img: 'images/lying-leg-curl.jpg' }
           ]
         },
         {
-          id: 'p2-4',
-          name: 'Hip Adduction Machine (แผ่นเบาสุด หรือ Sumo Squat)',
+          id: 'pf2-3',
+          name: 'Hip Adduction Machine (หนีบขาใน)',
           muscle: 'ต้นขาด้านในกระชับ',
-          sets: 2,
+          sets: 3,
           reps: '15–20',
           restSec: 60,
           restLabel: '60 วิ',
           rir: 'RIR 1–2',
           img: 'images/hip-adduction.jpg',
           subs: [
-            { name: 'Sumo Squat ตัวเปล่า', img: 'images/goblet-squat.jpg' },
-            { name: 'Cable Adduction', img: 'images/hip-adduction.jpg' }
+            { name: 'Sumo Goblet Squat', img: 'images/goblet-squat.jpg' },
+            { name: 'Step-Up ขึ้นกล่อง', img: 'images/step-up.jpg' }
           ]
         },
         {
-          id: 'p2-5',
-          name: 'Step-Up ขึ้นกล่องเตี้ย (ตัวเปล่า จับราวพยุงได้)',
-          muscle: 'หน้าขา & ก้น (กระชับผิวตึง)',
-          sets: 2,
-          reps: '10–12/ข้าง',
+          id: 'pf2-4',
+          name: 'Leg Extension Machine (แผ่นเบา–กลาง)',
+          muscle: 'หน้าขา (ผิวเรียบตึง)',
+          sets: 3,
+          reps: '12–15',
           restSec: 75,
           restLabel: '60–90 วิ',
           rir: 'RIR 1–2',
-          img: 'images/step-up.jpg',
+          img: 'images/leg-extension.jpg',
           subs: [
-            { name: 'Leg Extension (แผ่นเบาสุด)', img: 'images/leg-extension.jpg' },
-            { name: 'Goblet Squat ตัวเปล่า', img: 'images/goblet-squat.jpg' }
+            { name: 'Step-Up ขึ้นกล่องเตี้ย', img: 'images/step-up.jpg' },
+            { name: 'Walking Lunges (ตัวเปล่า)', img: 'images/walking-lunges.jpg' }
           ]
         }
       ]
@@ -302,76 +256,61 @@ const PLAI_DATA = {
     {
       id: 'day3',
       shortLabel: 'วันที่ 3',
-      shortSub: 'Glutes',
+      shortSub: 'Bike+Glute',
       fullDay: 'วันที่ 3',
-      dayTag: 'DAY 3',
-      title: 'GLUTES & CORE + MAIN CARDIO',
+      dayTag: 'DAY 3 • MAIN FAT-BURN',
+      title: 'GLUTES + MAIN BIKE CARDIO',
       isRest: false,
-      setsSummary: '11 Working Sets เบาข้อต่อ',
-      duration: 'เวท ~40 นาที • Cardio 45–50 นาที',
-      focus: 'ปั้นก้นเฉพาะจุด (แรงกระแทกต่ำ) • หน้าท้องชั้นลึก • คาดิโอหลัก',
-      warmup: 'Dynamic Mobility 5 นาที + วอร์มข้อต่อและแกนกลาง',
-      cardio: 'Main Cardio Zone 2: เดินชันบนลู่วิ่ง (ชัน 6–10%, เร็ว 4.2–4.8) หรือ StairMaster / Elliptical 45–50 นาที (~250–280 kcal) ระดับ Talk Test • พรุ่งนี้พักเต็มวัน',
-      tip: 'วันนี้แรงกระแทกข้อต่อต่ำ • เน้นคาดิโอต่อเนื่องเพื่อดึงไขมันช่องท้องระดับ 11 ออกมาใช้',
+      setsSummary: '8 Working Sets (เบาข้อต่อ)',
+      duration: 'ปั้นก้น ~15 นาที • ปั่นจักรยาน 45–50 นาที',
+      focus: 'ปั้นก้นกระชับไม่กระทบเข่า • คาดิโอปั่นจักรยานเผาไขมันหลัก (พรุ่งนี้พักเต็มวัน)',
+      warmup: 'Dynamic Mobility 5 นาที + เดินวอร์มเบาๆ',
+      cardio: 'Main Cardio: ปั่นจักรยาน 45–50 นาที • ความหนืดกลาง Level 5–7 • รอบขา 75–85 RPM (เผาจริง ~260–290 kcal • หรือเดินชัน 10–15 น. + ปั่นจักรยาน 35 น.)',
+      tip: 'พรุ่งนี้วันพักเต็มวัน เน้นปั่นจักรยานต่อเนื่องให้ถึง 45–50 นาที เพื่อดึงไขมันช่องท้องระดับ 11 ออกมาใช้เต็มที่ครับ',
       exercises: [
         {
-          id: 'p3-1',
-          name: 'Mini-Band Side Walk (เดินกางขาสลับซ้าย–ขวา)',
+          id: 'pf3-1',
+          name: 'Hip Abduction Machine (กางขา โน้มตัวหน้า)',
           muscle: 'ข้างสะโพก & ก้นส่วนบน',
           sets: 3,
-          reps: '15–20 ก้าว/ข้าง',
+          reps: '15–20',
           restSec: 60,
           restLabel: '60 วิ',
           rir: 'RIR 1–2',
-          img: 'images/mini-band-walk.jpg',
+          img: 'images/hip-abduction.jpg',
           subs: [
-            { name: 'Hip Abduction Machine (เบาสุด)', img: 'images/hip-abduction.jpg' },
+            { name: 'Mini-Band Side Walk', img: 'images/mini-band-walk.jpg' },
             { name: 'Donkey Kick บนเสื่อ', img: 'images/donkey-kick.jpg' }
           ]
         },
         {
-          id: 'p3-2',
-          name: 'Donkey Kick บนเสื่อ (ตัวเปล่า)',
+          id: 'pf3-2',
+          name: 'Cable Glute Kickback (หรือ Donkey Kick บนเสื่อ)',
           muscle: 'ยกกระชับก้น (Gluteus Maximus)',
           sets: 3,
           reps: '12–15/ข้าง',
           restSec: 60,
           restLabel: '60 วิ',
           rir: 'RIR 1–2',
-          img: 'images/donkey-kick.jpg',
+          img: 'images/glute-kickback.jpg',
           subs: [
-            { name: 'Cable Glute Kickback', img: 'images/glute-kickback.jpg' },
+            { name: 'Donkey Kick บนเสื่อ', img: 'images/donkey-kick.jpg' },
             { name: 'Floor Glute Bridge', img: 'images/glute-bridge.jpg' }
           ]
         },
         {
-          id: 'p3-3',
-          name: 'Dead Bug (หรือ Plank 45–60 วิ)',
-          muscle: 'หน้าท้องชั้นลึก (ช่วยให้พุงแบนราบ)',
-          sets: 3,
-          reps: '10–12/ข้าง',
-          restSec: 60,
-          restLabel: '60 วิ',
-          rir: 'RIR 1–2',
-          img: 'images/dead-bug.jpg',
-          subs: [
-            { name: 'Pallof Press', img: 'images/plank.jpg' },
-            { name: 'Bird-Dog', img: 'images/plank.jpg' }
-          ]
-        },
-        {
-          id: 'p3-4',
-          name: 'Reverse Crunch บนเบาะ',
-          muscle: 'หน้าท้องส่วนล่าง (ลดพุงล่าง)',
+          id: 'pf3-3',
+          name: 'Abdominal Crunch Machine (ม้วนหลัง)',
+          muscle: 'หน้าท้องส่วนบน–กลาง',
           sets: 2,
           reps: '12–15',
           restSec: 60,
           restLabel: '60 วิ',
           rir: 'RIR 1–2',
-          img: 'images/dead-bug.jpg',
+          img: 'images/ab-crunch.jpg',
           subs: [
-            { name: 'Captain’s Chair Knee Raise', img: 'images/knee-raise.jpg' },
-            { name: 'Cable Crunch', img: 'images/ab-crunch.jpg' }
+            { name: 'Dead Bug', img: 'images/dead-bug.jpg' },
+            { name: 'Plank', img: 'images/plank.jpg' }
           ]
         }
       ]
@@ -379,175 +318,53 @@ const PLAI_DATA = {
     {
       id: 'day4',
       shortLabel: 'วันที่ 4',
-      shortSub: 'Upper B',
+      shortSub: 'Bike+Core',
       fullDay: 'วันที่ 4',
-      dayTag: 'DAY 4',
-      title: 'UPPER B + CARDIO',
+      dayTag: 'DAY 4 • FAT-BURN',
+      title: 'BIKE CARDIO + CORE & POSTURE',
       isRest: false,
-      setsSummary: '12 Working Sets',
-      duration: 'เวท ~50 นาที • Cardio 35–40 นาที',
-      focus: 'หลังส่วนบน • อก • ไหล่หลัง • แก้สมดุลแขนซ้าย–ขวา',
-      warmup: 'Dynamic Mobility 5 นาที + วอร์มท่าแรก 1–2 เซตเบา',
-      cardio: 'Zone 2 หลังเวท: Elliptical หรือ Stationary Bike 35–40 นาที (~190–220 kcal) ระดับ Talk Test (เก็บแรงขาไว้เล่น Lower B พรุ่งนี้)',
-      tip: 'โฟกัสการดึงศอกให้ลึกในท่าหลัง • คุมจังหวะแขนขวาและซ้ายให้เท่ากัน (เริ่มจากแขนขวาที่อ่อนกว่าก่อน)',
+      setsSummary: '7 Working Sets (เบาๆ)',
+      duration: 'Core ~12 นาที • ปั่นจักรยาน 45 นาที',
+      focus: 'เน้นปั่นจักรยานเผาไขมันเต็มๆ + ท่าพุงแบนและแก้หลังค่อมเบาๆ (ไม่ต้องเล่นแขนหนัก)',
+      warmup: 'หมุนไหล่และยืดเหยียด 3 นาที ก่อนเริ่มท่าบนเสื่อ',
+      cardio: 'ปั่นจักรยาน (Stationary Bike) 45 นาที • ความหนืดกลาง Level 5–7 • รอบขา 75–85 RPM (เผาจริง ~250–270 kcal • เก็บแรงขาไว้เล่น Lower B พรุ่งนี้)',
+      tip: 'ตัดวันเล่นแขนหนักออกแล้ว วันนี้เน้นปั่นจักรยานเก็บแคลอรีให้ครบ 45 นาทีแบบชิลๆ ดูซีรีส์/ฟังเพลงไปด้วยได้เลยครับ',
       exercises: [
         {
-          id: 'p4-1',
-          name: 'One-Arm Dumbbell Row (ดัมเบล 2–3 kg • เริ่มแขนขวา)',
-          muscle: 'แก้สมดุลซ้าย–ขวา & หลังปีก',
-          sets: 3,
-          reps: '10–12/ข้าง',
-          restSec: 90,
-          restLabel: '90 วิ',
-          rir: 'RIR 1–2',
-          img: 'images/one-arm-db-row.jpg',
-          subs: [
-            { name: 'Single-Arm Cable Pulldown', img: 'images/lat-pulldown.jpg' },
-            { name: 'Lat Pulldown (แผ่นเบาสุด)', img: 'images/lat-pulldown.jpg' }
-          ]
-        },
-        {
-          id: 'p4-2',
-          name: 'Chest-Supported Dumbbell Row (ดัมเบล 1–2 kg/ข้าง)',
-          muscle: 'หลังส่วนบน & แก้หลังค่อม',
-          sets: 3,
+          id: 'pf4-1',
+          name: 'Chest-Supported Dumbbell Row (ดัมเบล 1–2 kg เบาๆ)',
+          note: 'แค่ดึงเปิดหลังกันไหล่ห่อ ไม่หนักแขน (ถ้าเหนื่อยข้ามไปทำท่าท้องและปั่นจักรยานเลยได้)',
+          muscle: 'เปิดหลังแก้หลังค่อม (ไม่เน้นแขนใหญ่)',
+          sets: 2,
           reps: '12–15',
-          restSec: 90,
-          restLabel: '90 วิ',
-          rir: 'RIR 1–2',
+          restSec: 60,
+          restLabel: '60 วิ',
+          rir: 'RIR 2–3',
           img: 'images/chest-supported-db-row.jpg',
           subs: [
-            { name: 'Wide Seated Cable Row (เบาสุด)', img: 'images/cable-row.jpg' },
-            { name: 'Chest-Supported Row Machine', img: 'images/seated-row.jpg' }
+            { name: 'One-Arm DB Row (1–2 kg)', img: 'images/one-arm-db-row.jpg' },
+            { name: 'Rope Face Pull (แผ่นเบาสุด)', img: 'images/face-pull.jpg' }
           ]
         },
         {
-          id: 'p4-3',
-          name: 'Incline Dumbbell Fly (ดัมเบล 1–2 kg/ข้าง)',
-          muscle: 'กระชับทรวงอก & ข้างรักแร้',
-          sets: 2,
-          reps: '12–15',
-          restSec: 75,
-          restLabel: '60–90 วิ',
-          rir: 'RIR 1–2',
-          img: 'images/db-chest-fly.jpg',
-          subs: [
-            { name: 'Pec Deck Fly', img: 'images/pec-deck.jpg' },
-            { name: 'Cable Chest Fly', img: 'images/cable-fly.jpg' }
-          ]
-        },
-        {
-          id: 'p4-4',
-          name: 'Dumbbell Rear Delt Fly (ดัมเบล 1 kg/ข้าง)',
-          muscle: 'เปิดไหล่ & แก้ไหล่ห่อ',
-          sets: 2,
-          reps: '12–15',
-          restSec: 60,
-          restLabel: '60 วิ',
-          rir: 'RIR 1–2',
-          img: 'images/rear-delt.jpg',
-          subs: [
-            { name: 'Rope Face Pull (แผ่นเบาสุด)', img: 'images/face-pull.jpg' },
-            { name: 'Reverse Pec Deck', img: 'images/rear-delt.jpg' }
-          ]
-        },
-        {
-          id: 'p4-5',
-          name: 'Alternating Dumbbell Hammer Curl (ดัมเบล 1–2 kg)',
-          muscle: 'ต้นแขนด้านหน้า (กระชับแขน/สมดุลซ้าย–ขวา)',
-          sets: 2,
-          reps: '12–15',
-          restSec: 60,
-          restLabel: '60 วิ',
-          rir: 'RIR 1–2',
-          img: 'images/db-hammer-curl.jpg',
-          subs: [
-            { name: 'Cable Biceps Curl (เบาสุด)', img: 'images/bicep-curl.jpg' },
-            { name: 'Preacher Curl Machine', img: 'images/bicep-curl.jpg' }
-          ]
-        }
-      ]
-    },
-    {
-      id: 'day5',
-      shortLabel: 'วันที่ 5',
-      shortSub: 'Lower B',
-      fullDay: 'วันที่ 5',
-      dayTag: 'DAY 5',
-      title: 'LOWER B',
-      isRest: false,
-      setsSummary: '13 Working Sets',
-      duration: 'เวท ~50 นาที • งด Cardio',
-      focus: 'ปั้นก้นหนัก • ต้นขาด้านหลัง • หน้าท้อง',
-      warmup: 'Dynamic Mobility 5 นาที + วอร์ม Floor Glute Bridge ตัวเปล่า 2 เซตเบา',
-      cardio: 'งดคาดิโอ เพื่อให้ก้นและขาฟื้นตัวเต็มที่ก่อนพักวันจันทร์',
-      noCardio: true,
-      tip: 'เกร็งก้นค้าง 1 วินาทีที่จุดสูงสุดของ Glute Bridge • พับสะโพกไปหลัง (Hip Hinge) ในท่า RDL',
-      exercises: [
-        {
-          id: 'p5-1',
-          name: 'Floor Glute Bridge (ตัวเปล่า หรือดัมเบล 3–5 kg)',
-          muscle: 'ท่าปั้นก้นหลัก (Glutes)',
+          id: 'pf4-2',
+          name: 'Dead Bug (เกร็งหน้าท้องชั้นลึก)',
+          muscle: 'หน้าท้องชั้นลึก (พุงล่างแบนราบ)',
           sets: 3,
-          reps: '12–15',
-          restSec: 90,
-          restLabel: '90 วิ',
-          rir: 'RIR 1–2',
-          img: 'images/glute-bridge.jpg',
-          subs: [
-            { name: 'Hip Thrust Machine', img: 'images/hip-thrust.jpg' },
-            { name: 'Smith Hip Thrust', img: 'images/hip-thrust.jpg' }
-          ]
-        },
-        {
-          id: 'p5-2',
-          name: 'Dumbbell RDL (ดัมเบล 2–4 kg/ข้าง)',
-          muscle: 'ต้นขาด้านหลัง & ยกก้น',
-          sets: 3,
-          reps: '10–12',
-          restSec: 120,
-          restLabel: '2 นาที',
-          rir: 'RIR 1–2',
-          img: 'images/rdl.jpg',
-          subs: [
-            { name: 'Cable Pull-Through', img: 'images/back-extension.jpg' },
-            { name: 'Kettlebell RDL', img: 'images/rdl.jpg' }
-          ]
-        },
-        {
-          id: 'p5-3',
-          name: '45° Back Extension (งอหลังบนนิดหน่อย เน้นก้น)',
-          muscle: 'แฮมสตริง & ก้นส่วนล่าง',
-          sets: 3,
-          reps: '12–15',
-          restSec: 90,
-          restLabel: '90 วิ',
-          rir: 'RIR 1–2',
-          img: 'images/back-extension.jpg',
-          subs: [
-            { name: 'Lying Leg Curl', img: 'images/lying-leg-curl.jpg' },
-            { name: 'Glute Bridge Hold', img: 'images/hip-thrust.jpg' }
-          ]
-        },
-        {
-          id: 'p5-4',
-          name: 'Step-Up ขึ้นกล่อง (โน้มตัวหน้า)',
-          muscle: 'ก้นด้านล่าง & ขาเรียว',
-          sets: 2,
           reps: '10–12/ข้าง',
-          restSec: 90,
-          restLabel: '90 วิ',
+          restSec: 60,
+          restLabel: '60 วิ',
           rir: 'RIR 1–2',
-          img: 'images/step-up.jpg',
+          img: 'images/dead-bug.jpg',
           subs: [
-            { name: 'Reverse Lunge', img: 'images/split-squat.jpg' },
-            { name: 'Hack Squat Machine', img: 'images/hack-squat.jpg' }
+            { name: 'Captain’s Chair Knee Raise', img: 'images/knee-raise.jpg' },
+            { name: 'Abdominal Crunch Machine', img: 'images/ab-crunch.jpg' }
           ]
         },
         {
-          id: 'p5-5',
-          name: 'Plank (เกร็งหน้าท้อง 30–45 วิ)',
-          muscle: 'หน้าท้อง & แกนกลางกระชับ',
+          id: 'pf4-3',
+          name: 'Plank (เกร็งแกนกลาง)',
+          muscle: 'หน้าท้อง & เอวคอดกระชับ',
           sets: 2,
           reps: '30–45 วิ',
           restSec: 60,
@@ -560,32 +377,111 @@ const PLAI_DATA = {
           ]
         }
       ]
+    },
+    {
+      id: 'day5',
+      shortLabel: 'วันที่ 5',
+      shortSub: 'Lower B',
+      fullDay: 'วันที่ 5',
+      dayTag: 'DAY 5 • LEG DAY B',
+      title: 'LOWER B + BIKE FINISH',
+      isRest: false,
+      setsSummary: '12 Working Sets',
+      duration: 'เวทก้น/ขา ~35–40 นาที • ปั่น 25 นาที',
+      focus: 'ปั้นก้นกลมกระชับ • ต้นขาด้านหลังเรียบตึง + ปั่นจักรยานปิดสัปดาห์',
+      warmup: 'Dynamic Mobility 5 นาที + วอร์ม Glute Bridge ตัวเปล่า 2 เซตเบา',
+      cardio: 'ปั่นจักรยานปิดสัปดาห์ 25 นาที • ความหนืดกลาง Level 4–6 • รอบขา 75–80 RPM (เผาจริง ~130–150 kcal • พรุ่งนี้พักเต็มวัน!)',
+      tip: 'เกร็งก้นค้าง 1 วินาทีที่จุดสูงสุดของ Hip Thrust • พับสะโพกไปหลังในท่า RDL เพื่อให้ก้นและขาหลังตึงสวย',
+      exercises: [
+        {
+          id: 'pf5-1',
+          name: 'Hip Thrust Machine (หรือ Floor Glute Bridge)',
+          muscle: 'ท่าปั้นก้นหลัก (Glutes)',
+          sets: 3,
+          reps: '10–12',
+          restSec: 120,
+          restLabel: '2 นาที',
+          rir: 'RIR 1–2',
+          img: 'images/hip-thrust.jpg',
+          subs: [
+            { name: 'Floor Glute Bridge (ตัวเปล่า/DB)', img: 'images/glute-bridge.jpg' },
+            { name: 'Donkey Kick บนเสื่อ', img: 'images/donkey-kick.jpg' }
+          ]
+        },
+        {
+          id: 'pf5-2',
+          name: 'Dumbbell RDL (ดัมเบล 2–4 kg/ข้าง)',
+          muscle: 'ต้นขาด้านหลัง & ยกก้น',
+          sets: 3,
+          reps: '10–12',
+          restSec: 120,
+          restLabel: '2 นาที',
+          rir: 'RIR 1–2',
+          img: 'images/rdl.jpg',
+          subs: [
+            { name: 'Seated Leg Curl Machine', img: 'images/leg-curl.jpg' },
+            { name: '45° Back Extension', img: 'images/back-extension.jpg' }
+          ]
+        },
+        {
+          id: 'pf5-3',
+          name: '45° Back Extension (งอหลังบนนิดหน่อย เน้นก้น)',
+          muscle: 'แฮมสตริง & ก้นส่วนล่าง',
+          sets: 3,
+          reps: '12–15',
+          restSec: 90,
+          restLabel: '90 วิ',
+          rir: 'RIR 1–2',
+          img: 'images/back-extension.jpg',
+          subs: [
+            { name: 'Lying Leg Curl', img: 'images/lying-leg-curl.jpg' },
+            { name: 'Floor Glute Bridge', img: 'images/glute-bridge.jpg' }
+          ]
+        },
+        {
+          id: 'pf5-4',
+          name: 'Step-Up ขึ้นกล่อง (หรือ Reverse Lunge ตัวเปล่า)',
+          muscle: 'ก้นด้านล่าง & ขาเรียว',
+          sets: 3,
+          reps: '10–12/ข้าง',
+          restSec: 90,
+          restLabel: '90 วิ',
+          rir: 'RIR 1–2',
+          img: 'images/step-up.jpg',
+          subs: [
+            { name: 'Walking Lunges (ตัวเปล่า)', img: 'images/walking-lunges.jpg' },
+            { name: 'Goblet Squat (ตัวเปล่า)', img: 'images/goblet-squat.jpg' }
+          ]
+        }
+      ]
     }
   ],
 
   weeklyVolume: [
-    { group: 'ก้น (Glutes)', detail: '9 เซตตรง (Glute Bridge 3, Abduction 3, Donkey Kick 3) + แรงกระตุ้นหลักจาก RDL, Back Ext, Reverse Lunge, Step-Up, Goblet Squat' },
-    { group: 'ต้นขา (Quads / Ham / Add)', detail: 'Quads 8–10 เซต • Hamstrings 9 เซต • Adductors 2 เซตตรง' },
-    { group: 'หลัง / อก / ไหล่ / แขน', detail: 'หลัง 12 เซต • อก 4 เซต • ไหล่ 4 เซต • แขน 4 เซตตรง' },
-    { group: 'หน้าท้อง (Core)', detail: '7 เซต (เน้นกล้ามเนื้อชั้นลึกให้พุงแบน)' }
+    { group: 'ปั่นจักรยานลดไขมัน (5 วัน)', detail: 'รวม 185 นาที/สัปดาห์ • เผาจริง ~1,000–1,100 kcal (หักเลขหลอกหน้าจอแล้ว)' },
+    { group: 'ก้น (Glutes)', detail: '9 เซตตรง (Hip Thrust 3, Abduction 3, Kickback 3) + RDL, Back Ext, Step-Up, Leg Press' },
+    { group: 'ต้นขา (Quads / Ham / Add)', detail: 'Quads 9 เซต • Hamstrings 9 เซต • Adductors 3 เซต (เน้นแก้ผิวเปลือกส้ม)' },
+    { group: 'หน้าท้อง & บุคลิก (Core)', detail: 'Core 15 เซต (พุงล่างแบนราบ) • หลังเปิดไหล่เบาๆ 2 เซต (ตัด Upper หนักออก)' }
   ],
 
   cardioSummary: {
-    totalMinutes: '115–130 นาที / สัปดาห์',
-    totalExerciseBurn: '~1,400–1,650 kcal / สัปดาห์',
-    cardioBurnTotal: '~650–750 kcal / สัปดาห์',
-    weightBurnTotal: '~750–900 kcal / สัปดาห์ (~150–180 kcal/ครั้ง รวม EPOC)',
+    totalMinutes: '185 นาที / สัปดาห์ (5 วัน)',
+    totalExerciseBurn: '~1,550–1,750 kcal / สัปดาห์',
+    cardioBurnTotal: '~1,000–1,100 kcal / สัปดาห์ (แคลจริง)',
+    weightBurnTotal: '~550–650 kcal / สัปดาห์ (เวทขา/ก้น/ท้อง)',
     dailyWalkBurn: '~100–120 kcal / วัน (~700–840 kcal/สัปดาห์ จาก ~3,000 ก้าว)',
     schedule: [
-      { id: 'c-day1', day: 'วันที่ 1 (หลัง Upper A)', duration: '35–40 นาที', burn: '~190–220 kcal', mode: 'เดินชันต่ำ 4–6% (เร็ว 4.2–4.8) หรือ Elliptical' },
-      { id: 'c-day3', day: 'วันที่ 3 (Main Cardio)', duration: '45–50 นาที', burn: '~250–280 kcal', mode: 'เดินชัน 6–10% (เร็ว 4.2–4.8) หรือ StairMaster / Elliptical' },
-      { id: 'c-day4', day: 'วันที่ 4 (หลัง Upper B)', duration: '35–40 นาที', burn: '~190–220 kcal', mode: 'Elliptical หรือ Stationary Bike (เก็บแรงขาไว้ Lower B)' }
+      { id: 'c-day1', day: 'วันที่ 1 (Bike + Core)', duration: '45 นาที', burn: 'จริง ~250–270 kcal', mode: 'ปั่นจักรยาน Level 5–7 • รอบขา 75–85 RPM (หักเลขหน้าจอออก 30%)' },
+      { id: 'c-day2', day: 'วันที่ 2 (หลัง Lower A)', duration: '20–25 นาที', burn: 'จริง ~110–130 kcal', mode: 'ปั่นจักรยานเบา–กลาง Level 3–5 (รีดขาบวมน้ำหลังเวทขา)' },
+      { id: 'c-day3', day: 'วันที่ 3 (Main Bike)', duration: '45–50 นาที', burn: 'จริง ~260–290 kcal', mode: 'ปั่นจักรยาน Level 5–7 • รอบขา 75–85 RPM (หรือเดินชัน 10 น. + ปั่น 35 น.)' },
+      { id: 'c-day4', day: 'วันที่ 4 (Bike + Core)', duration: '45 นาที', burn: 'จริง ~250–270 kcal', mode: 'ปั่นจักรยาน Level 5–7 • รอบขา 75–85 RPM (เก็บแรงขาไว้ Lower B)' },
+      { id: 'c-day5', day: 'วันที่ 5 (หลัง Lower B)', duration: '25 นาที', burn: 'จริง ~130–150 kcal', mode: 'ปั่นจักรยาน Level 4–6 • รอบขา 75–80 RPM (ปิดสัปดาห์ พรุ่งนี้พัก)' }
     ],
     restWalks: [
       { id: 'w-mon', day: 'วันจันทร์ (วันพัก)', goal: 'เดินเล่นหลังมื้อเย็น 20–25 นาที (~2,500 ก้าว)' },
       { id: 'w-fri', day: 'วันศุกร์ (วันพัก)', goal: 'เดินเล่นหลังมื้อเย็น 20–25 นาที (~2,500 ก้าว)' }
     ],
-    benefit: 'คาดิโอ Low-Impact ระดับ Zone 2 (Talk Test) ช่วยดึงไขมันช่องท้องระดับ 11 ออกมาใช้เป็นพลังงานหลัก และกระตุ้นระบบไหลเวียนเลือด/น้ำเหลืองที่ต้นขาเพื่อช่วยลดผิวเปลือกส้มโดยไม่ทำลายกล้ามเนื้อ'
+    benefit: 'วิธีอ่านแคลอรีจักรยานให้แม่นสำหรับปลาย (58.4 kg): หน้าจอจักรยานในยิมมักตั้งค่าน้ำหนักผู้ชาย 70–75 kg ทำให้เลขแคลสูงเกินจริง 25–40% ให้ยึดกติกา "คูณ 0.7 (หักออก 30%)" และปรับความหนืด Level 5–7 ที่รู้สึกตึงหน้าขานิดๆ รอบขา 75–85 RPM จะเผาไขมันได้จริง ~5.5–6.0 kcal/นาที ปลอดภัยต่อเข่าและทำได้ครบทุกวัน!'
   },
 
   nutrition: {
@@ -630,10 +526,10 @@ const PLAI_DATA = {
   ],
 
   keyLifts: [
-    'Goblet Squat (ตัวเปล่า หรือดัมเบล 2–4 kg)',
-    'Floor Glute Bridge (ตัวเปล่า หรือดัมเบล 3–5 kg)',
+    'Leg Press Machine (วางเท้ากลาง–สูง)',
+    'Hip Thrust Machine (หรือ Floor Glute Bridge)',
     'Dumbbell RDL (ดัมเบล 2–4 kg/ข้าง)',
-    'One-Arm Dumbbell Row (ดัมเบล 2–3 kg)',
-    'Hip Abduction Machine (โน้มตัวหน้าเล็กน้อย)'
+    'Seated Leg Curl Machine (แผ่นเบา–กลาง)',
+    'Hip Abduction Machine (กางขา โน้มตัวหน้า)'
   ]
 };

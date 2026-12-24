@@ -98,9 +98,9 @@ const HUB_DATA = {
     buildGoal: 'Captain America Blueprint • 5-Day PPLPP Body Recomposition',
     priorities: [
       '1. อกบนเต็มเป็นแผ่น & ร่องอกชัด (Upper & Inner Chest — 14 เซต)',
-      '2. ไหล่กว้างกลม 3 มิติ บ่าไม่ชันตัน (Side & Rear Delts — 17 เซต)',
+      '2. ไหล่กว้างกลมครบ 3 มิติ (ไหล่หน้า/Press 6 • ไหล่ข้าง 7 • ไหล่หลัง 3)',
       '3. แขนคมเห็นรอยตัดไหล่–แขนชัด (Triceps 11 • Biceps/Brachialis 12 • Forearms 2)',
-      '4. หลัง V-Taper ดึงไหล่ผายรับเอวคอด (Lats & Upper Back — 12 เซต)',
+      '4. หลัง V-Taper ดึงไหล่ผายรับเอวคอด (Lats 9 • Upper Back 6 = 15 เซต)',
       '5. ลดพุง & ปั้นร่องท้อง 6-Pack (Trunk Fat & Core — 6 เซตแยก 2 วัน)',
       '6. ขาสมดุลแข็งแรงแบบนักกีฬา (Legs — 15 เซต ช่วยดัน BMR)'
     ],
@@ -122,10 +122,10 @@ const HUB_DATA = {
       dayTag: 'DAY 1 • PUSH A',
       title: 'PUSH A + CARDIO',
       isRest: false,
-      setsSummary: '18 Working Sets',
-      duration: 'เวท ~60–65 นาที',
+      setsSummary: '19 Working Sets',
+      duration: 'เวท ~65 นาที',
       defaultRir: 'RIR 1–2',
-      focus: 'อกแผ่นหนา • ไหล่ข้าง • หลังแขน',
+      focus: 'อกแผ่นหนา • ไหล่หน้า & ไหล่ข้าง • หลังแขน',
       warmup: 'Dynamic Mobility 5 นาที + Warm-up Sets ท่าอกท่าแรก (50%×8, 75%×4, 90%×1–2)',
       cardioA: 'Zone 2 หลังเวท: ปั่นจักรยาน (Stationary Bike) หรือเดินชันต่ำ 3–5% เวลา 30 นาที ระดับ Talk Test (แผน Option A)',
       cardioB: 'Zone 2 หลังเวท: ปั่นจักรยาน (Stationary Bike) หรือเดินชันต่ำ 3–5% เวลา 20–25 นาที ระดับ Talk Test (แผน Option B)',
@@ -141,10 +141,10 @@ const HUB_DATA = {
           restSec: 165,
           restLabel: '2.5–3 นาที',
           rir: 'RIR 1–2',
-          img: 'images/incline-press.jpg',
+          img: 'images/incline-smith-press.jpg',
           subs: [
-            { name: 'Incline DB Press', img: 'images/incline-db-press.jpg' },
-            { name: 'Low-to-High Cable Fly', img: 'images/cable-fly.jpg' }
+            { name: 'Incline Chest Press Machine', img: 'images/incline-press.jpg' },
+            { name: 'Incline DB Press', img: 'images/incline-db-press.jpg' }
           ]
         },
         {
@@ -159,7 +159,7 @@ const HUB_DATA = {
           rir: 'RIR 1–2',
           img: 'images/chest-press.jpg',
           subs: [
-            { name: 'Flat Smith Press', img: 'images/incline-press.jpg' },
+            { name: 'Flat Smith Press', img: 'images/incline-smith-press.jpg' },
             { name: 'Flat DB Press', img: 'images/incline-db-press.jpg' }
           ]
         },
@@ -176,14 +176,29 @@ const HUB_DATA = {
           img: 'images/pec-deck.jpg',
           subs: [
             { name: 'Low-to-High Cable Fly', img: 'images/cable-fly.jpg' },
-            { name: 'Incline DB Fly', img: 'images/incline-db-press.jpg' }
+            { name: 'Incline DB Fly', img: 'images/incline-db-fly.jpg' }
           ]
         },
         {
           id: 'pa-4',
+          name: 'Shoulder Press Machine',
+          muscle: 'ไหล่หน้า & ไหล่กลาง',
+          sets: 3,
+          reps: '8–12',
+          restSec: 120,
+          restLabel: '2 นาที',
+          rir: 'RIR 1–2',
+          img: 'images/shoulder-press-machine.jpg',
+          subs: [
+            { name: 'Seated DB Shoulder Press', img: 'images/shoulder-press.jpg' },
+            { name: 'Smith Shoulder Press', img: 'images/incline-smith-press.jpg' }
+          ]
+        },
+        {
+          id: 'pa-5',
           name: 'Single-Arm Cable Lateral Raise',
           muscle: 'ไหล่ด้านข้าง (ไหล่ผาย 3D)',
-          sets: 4,
+          sets: 3,
           reps: '12–15',
           restSec: 90,
           restLabel: '90 วิ',
@@ -195,7 +210,7 @@ const HUB_DATA = {
           ]
         },
         {
-          id: 'pa-5',
+          id: 'pa-6',
           name: 'Overhead Cable Triceps Extension',
           muscle: 'หลังแขน (Long Head เพิ่มความหนา)',
           sets: 3,
@@ -210,18 +225,18 @@ const HUB_DATA = {
           ]
         },
         {
-          id: 'pa-6',
+          id: 'pa-7',
           name: 'Cable Triceps Pushdown (V-Bar / บาร์ตรง)',
           muscle: 'หลังแขน (Lateral/Medial คมชัด)',
-          sets: 3,
+          sets: 2,
           reps: '10–12',
-          restSec: 105,
-          restLabel: '90 วิ–2 นาที',
+          restSec: 90,
+          restLabel: '90 วิ',
           rir: 'RIR 1–2',
           img: 'images/tricep-pushdown.jpg',
           subs: [
-            { name: 'Dip Machine', img: 'images/tricep-dip.jpg' },
-            { name: 'Seated DB Overhead', img: 'images/db-overhead-tricep.jpg' }
+            { name: 'Single-Arm Cross-Body Cable Ext.', img: 'images/cross-body-tricep.jpg' },
+            { name: 'Dip Machine', img: 'images/tricep-dip.jpg' }
           ]
         }
       ]
@@ -237,7 +252,7 @@ const HUB_DATA = {
       setsSummary: '18 Working Sets',
       duration: 'เวท ~60 นาที',
       defaultRir: 'RIR 1–2',
-      focus: 'หลังกว้าง V-Taper • ไหล่หลัง • หน้าแขน • ท้องล่าง',
+      focus: 'หลังกว้าง V-Taper • ไหล่หลัง (Pec Deck) • หน้าแขน • ท้องล่าง',
       warmup: 'Dynamic Mobility 5 นาที + วอร์ม Lat Pulldown 2 เซตเบา',
       cardioA: 'งดคาดิโอ เพื่อถนอมแรงขาสด 100% สำหรับวันเล่นขาพรุ่งนี้',
       cardioB: 'งดคาดิโอ เพื่อถนอมแรงขาสด 100% สำหรับวันเล่นขาพรุ่งนี้',
@@ -255,15 +270,15 @@ const HUB_DATA = {
           rir: 'RIR 1–2',
           img: 'images/lat-pulldown.jpg',
           subs: [
-            { name: 'Assisted Pull-up', img: 'images/assisted-pullup.jpg' },
-            { name: 'Lats Row Machine (จับแคบ)', img: 'images/lats-row-machine.jpg' }
+            { name: 'Neutral-Grip Lat Pulldown', img: 'images/neutral-lat-pulldown.jpg' },
+            { name: 'Assisted Pull-up', img: 'images/assisted-pullup.jpg' }
           ]
         },
         {
           id: 'pla-2',
           name: 'Chest-Supported Row Machine (จับกว้าง/คว่ำมือ)',
-          note: 'ดึงสะบักเปิดไหล่ให้ผายกว้าง ส่งให้หน้าอกดูเชิดเด่น',
-          muscle: 'หลังส่วนบน',
+          note: 'ดึงสะบักเปิดไหล่ให้ผายกว้าง ช่วยกระตุ้นไหล่หลังไปในตัว',
+          muscle: 'หลังส่วนบน & ไหล่หลัง',
           sets: 3,
           reps: '8–12',
           restSec: 150,
@@ -278,6 +293,7 @@ const HUB_DATA = {
         {
           id: 'pla-3',
           name: 'Reverse Pec Deck Machine',
+          note: 'ใช้เครื่อง Pec Deck เก็บไหล่หลัง 3 เซตจบครบสัปดาห์ ไม่ต้องเล่น Face Pull',
           muscle: 'ไหล่ด้านหลัง (ไหล่กลม 3 มิติ)',
           sets: 3,
           reps: '12–15',
@@ -286,8 +302,8 @@ const HUB_DATA = {
           rir: 'RIR 1–2',
           img: 'images/rear-delt.jpg',
           subs: [
-            { name: 'Rope Face Pull', img: 'images/face-pull.jpg' },
-            { name: 'Wide-Grip Seated Cable Row', img: 'images/cable-row.jpg' }
+            { name: 'Wide-Grip Seated Cable Row', img: 'images/cable-row.jpg' },
+            { name: 'Rope Face Pull', img: 'images/face-pull.jpg' }
           ]
         },
         {
@@ -302,7 +318,7 @@ const HUB_DATA = {
           img: 'images/bicep-curl.jpg',
           subs: [
             { name: 'Behind-the-Back Cable Curl', img: 'images/bayesian-curl.jpg' },
-            { name: 'Cable Biceps Curl', img: 'images/hammer-curl.jpg' }
+            { name: 'Rope Cable Hammer Curl', img: 'images/hammer-curl.jpg' }
           ]
         },
         {
@@ -457,10 +473,10 @@ const HUB_DATA = {
       dayTag: 'DAY 4 • PUSH B',
       title: 'PUSH B + CARDIO',
       isRest: false,
-      setsSummary: '18 Working Sets',
-      duration: 'เวท ~60–65 นาที',
+      setsSummary: '19 Working Sets',
+      duration: 'เวท ~65 นาที',
       defaultRir: 'RIR 1–2',
-      focus: 'อกบน & ขอบอกใน • หัวไหล่กลม 3D • หลังแขน',
+      focus: 'อกบน & ขอบอกใน • หัวไหล่หน้า–ข้าง 3D • หลังแขน',
       warmup: 'Dynamic Mobility 5 นาที + Warm-up Sets ท่า Incline Press',
       cardioA: 'Zone 2 หลังเวท: เดินชันบนลู่วิ่ง หรือ Elliptical 30 นาที ระดับ Talk Test (แผน Option A)',
       cardioB: 'Zone 2 หลังเวท: เดินชันบนลู่วิ่ง หรือ Elliptical 25 นาที ระดับ Talk Test (แผน Option B)',
@@ -478,13 +494,14 @@ const HUB_DATA = {
           rir: 'RIR 1–2',
           img: 'images/incline-press.jpg',
           subs: [
-            { name: 'Incline DB Press', img: 'images/incline-db-press.jpg' },
-            { name: 'Flat Chest Press Machine', img: 'images/chest-press.jpg' }
+            { name: 'Incline Smith Machine Press', img: 'images/incline-smith-press.jpg' },
+            { name: 'Incline DB Press', img: 'images/incline-db-press.jpg' }
           ]
         },
         {
           id: 'pb-2',
           name: 'Shoulder Press Machine',
+          note: 'เล่นต้นคาบตอนแรงสด ปั้นไหล่หน้าและไหล่กลางให้กลมเต็ม',
           muscle: 'ไหล่หน้า & ไหล่กลาง',
           sets: 3,
           reps: '8–12',
@@ -494,13 +511,13 @@ const HUB_DATA = {
           img: 'images/shoulder-press-machine.jpg',
           subs: [
             { name: 'Seated DB Shoulder Press', img: 'images/shoulder-press.jpg' },
-            { name: 'Smith Shoulder Press', img: 'images/incline-press.jpg' }
+            { name: 'Smith Shoulder Press', img: 'images/incline-smith-press.jpg' }
           ]
         },
         {
           id: 'pb-3',
           name: 'Low-to-High Cable Fly',
-          note: 'เสยเคเบิลจากล่างขึ้นระดับอกบน บีบค้าง 1 วิ',
+          note: 'เสยเคเบิลจากล่างขึ้นระดับอกบน บีบค้าง 1 วิ (หรือสลับใช้ Pec Deck ได้)',
           muscle: 'อกส่วนบน & ร่องอกใน',
           sets: 3,
           reps: '12–15',
@@ -510,7 +527,7 @@ const HUB_DATA = {
           img: 'images/cable-fly.jpg',
           subs: [
             { name: 'Chest Fly Machine (Pec Deck)', img: 'images/pec-deck.jpg' },
-            { name: 'Incline DB Fly', img: 'images/incline-db-press.jpg' }
+            { name: 'Incline DB Fly', img: 'images/incline-db-fly.jpg' }
           ]
         },
         {
@@ -547,15 +564,15 @@ const HUB_DATA = {
           id: 'pb-6',
           name: 'Single-Arm Cross-Body Cable Triceps Ext.',
           muscle: 'หลังแขนด้านข้าง (ถนอมศอก)',
-          sets: 2,
+          sets: 3,
           reps: '12–15',
           restSec: 90,
           restLabel: '90 วิ',
           rir: 'RIR 1–2',
-          img: 'images/tricep-pushdown.jpg',
+          img: 'images/cross-body-tricep.jpg',
           subs: [
-            { name: 'Dip Machine', img: 'images/tricep-dip.jpg' },
-            { name: 'Seated DB Overhead', img: 'images/db-overhead-tricep.jpg' }
+            { name: 'Cable Triceps Pushdown', img: 'images/tricep-pushdown.jpg' },
+            { name: 'Dip Machine', img: 'images/tricep-dip.jpg' }
           ]
         }
       ]
@@ -571,7 +588,7 @@ const HUB_DATA = {
       setsSummary: '17 Working Sets',
       duration: 'เวท ~60 นาที',
       defaultRir: 'RIR 1–2',
-      focus: 'ปีกหลัง V-Taper • เปิดไหล่ • หน้าแขนยืดสุด & ท่อนแขน',
+      focus: 'ปีกหลัง V-Taper • หลังบนดึงไหล่ผาย • หน้าแขนยืดสุด & ท่อนแขน',
       warmup: 'Dynamic Mobility 5 นาที + วอร์ม Pulldown 2 เซตเบา',
       cardioA: 'Zone 2 หลังเวท: เดินชันบนลู่วิ่ง หรือปั่นจักรยาน 30 นาที ระดับ Talk Test (พรุ่งนี้พักเต็มวัน)',
       cardioB: 'Zone 2 หลังเวท: เดินชันบนลู่วิ่ง หรือปั่นจักรยาน 25–30 นาที ระดับ Talk Test (พรุ่งนี้พักเต็มวัน)',
@@ -580,24 +597,40 @@ const HUB_DATA = {
         {
           id: 'plb-1',
           name: 'Neutral-Grip Lat Pulldown',
-          note: 'ใช้ Straps ได้ • ดึงศอกแนบลำตัวเน้นปีกล่างรับเอวคอด',
+          note: 'ใช้ Straps ได้ • ดึงศอกแนบลำตัวเน้นปีกกว้าง',
           muscle: 'ปีกหลัง (Lats V-Taper)',
           sets: 3,
           reps: '8–12',
           restSec: 150,
           restLabel: '2.5 นาที',
           rir: 'RIR 1–2',
-          img: 'images/lat-pulldown.jpg',
+          img: 'images/neutral-lat-pulldown.jpg',
           subs: [
-            { name: 'Lats Row Machine (จับแคบ)', img: 'images/lats-row-machine.jpg' },
+            { name: 'Wide-Grip Lat Pulldown', img: 'images/lat-pulldown.jpg' },
             { name: 'Assisted Pull-up', img: 'images/assisted-pullup.jpg' }
           ]
         },
         {
           id: 'plb-2',
+          name: 'Lats Row Machine (ดึงศอกแนบลำตัว)',
+          note: 'เครื่อง Lats Row ในยิมแดน • ดึงศอกลงแนบเอวเน้นปีกล่างให้เอวดูสอบ',
+          muscle: 'ปีกหลังส่วนล่าง (Lower Lats)',
+          sets: 3,
+          reps: '8–12',
+          restSec: 135,
+          restLabel: '2–2.5 นาที',
+          rir: 'RIR 1–2',
+          img: 'images/lats-row-machine.jpg',
+          subs: [
+            { name: 'One-Arm DB Row', img: 'images/one-arm-db-row.jpg' },
+            { name: 'Chest-Supported Row', img: 'images/seated-row.jpg' }
+          ]
+        },
+        {
+          id: 'plb-3',
           name: 'Wide-Grip Seated Cable Row',
-          note: 'ใช้ Straps ได้ • บีบสะบักดึงไหล่ให้ผายไม่ห่อ',
-          muscle: 'หลังส่วนบน & สะบัก',
+          note: 'ใช้ Straps ได้ • กางศอก 45–60° บีบสะบัก เก็บหลังบนและไหล่หลังไปในตัว',
+          muscle: 'หลังส่วนบน & ไหล่หลัง',
           sets: 3,
           reps: '10–12',
           restSec: 150,
@@ -606,23 +639,7 @@ const HUB_DATA = {
           img: 'images/cable-row.jpg',
           subs: [
             { name: 'Chest-Supported Row', img: 'images/seated-row.jpg' },
-            { name: 'One-Arm DB Row', img: 'images/one-arm-db-row.jpg' }
-          ]
-        },
-        {
-          id: 'plb-3',
-          name: 'Rope Face Pull',
-          note: 'ดึงเชือกเข้าหาระดับหน้าผาก เปิดไหล่หลังโดยไม่ปั้นบ่าจนคอตัน',
-          muscle: 'ไหล่หลัง & เปิดข้อต่อไหล่',
-          sets: 3,
-          reps: '12–15',
-          restSec: 90,
-          restLabel: '90 วิ',
-          rir: 'RIR 1–2',
-          img: 'images/face-pull.jpg',
-          subs: [
-            { name: 'Reverse Pec Deck Machine', img: 'images/rear-delt.jpg' },
-            { name: 'Smith Machine Shrug', img: 'images/smith-shrug.jpg' }
+            { name: 'Reverse Pec Deck Machine', img: 'images/rear-delt.jpg' }
           ]
         },
         {
@@ -677,11 +694,11 @@ const HUB_DATA = {
 
   weeklyVolume: [
     { group: 'อก (Chest)', detail: '14 เซต (อกบน/เสยเคเบิล 9 • อกกลาง/Pec Deck 5)' },
-    { group: 'ไหล่ 3 มิติ (Delts)', detail: '17 เซต (Press 3 • ไหล่ข้าง 8 • ไหล่หลัง 6 • ไม่เน้นบ่าชัน)' },
-    { group: 'หลังแขน (Triceps)', detail: '11 เซตตรง (Push A 6 • Push B 5)' },
+    { group: 'ไหล่ครบ 3 มิติ (Delts)', detail: '16 เซต (ไหล่หน้า Press 6 • ไหล่ข้าง 7 • ไหล่หลัง Pec Deck 3)' },
+    { group: 'หลังแขน (Triceps)', detail: '11 เซตตรง (Push A 5 • Push B 6)' },
     { group: 'หน้าแขน (Biceps/Brachialis)', detail: '12 เซตตรง (Pull A 6 • Pull B 6)' },
     { group: 'แขนท่อนล่าง (Forearms)', detail: '2 เซตตรง (+Hammer Curl 6 เซต)' },
-    { group: 'หลัง V-Taper (Back)', detail: '12 เซต (Lats ปีก 6 • Upper Back ดึงไหล่ผาย 6)' },
+    { group: 'หลัง V-Taper (Back)', detail: '15 เซต (Lats ปีก 9 • Upper Back ดึงไหล่ผาย 6)' },
     { group: 'ขา & น่อง (Legs)', detail: '15 เซต (Quads 6 • Hamstrings/Glutes 6 • น่อง 3)' },
     { group: 'หน้าท้อง (Core 6-Pack)', detail: '6 เซต (ท้องล่าง 3 วัน Pull A • ท้องบน 3 วัน Legs)' }
   ],

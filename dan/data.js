@@ -95,14 +95,14 @@ const HUB_DATA = {
   ],
 
   roadmap: {
-    buildGoal: 'Captain America Blueprint • 5-Day PPLPP Body Recomposition',
+    buildGoal: 'Captain America Blueprint • 5-Day PPLPP (79 Sets + 4-Day Incline Cardio)',
     priorities: [
-      '1. อกบนเต็มเป็นแผ่น & ร่องอกชัด (Upper & Inner Chest — 14 เซต)',
-      '2. ไหล่กว้างกลมครบ 3 มิติ (ไหล่หน้า/Press 6 • ไหล่ข้าง 7 • ไหล่หลัง 3)',
-      '3. แขนคมเห็นรอยตัดไหล่–แขนชัด (Triceps 11 • Biceps/Brachialis 12 • Forearms 2)',
-      '4. หลัง V-Taper ดึงไหล่ผายรับเอวคอด (Lats 9 • Upper Back 6 = 15 เซต)',
-      '5. ลดพุง & ปั้นร่องท้อง 6-Pack (Trunk Fat & Core — 6 เซตแยก 2 วัน)',
-      '6. ขาสมดุลแข็งแรงแบบนักกีฬา (Legs — 15 เซต ช่วยดัน BMR)'
+      '1. อกบนเต็มเป็นแผ่น & ร่องอกชัด (Chest — 14 เซต • อกบน/เสยอก 9)',
+      '2. ไหล่กว้างกลม 3 มิติ บ่าไม่ชันตัน (Delts — 11 เซตตรง • Press 3 / ข้าง 6 / หลัง 2)',
+      '3. แขนคมเห็นรอยตัดไหล่–แขนชัด (Triceps 9 • Biceps/Brachialis 10 • Forearms 2)',
+      '4. หลัง V-Taper ดึงไหล่ผายรับเอวคอด (Back — 14 เซต • Lats 9 / Upper Back 5)',
+      '5. ลดพุง & ปั้นร่องท้อง 6-Pack (Core 6 เซต + คาดิโอ PPPP 4 วัน ~900 kcal)',
+      '6. ขาสมดุลแข็งแรงแบบนักกีฬา (Legs — 13 เซต ช่วยดัน BMR)'
     ],
     targets: [
       { label: 'น้ำหนักเป้าหมาย', value: '73–75 kg', sub: 'สลับไขมันเป็นกล้าม ไม่ลดจนซูบ' },
@@ -122,13 +122,13 @@ const HUB_DATA = {
       dayTag: 'DAY 1 • PUSH A',
       title: 'PUSH A + CARDIO',
       isRest: false,
-      setsSummary: '19 Working Sets',
-      duration: 'เวท ~65 นาที',
+      setsSummary: '16 Working Sets',
+      duration: 'เวท ~48 นาที',
       defaultRir: 'RIR 1–2',
-      focus: 'อกแผ่นหนา • ไหล่หน้า & ไหล่ข้าง • หลังแขน',
+      focus: 'อกแผ่นหนา (8 เซต) • ไหล่ข้าง • หลังแขน',
       warmup: 'Dynamic Mobility 5 นาที + Warm-up Sets ท่าอกท่าแรก (50%×8, 75%×4, 90%×1–2)',
-      cardioA: 'Zone 2 หลังเวท: ปั่นจักรยาน (Stationary Bike) หรือเดินชันต่ำ 3–5% เวลา 30 นาที ระดับ Talk Test (แผน Option A)',
-      cardioB: 'Zone 2 หลังเวท: ปั่นจักรยาน (Stationary Bike) หรือเดินชันต่ำ 3–5% เวลา 20–25 นาที ระดับ Talk Test (แผน Option B)',
+      cardioA: 'เดินชัน 10% • เร็ว 4.5 km/h เวลา 25 นาที (~235 kcal • แกว่งแขนห้ามจับราว)',
+      cardioB: 'เดินชัน 10% • เร็ว 4.5 km/h เวลา 20–25 นาที (~190–235 kcal • ห้ามจับราว)',
       tip: 'เชิดอกค้างไว้ตลอดเซต อย่าให้อกยุบตอนดันสุด • บีบอกค้าง 1–2 วิในท่า Pec Deck',
       exercises: [
         {
@@ -177,21 +177,6 @@ const HUB_DATA = {
           subs: [
             { name: 'Low-to-High Cable Fly', img: 'images/cable-fly.jpg' },
             { name: 'Incline DB Fly', img: 'images/incline-db-fly.jpg' }
-          ]
-        },
-        {
-          id: 'pa-4',
-          name: 'Shoulder Press Machine',
-          muscle: 'ไหล่หน้า & ไหล่กลาง',
-          sets: 3,
-          reps: '8–12',
-          restSec: 120,
-          restLabel: '2 นาที',
-          rir: 'RIR 1–2',
-          img: 'images/shoulder-press-machine.jpg',
-          subs: [
-            { name: 'Seated DB Shoulder Press', img: 'images/shoulder-press.jpg' },
-            { name: 'Smith Shoulder Press', img: 'images/incline-smith-press.jpg' }
           ]
         },
         {
@@ -247,16 +232,15 @@ const HUB_DATA = {
       shortSub: 'Pull A',
       fullDay: 'วันที่ 2',
       dayTag: 'DAY 2 • PULL A',
-      title: 'PULL A',
+      title: 'PULL A + CARDIO',
       isRest: false,
-      setsSummary: '18 Working Sets',
-      duration: 'เวท ~60 นาที',
+      setsSummary: '16 Working Sets',
+      duration: 'เวท ~48 นาที',
       defaultRir: 'RIR 1–2',
       focus: 'หลังกว้าง V-Taper • ไหล่หลัง (Pec Deck) • หน้าแขน • ท้องล่าง',
       warmup: 'Dynamic Mobility 5 นาที + วอร์ม Lat Pulldown 2 เซตเบา',
-      cardioA: 'งดคาดิโอ เพื่อถนอมแรงขาสด 100% สำหรับวันเล่นขาพรุ่งนี้',
-      cardioB: 'งดคาดิโอ เพื่อถนอมแรงขาสด 100% สำหรับวันเล่นขาพรุ่งนี้',
-      noCardio: true,
+      cardioA: 'เดินชัน 10% • เร็ว 4.5 km/h เวลา 20 นาที (~190 kcal • ลดเวลาลง 5 นาทีถนอมขาไว้เล่น Legs พรุ่งนี้)',
+      cardioB: 'เดินชัน 10% • เร็ว 4.5 km/h เวลา 15–20 นาที (~145–190 kcal • ถนอมขาไว้เล่น Legs พรุ่งนี้)',
       tip: 'นำด้วยข้อศอกตอนดึงหลัง • ล็อกข้อศอกนิ่งในท่าแขน • ม้วนเชิงกรานตอนยกขา',
       exercises: [
         {
@@ -293,9 +277,9 @@ const HUB_DATA = {
         {
           id: 'pla-3',
           name: 'Reverse Pec Deck Machine',
-          note: 'ใช้เครื่อง Pec Deck เก็บไหล่หลัง 3 เซตจบครบสัปดาห์ ไม่ต้องเล่น Face Pull',
+          note: 'ใช้เครื่อง Pec Deck เก็บไหล่หลัง 2 เซตเข้มข้น จบครบสัปดาห์ไม่ต้องเล่น Face Pull',
           muscle: 'ไหล่ด้านหลัง (ไหล่กลม 3 มิติ)',
-          sets: 3,
+          sets: 2,
           reps: '12–15',
           restSec: 90,
           restLabel: '90 วิ',
@@ -325,7 +309,7 @@ const HUB_DATA = {
           id: 'pla-5',
           name: 'Rope Cable Hammer Curl',
           muscle: 'Brachialis & แขนท่อนล่าง',
-          sets: 3,
+          sets: 2,
           reps: '10–12',
           restSec: 90,
           restLabel: '90 วิ',
@@ -361,8 +345,8 @@ const HUB_DATA = {
       dayTag: 'DAY 3 • LEGS & CORE',
       title: 'LEGS & CORE',
       isRest: false,
-      setsSummary: '18 Working Sets',
-      duration: 'เวท ~65 นาที',
+      setsSummary: '16 Working Sets',
+      duration: 'เวท ~55 นาที',
       defaultRir: 'RIR 1–2',
       focus: 'หน้าขา • หลังขา • ก้น • น่อง • หน้าท้อง Six-Pack',
       warmup: 'Dynamic Mobility 5 นาที + วอร์ม Leg Curl 2 เซตเบา',
@@ -422,7 +406,7 @@ const HUB_DATA = {
           id: 'leg-4',
           name: 'Leg Extension Machine',
           muscle: 'หน้าขา (Rectus Femoris)',
-          sets: 3,
+          sets: 2,
           reps: '12–15',
           restSec: 105,
           restLabel: '90 วิ–2 นาที',
@@ -437,7 +421,7 @@ const HUB_DATA = {
           id: 'leg-5',
           name: 'Standing Calf Raise Machine (เข่าตรง)',
           muscle: 'น่อง',
-          sets: 3,
+          sets: 2,
           reps: '10–15',
           restSec: 90,
           restLabel: '90 วิ',
@@ -473,14 +457,14 @@ const HUB_DATA = {
       dayTag: 'DAY 4 • PUSH B',
       title: 'PUSH B + CARDIO',
       isRest: false,
-      setsSummary: '19 Working Sets',
-      duration: 'เวท ~65 นาที',
+      setsSummary: '16 Working Sets',
+      duration: 'เวท ~48 นาที',
       defaultRir: 'RIR 1–2',
-      focus: 'อกบน & ขอบอกใน • หัวไหล่หน้า–ข้าง 3D • หลังแขน',
+      focus: 'อกบน & เสยร่องอก • หัวไหล่หน้า–ข้าง 3D • หลังแขน',
       warmup: 'Dynamic Mobility 5 นาที + Warm-up Sets ท่า Incline Press',
-      cardioA: 'Zone 2 หลังเวท: เดินชันบนลู่วิ่ง หรือ Elliptical 30 นาที ระดับ Talk Test (แผน Option A)',
-      cardioB: 'Zone 2 หลังเวท: เดินชันบนลู่วิ่ง หรือ Elliptical 25 นาที ระดับ Talk Test (แผน Option B)',
-      tip: 'เน้นเสยอกบนใน Low-to-High Fly • กางศอกนำข้อมือในท่าไหล่ข้างเพื่อตัดทรงไหล่กลม',
+      cardioA: 'เดินชัน 10% • เร็ว 4.5 km/h เวลา 25 นาที (~235 kcal • แกว่งแขนห้ามจับราว)',
+      cardioB: 'เดินชัน 10% • เร็ว 4.5 km/h เวลา 20–25 นาที (~190–235 kcal • ห้ามจับราว)',
+      tip: 'เล่น Shoulder Press ต้นคาบตอนแรงสด • เน้นเสยอกบนใน Low-to-High Fly',
       exercises: [
         {
           id: 'pb-1',
@@ -534,7 +518,7 @@ const HUB_DATA = {
           id: 'pb-4',
           name: 'Lateral Raise Machine',
           muscle: 'ไหล่ด้านข้าง (หัวไหล่กลมตัดต้นแขน)',
-          sets: 4,
+          sets: 3,
           reps: '12–15',
           restSec: 90,
           restLabel: '90 วิ',
@@ -549,7 +533,7 @@ const HUB_DATA = {
           id: 'pb-5',
           name: 'Overhead Cable Triceps Extension',
           muscle: 'หลังแขน (Long Head)',
-          sets: 3,
+          sets: 2,
           reps: '10–15',
           restSec: 120,
           restLabel: '2 นาที',
@@ -564,7 +548,7 @@ const HUB_DATA = {
           id: 'pb-6',
           name: 'Single-Arm Cross-Body Cable Triceps Ext.',
           muscle: 'หลังแขนด้านข้าง (ถนอมศอก)',
-          sets: 3,
+          sets: 2,
           reps: '12–15',
           restSec: 90,
           restLabel: '90 วิ',
@@ -585,13 +569,13 @@ const HUB_DATA = {
       dayTag: 'DAY 5 • PULL B',
       title: 'PULL B + CARDIO',
       isRest: false,
-      setsSummary: '17 Working Sets',
-      duration: 'เวท ~60 นาที',
+      setsSummary: '15 Working Sets',
+      duration: 'เวท ~45 นาที',
       defaultRir: 'RIR 1–2',
       focus: 'ปีกหลัง V-Taper • หลังบนดึงไหล่ผาย • หน้าแขนยืดสุด & ท่อนแขน',
       warmup: 'Dynamic Mobility 5 นาที + วอร์ม Pulldown 2 เซตเบา',
-      cardioA: 'Zone 2 หลังเวท: เดินชันบนลู่วิ่ง หรือปั่นจักรยาน 30 นาที ระดับ Talk Test (พรุ่งนี้พักเต็มวัน)',
-      cardioB: 'Zone 2 หลังเวท: เดินชันบนลู่วิ่ง หรือปั่นจักรยาน 25–30 นาที ระดับ Talk Test (พรุ่งนี้พักเต็มวัน)',
+      cardioA: 'เดินชัน 10% • เร็ว 4.5 km/h เวลา 25 นาที (~235 kcal • พรุ่งนี้พักเต็มวัน • รวม 4 วัน ~900 kcal)',
+      cardioB: 'เดินชัน 10% • เร็ว 4.5 km/h เวลา 20–25 นาที (~190–235 kcal • พรุ่งนี้พักเต็มวัน)',
       tip: 'ใช้ Straps ในท่าดึงหลัง • โฟกัสช่วงยืดสุดใน Bayesian Curl เพื่อปั้นยอดกล้ามแขน',
       exercises: [
         {
@@ -631,7 +615,7 @@ const HUB_DATA = {
           name: 'Wide-Grip Seated Cable Row',
           note: 'ใช้ Straps ได้ • กางศอก 45–60° บีบสะบัก เก็บหลังบนและไหล่หลังไปในตัว',
           muscle: 'หลังส่วนบน & ไหล่หลัง',
-          sets: 3,
+          sets: 2,
           reps: '10–12',
           restSec: 150,
           restLabel: '2.5 นาที',
@@ -662,7 +646,7 @@ const HUB_DATA = {
           name: 'Preacher Hammer Curl',
           note: 'ล็อกศอกกับเบาะ เน้น Brachialis ดันทรงแขนให้หนาตลอดเวลา',
           muscle: 'Brachialis ล็อกศอก',
-          sets: 3,
+          sets: 2,
           reps: '10–12',
           restSec: 90,
           restLabel: '90 วิ',
@@ -694,13 +678,13 @@ const HUB_DATA = {
 
   weeklyVolume: [
     { group: 'อก (Chest)', detail: '14 เซต (อกบน/เสยเคเบิล 9 • อกกลาง/Pec Deck 5)' },
-    { group: 'ไหล่ครบ 3 มิติ (Delts)', detail: '16 เซต (ไหล่หน้า Press 6 • ไหล่ข้าง 7 • ไหล่หลัง Pec Deck 3)' },
-    { group: 'หลังแขน (Triceps)', detail: '11 เซตตรง (Push A 5 • Push B 6)' },
-    { group: 'หน้าแขน (Biceps/Brachialis)', detail: '12 เซตตรง (Pull A 6 • Pull B 6)' },
-    { group: 'แขนท่อนล่าง (Forearms)', detail: '2 เซตตรง (+Hammer Curl 6 เซต)' },
-    { group: 'หลัง V-Taper (Back)', detail: '15 เซต (Lats ปีก 9 • Upper Back ดึงไหล่ผาย 6)' },
-    { group: 'ขา & น่อง (Legs)', detail: '15 เซต (Quads 6 • Hamstrings/Glutes 6 • น่อง 3)' },
-    { group: 'หน้าท้อง (Core 6-Pack)', detail: '6 เซต (ท้องล่าง 3 วัน Pull A • ท้องบน 3 วัน Legs)' }
+    { group: 'ไหล่ครบ 3 มิติ (Delts)', detail: '11 เซตตรง (Press 3 • ไหล่ข้าง 6 • ไหล่หลัง 2 + แรงช่วยจากอก/หลัง)' },
+    { group: 'หลังแขน (Triceps)', detail: '9 เซตตรง (Push A 5 • Push B 4)' },
+    { group: 'หน้าแขน (Biceps/Brachialis)', detail: '10 เซตตรง (Pull A 5 • Pull B 5)' },
+    { group: 'แขนท่อนล่าง (Forearms)', detail: '2 เซตตรง (+Hammer Curl 4 เซต)' },
+    { group: 'หลัง V-Taper (Back)', detail: '14 เซต (Lats ปีก 9 • Upper Back ดึงไหล่ผาย 5)' },
+    { group: 'ขา & น่อง (Legs)', detail: '13 เซต (Quads 5 • Hamstrings/Glutes 6 • น่อง 2)' },
+    { group: 'หน้าท้อง & คาดิโอ', detail: 'ท้อง 6 เซต (แยก 2 วัน) • เดินชัน 10%/4.5 รวม 95 น. (~900 kcal)' }
   ],
 
   nutrition: {
@@ -724,7 +708,7 @@ const HUB_DATA = {
         fatPct: '26% (540 kcal)',
         carbs: '240g',
         carbsPct: '45% (960 kcal)',
-        activity: 'คาดิโอ Zone 2: 30 นาที × 3 วัน (90 นาที/สัปดาห์) + ขยับก้าวเดินเฉลี่ย 7,000–7,500 ก้าว/วัน'
+        activity: 'เดินชัน 10% • เร็ว 4.5 ครบ 4 วัน PPPP (25/20/25/25 นาที = 95 นาที • ~900 kcal/สัปดาห์) + ก้าวเดิน 7,000 ก้าว/วัน'
       },
       B: {
         id: 'B',
@@ -741,7 +725,7 @@ const HUB_DATA = {
         fatPct: '~27%',
         carbs: '205–215g',
         carbsPct: '~43%',
-        activity: 'เดินเฉลี่ย 5,000 ก้าว/วัน + คาดิโอ Zone 2 รวม 70–80 นาที/สัปดาห์ (วันที่ 1 Push A • วันที่ 4 Push B • วันที่ 5 Pull B)'
+        activity: 'เดินเฉลี่ย 5,000 ก้าว/วัน + เดินชัน 10% • เร็ว 4.5 ทั้ง 4 วัน PPPP วันละ 20 นาที (รวม 80 นาที • ~760 kcal/สัปดาห์)'
       }
     },
     meals: [

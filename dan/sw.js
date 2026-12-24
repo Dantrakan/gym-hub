@@ -1,4 +1,4 @@
-const CACHE_NAME = 'recomp-hub-v23';
+const CACHE_NAME = 'recomp-hub-v24';
 const CORE_ASSETS = [
   './',
   './index.html',
